@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pavstamp.github.io/sitemap.xml
