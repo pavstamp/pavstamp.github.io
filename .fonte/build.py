@@ -1,5 +1,7 @@
 import json, html, os
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+import hashlib
+def ver(f): return hashlib.md5(open(os.path.join(OUT,f),"rb").read()).hexdigest()[:8]
 WA_NUM = "5516997071216"
 WA = f"https://wa.me/{WA_NUM}?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento"
 TEL = "tel:+5516997071216"
@@ -44,7 +46,7 @@ def head(title, desc, cur, extra=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Barlow:ital,wght@0,400;0,500;0,600;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v={ver("styles.css")}">
 {extra}</head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -72,7 +74,7 @@ def foot():
 </div>
 <div class="foot-base"><span>© Pav Stamp. Araraquara, SP.</span><span>(16) 99707-1216</span></div>
 </footer>
-<script src="main.js"></script>
+<script src="main.js?v={ver("main.js")}"></script>
 </body>
 </html>
 '''
