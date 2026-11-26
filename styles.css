@@ -62,7 +62,7 @@ p{margin:0 0 16px;max-width:68ch}
 .head-in{max-width:var(--wide);margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
 .brand svg{width:46px;height:46px;flex:none}
-.brand-txt{display:grid;gap:4px}
+.brand-txt{display:grid;gap:4px;justify-items:start}
 .brand .wm{font:600 1.6rem/1 Barlow,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .brand em{font-style:italic;font-weight:600;color:var(--brand);letter-spacing:0}
 .brand .tag{font-size:var(--t-meta);line-height:1.3;font-weight:500;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
@@ -233,9 +233,8 @@ p{margin:0 0 16px;max-width:68ch}
   .section{padding-block:56px}
   .head-in{height:64px}
   .site-head.open .nav{top:64px}
-  .brand .wm{font-size:1.36rem}
+  .brand .wm{font-size:1.5rem}
   .brand svg{width:38px;height:38px}
-  .brand .tag{white-space:normal;max-width:190px}
   .btn{width:100%}
   .actions{gap:12px}
   .steps,.steps.five{grid-template-columns:minmax(0,1fr);gap:24px}
