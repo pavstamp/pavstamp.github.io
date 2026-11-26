@@ -87,7 +87,7 @@ p{margin:0 0 16px;max-width:68ch}
 
 /* início: topo */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding-block:64px 80px}
-.hero h1{max-width:13ch}
+.hero h1{max-width:20ch}
 .hero .lead{margin-top:24px}
 .hero-note{margin-top:24px;font-size:var(--t-sec);color:var(--ink-2)}
 .mosaic{position:relative;width:100%;aspect-ratio:1/1}
