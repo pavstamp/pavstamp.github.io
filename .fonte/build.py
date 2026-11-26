@@ -50,7 +50,7 @@ def head(title, desc, cur, extra=""):
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-head" id="topo">
 <div class="head-in">
-<a class="brand" href="index.html" aria-label="Pav Stamp, página inicial"><span class="brand-txt"><span class="wm">PAV{MARK}<em>stamp</em></span><small class="tag">Concreto estampado, cimento queimado e pedras</small></span></a>
+<a class="brand" href="index.html" aria-label="Pav Stamp, página inicial">{MARK}<span class="brand-txt"><span class="wm">PAV <em>stamp</em></span><small class="tag">Concreto estampado, cimento queimado e pedras</small></span></a>
 <nav class="nav" id="menu" aria-label="Principal">{links}<a class="nav-cta" href="{WA}" target="_blank" rel="noopener">Pedir orçamento</a></nav>
 <a class="btn btn-primary head-cta" href="{WA}" target="_blank" rel="noopener">{ICON["wa"]}Orçamento</a>
 <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">{ICON["menu"]}</button>
@@ -64,7 +64,7 @@ def foot():
     return f'''</main>
 <footer class="site-foot">
 <div class="foot-in">
-<div><a class="brand" href="index.html" aria-label="Pav Stamp, página inicial"><span class="brand-txt"><span class="wm">PAV{MARK}<em>stamp</em></span><small class="tag">Concreto estampado, cimento queimado e pedras</small></span></a>
+<div><a class="brand" href="index.html" aria-label="Pav Stamp, página inicial">{MARK}<span class="brand-txt"><span class="wm">PAV <em>stamp</em></span><small class="tag">Concreto estampado, cimento queimado e pedras</small></span></a>
 <p>Concreto estampado, cimento queimado e limpeza e manutenção de Techstone e pedras. 25 anos de experiência em Araraquara e região.</p></div>
 <div><h4>Páginas</h4><ul>{nav}</ul></div>
 <div><h4>Contato</h4><ul><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp (16) 99707-1216</a></li><li><a href="{TEL}">Telefone (16) 99707-1216</a></li><li><a href="{IG}" target="_blank" rel="noopener">Instagram @pavstamp</a></li></ul></div>

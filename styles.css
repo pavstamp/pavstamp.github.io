@@ -61,12 +61,12 @@ p{margin:0 0 16px;max-width:68ch}
 .site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line)}
 .head-in{max-width:var(--wide);margin:0 auto;padding:0 var(--gut);height:72px;display:flex;align-items:center;gap:16px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
-.brand svg{width:1.05em;height:1.05em;margin:0 .22em;flex:none}
+.brand svg{width:46px;height:46px;flex:none}
 .brand-txt{display:grid;gap:4px}
-.brand .wm{display:flex;align-items:center;font:600 1.6rem/1 Barlow,sans-serif;letter-spacing:.02em;white-space:nowrap}
+.brand .wm{font:600 1.6rem/1 Barlow,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .brand em{font-style:italic;font-weight:600;color:var(--brand);letter-spacing:0}
-.brand .tag{font-size:var(--t-meta);line-height:1.3;font-weight:400;color:var(--ink-2);white-space:nowrap}
-.site-foot .brand .tag{color:#c9cdd0}
+.brand .tag{font-size:var(--t-meta);line-height:1.3;font-weight:500;color:var(--ink);letter-spacing:.01em;white-space:nowrap}
+.site-foot .brand .tag{color:#e4e7e9}
 .nav{display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink-2);text-decoration:none;font-weight:500;font-size:var(--t-sec);border-radius:6px;white-space:nowrap}
 .nav a:hover{color:var(--ink);background:var(--stone)}
@@ -234,6 +234,7 @@ p{margin:0 0 16px;max-width:68ch}
   .head-in{height:64px}
   .site-head.open .nav{top:64px}
   .brand .wm{font-size:1.36rem}
+  .brand svg{width:38px;height:38px}
   .brand .tag{white-space:normal;max-width:190px}
   .btn{width:100%}
   .actions{gap:12px}
