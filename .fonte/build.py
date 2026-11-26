@@ -142,7 +142,7 @@ def home():
     s += f'''<div class="page hero">
 <div>
 <h1>Concreto estampado, cimento queimado, concreto vassourado e bloquetes intertravados</h1>
-<p class="lead">Concreto estampado, cimento queimado e limpeza de Techstone e pedras para casas, condomínios e comércios de Araraquara e região.</p>
+<p class="lead">Também fazemos serviços de limpeza e recuperação em concreto estampado.</p>
 <div class="actions"><a class="btn btn-primary" href="{WA}" target="_blank" rel="noopener">{ICON["wa"]}Pedir orçamento pelo WhatsApp</a><a class="btn btn-secondary" href="obras.html">Ver obras</a></div>
 <p class="hero-note">Atendemos Araraquara, São Carlos, Matão, Américo Brasiliense e cidades vizinhas.</p>
 </div>
