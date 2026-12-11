@@ -8,7 +8,6 @@ import { useMediaQuery, NARROW_QUERY } from '../hooks/useMediaQuery';
 import { iconProps } from '../components/icons';
 import styles from './Sidebar.module.css';
 
-const VERSION = '0.0.1';
 const NO_PENDING: Readonly<Record<string, number>> = {};
 
 /** Barra lateral (GDD 9.1): 240 px, recolhível para 64 px. */
@@ -23,8 +22,7 @@ export function Sidebar({ onSave, onExit }: { onSave: () => void; onExit: () => 
   return (
     <aside className={[styles.sidebar, collapsed && styles.collapsed].filter(Boolean).join(' ')}>
       <div className={styles.brand}>
-        <span className={styles.wordmark}>{collapsed ? t('app.name').charAt(0) : t('app.name')}</span>
-        {!collapsed && <span className={`${styles.version} num`}>{t('app.version', { version: VERSION })}</span>}
+        <span className={`${styles.wordmark} display`}>{collapsed ? t('app.name').charAt(0) : t('app.name')}</span>
       </div>
 
       <nav className={styles.nav} aria-label={t('shell.mainNav')}>
@@ -65,10 +63,9 @@ export function Sidebar({ onSave, onExit }: { onSave: () => void; onExit: () => 
       </nav>
 
       <div className={styles.footer}>
-        <button type="button" className={styles.footerButton} onClick={onSave} title={collapsed ? t('shell.saveCareer') : undefined} aria-label={collapsed ? t('shell.saveCareer') : undefined}>
+        <button type="button" className={styles.footerButton} onClick={onSave} title={`${t('shell.saveCareer')} (${t('keys.ctrlS')})`} aria-label={collapsed ? t('shell.saveCareer') : undefined}>
           <Save {...iconProps} />
           <span className={styles.itemLabel}>{t('shell.saveCareer')}</span>
-          <span className={`${styles.kbd} num`}>{t('keys.ctrlS')}</span>
         </button>
         <button type="button" className={styles.footerButton} onClick={onExit} title={collapsed ? t('shell.exitToMenu') : undefined} aria-label={collapsed ? t('shell.exitToMenu') : undefined}>
           <LogOut {...iconProps} />

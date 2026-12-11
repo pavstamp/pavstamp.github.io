@@ -1,8 +1,6 @@
 {
   "app": {
-    "name": "Bastidores",
-    "tagline": "O futebol visto da sala da diretoria.",
-    "version": "v{{version}}"
+    "name": "Bastidores"
   },
   "nav": {
     "groups": {
@@ -36,18 +34,29 @@
   },
   "screens": {
     "home": {
-      "subtitleUnemployed": "Sem clube · temporada {{season}}",
+      "subtitleUnemployed": "Sem clube · temporada {{season}} · {{day}}º dia de carreira",
       "pendingTitle": "Pendências",
       "pendingEmpty": "Nenhuma decisão esperando por você.",
       "pendingEmptyAction": "Avançar um dia",
-      "fixturesTitle": "Próximos jogos",
-      "fixturesEmpty": "Sem clube, sem jogos marcados. A Série A fictícia chega na Fase 1.",
       "relationsTitle": "Relações",
-      "relationsEmpty": "Presidente, técnico, vestiário e torcida aparecem quando você assumir um clube."
+      "relationsAside": "Aparecem quando você assumir um clube",
+      "relationsVacant": "Sem vínculo",
+      "relationsScale": "Escala: hostil, frio, neutro, cordial, aliado",
+      "roles": {
+        "president": "Presidente",
+        "coach": "Técnico",
+        "dressingRoom": "Vestiário",
+        "fans": "Torcida",
+        "board": "Conselho"
+      },
+      "colDeadline": "Prazo",
+      "colDecision": "Decisão",
+      "calendarTitle": "Calendário",
+      "calendarEmpty": "Nenhum jogo marcado neste mês.",
+      "today": "Hoje"
     },
     "placeholder": {
-      "comingIn": "Chega na Fase {{phase}} · {{phaseName}}",
-      "backHome": "Voltar para a Mesa do diretor"
+      "comingIn": "Chega na Fase {{phase}} · {{phaseName}}"
     },
     "descriptions": {
       "home": "Pendências, próximo jogo, resumo de finanças, humor de presidente, técnico e torcida, últimas notícias.",
@@ -120,7 +129,7 @@
     "saveNameRequired": "Dê um nome ao save para encontrá-lo depois.",
     "seasonLabel": "Temporada inicial",
     "seasonValue": "{{season}} · começa em 2 de janeiro",
-    "seasonHint": "Na Fase 0 o diretor começa desempregado.",
+    "seasonHint": "O diretor começa sem clube nesta versão.",
     "startCareer": "Começar carreira",
     "starting": "Preparando o mundo…",
     "savesTitle": "Carreiras salvas",
@@ -162,9 +171,45 @@
     "dateLong": "{{weekday}}, {{day}} {{month}} {{year}}",
     "dateShort": "{{dd}}/{{mm}}",
     "dateMedium": "{{day}} {{month}} {{year}}",
-    "weekdaysShort": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
-    "monthsShort": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    "weekdaysShort": [
+      "Dom",
+      "Seg",
+      "Ter",
+      "Qua",
+      "Qui",
+      "Sex",
+      "Sáb"
+    ],
+    "monthsShort": [
+      "jan",
+      "fev",
+      "mar",
+      "abr",
+      "mai",
+      "jun",
+      "jul",
+      "ago",
+      "set",
+      "out",
+      "nov",
+      "dez"
+    ],
     "duration": "{{h}} h {{m}} min",
-    "durationMinutes": "{{m}} min"
+    "durationMinutes": "{{m}} min",
+    "monthYear": "{{month}} de {{year}}",
+    "monthsLong": [
+      "Janeiro",
+      "Fevereiro",
+      "Março",
+      "Abril",
+      "Maio",
+      "Junho",
+      "Julho",
+      "Agosto",
+      "Setembro",
+      "Outubro",
+      "Novembro",
+      "Dezembro"
+    ]
   }
 }

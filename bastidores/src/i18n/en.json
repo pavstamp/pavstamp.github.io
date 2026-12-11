@@ -1,8 +1,6 @@
 {
   "app": {
-    "name": "Bastidores",
-    "tagline": "Football, seen from the boardroom.",
-    "version": "v{{version}}"
+    "name": "Bastidores"
   },
   "nav": {
     "groups": {
@@ -36,18 +34,29 @@
   },
   "screens": {
     "home": {
-      "subtitleUnemployed": "No club · {{season}} season",
+      "subtitleUnemployed": "No club · {{season}} season · day {{day}} of your career",
       "pendingTitle": "Pending",
       "pendingEmpty": "No decisions waiting for you.",
       "pendingEmptyAction": "Advance one day",
-      "fixturesTitle": "Upcoming fixtures",
-      "fixturesEmpty": "No club, no fixtures. The fictional top flight arrives in Phase 1.",
       "relationsTitle": "Relationships",
-      "relationsEmpty": "Chairman, coach, dressing room and supporters appear once you take a club."
+      "relationsAside": "They appear once you take a club",
+      "relationsVacant": "No ties",
+      "relationsScale": "Scale: hostile, cold, neutral, cordial, ally",
+      "roles": {
+        "president": "Chairman",
+        "coach": "Coach",
+        "dressingRoom": "Dressing room",
+        "fans": "Supporters",
+        "board": "Council"
+      },
+      "colDeadline": "Due",
+      "colDecision": "Decision",
+      "calendarTitle": "Calendar",
+      "calendarEmpty": "No matches scheduled this month.",
+      "today": "Today"
     },
     "placeholder": {
-      "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}",
-      "backHome": "Back to the director's desk"
+      "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
     },
     "descriptions": {
       "home": "Pending items, next match, finance summary, mood of chairman, coach and supporters, latest news.",
@@ -120,7 +129,7 @@
     "saveNameRequired": "Name the save so you can find it later.",
     "seasonLabel": "Starting season",
     "seasonValue": "{{season}} · starts on 2 January",
-    "seasonHint": "In Phase 0 the director starts without a club.",
+    "seasonHint": "The director starts without a club in this version.",
     "startCareer": "Start career",
     "starting": "Building the world…",
     "savesTitle": "Saved careers",
@@ -162,9 +171,45 @@
     "dateLong": "{{weekday}} {{day}} {{month}} {{year}}",
     "dateShort": "{{dd}}/{{mm}}",
     "dateMedium": "{{day}} {{month}} {{year}}",
-    "weekdaysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-    "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "weekdaysShort": [
+      "Sun",
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "monthsShort": [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec"
+    ],
     "duration": "{{h}} h {{m}} min",
-    "durationMinutes": "{{m}} min"
+    "durationMinutes": "{{m}} min",
+    "monthYear": "{{month}} {{year}}",
+    "monthsLong": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
   }
 }

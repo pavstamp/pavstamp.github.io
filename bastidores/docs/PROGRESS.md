@@ -18,7 +18,7 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 - **Projeto**: Vite 8 + React 19 + TypeScript strict (`noUncheckedIndexedAccess`,
   `exactOptionalPropertyTypes`), Vitest. Scripts `dev`, `build`, `test`, `typecheck`.
 - **Tokens** (`src/ui/tokens.css`): todas as cores, fontes, espaços (grade de 4 px),
-  cantos e durações da seção 10. Fontes self-hosted via Fontsource (subconjunto latino).
+  cantos e durações da seção 10. Fontes servidas pelo próprio projeto (Fontsource).
 - **Motor** (`src/engine/`, TS puro):
   - `GameDate`: inteiro de dias desde 1900-01-01, aritmética gregoriana própria
     (sem `Date`), soma de dias e meses, dia da semana, ISO.
@@ -84,6 +84,30 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 - Exportar/importar `.bastidores` (GDD 11.2).
 - Troca de idioma pela interface (hoje: `?lang=en`).
 - Bundle principal tem ~600 kB minificado; dividir por rota quando as telas crescerem.
+
+## Revisão visual (após a Fase 0, a pedido)
+
+Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte.
+
+- **Fonte**: Barlow Condensed + Geist Sans + Geist Mono → **Archivo** (variável,
+  eixo de largura), uma família só. Títulos em largura 72% (tom de transmissão
+  esportiva), texto em 100%, números com algarismos tabulares da própria família
+  (`.num`), sem monoespaçada. *Desvio consciente da seção 10.2 do GDD, por pedido
+  do jogador.*
+- **Escala de tipo**: 32 (título) / 16 (cabeçalho de seção) / 14 (interface) /
+  12 (meta). Nada abaixo de 12 px (antes havia rótulos de 11 px). Pesos 400/500/600.
+- **Rótulos de seção** em caixa normal e 16 px, em vez de maiúsculas espaçadas
+  de 11 px. As maiúsculas ficaram só nos grupos da barra lateral.
+- **Superfícies sólidas**: botões secundários preenchidos (não só contorno),
+  cabeçalhos de tabela sobre `--surface-2`, cantos de 4 px, escudo "sem clube"
+  sólido.
+- **Removido**: slogan da tela inicial, versão ao lado da marca, dica "Ctrl S"
+  na barra lateral (foi para a dica de ferramenta), ponto colorido dos avisos,
+  botão redundante "Voltar para a Mesa" nas telas futuras.
+- **Mesa do diretor** sem caixas vazias empilhadas: faixa de relações com as 5
+  pessoas/grupos e a escala de 5 níveis (vagas enquanto não há clube),
+  pendências com cabeçalho de tabela e calendário do mês com o dia atual. O
+  resumo do motor agora informa início e dias de carreira.
 
 ## Próximo: Fase 1 · Mundo mínimo
 

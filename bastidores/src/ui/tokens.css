@@ -38,20 +38,22 @@
   --shadow-float: 0 12px 32px color-mix(in srgb, var(--bg) 70%, transparent);
   --scrim: color-mix(in srgb, var(--bg) 60%, transparent);
 
-  /* 10.2 Tipografia */
-  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-sans: 'Geist Sans', system-ui, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  /* 10.2 Tipografia: Archivo (variável, eixo de largura) para tudo.
+     Títulos em largura condensada, texto em largura normal, números
+     com algarismos tabulares da própria família. */
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --stretch-display: 72%;
+  --stretch-text: 100%;
 
-  --fs-title: 28px; /* títulos de tela */
-  --fs-lg: 15px;
-  --fs-md: 14px;
-  --fs-sm: 13px;
-  --fs-label: 11px; /* rótulos de seção */
+  --fs-title: 32px; /* títulos de tela */
+  --fs-head: 16px; /* cabeçalhos de seção, valores em destaque */
+  --fs-body: 14px; /* interface e tabelas */
+  --fs-meta: 12px; /* rótulos, datas, dicas; nunca menor que isto */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-strong: 600;
-  --tracking-label: 0.06em;
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
 
   /* 10.3 Espaço, forma e profundidade (grade de 4 px) */
   --sp-1: 4px;
@@ -62,8 +64,8 @@
   --sp-8: 32px;
   --sp-12: 48px;
 
-  --radius: 6px; /* cartões e campos */
-  --radius-tag: 4px; /* etiquetas */
+  --radius: 4px; /* cartões e campos */
+  --radius-tag: 3px; /* etiquetas */
 
   --sidebar-w: 240px;
   --sidebar-w-collapsed: 64px;
@@ -71,6 +73,7 @@
   --club-stripe-h: 2px;
   --panel-w: 480px;
   --row-h: 36px;
+  --nav-h: 32px;
   --control-h: 36px;
   --tag-h: 18px;
 

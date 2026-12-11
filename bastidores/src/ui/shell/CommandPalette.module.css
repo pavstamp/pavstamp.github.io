@@ -34,7 +34,7 @@
   outline: 0;
   background: transparent;
   color: var(--text);
-  font-size: var(--fs-lg);
+  font-size: var(--fs-head);
 }
 
 .input::placeholder {
@@ -51,11 +51,9 @@
 
 .groupLabel {
   padding: var(--sp-2) var(--sp-2) var(--sp-1);
-  color: var(--text-2);
-  font-size: var(--fs-label);
-  font-weight: var(--fw-strong);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
 }
 
 .option {
@@ -66,7 +64,7 @@
   padding: 0 var(--sp-2);
   border-radius: var(--radius-tag);
   color: var(--text-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   cursor: pointer;
 }
 
@@ -78,20 +76,20 @@
 .optionGroup {
   margin-left: auto;
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-meta);
 }
 
 .empty {
   padding: var(--sp-4) var(--sp-2);
   color: var(--text-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
 }
 
 .hint {
   padding: var(--sp-2) var(--sp-4);
   border-top: 1px solid var(--line);
   color: var(--text-3);
-  font-size: 12px;
+  font-size: var(--fs-meta);
 }
 
 @keyframes enter {

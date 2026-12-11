@@ -20,24 +20,12 @@
   border-radius: var(--radius);
   background: var(--surface-3);
   box-shadow: var(--shadow-float);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
   pointer-events: auto;
 }
 
-.dot {
-  flex: none;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text-3);
-}
-
-.pos .dot {
-  background: var(--pos);
-}
-
-.neg .dot {
-  background: var(--neg);
+.neg {
+  color: var(--neg);
 }
 
 .close {

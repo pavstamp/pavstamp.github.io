@@ -96,14 +96,10 @@ export function StartScreen() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.stripe} aria-hidden="true" />
+      <header className={styles.band}>
+        <h1 className={`${styles.wordmark} display`}>{t('app.name')}</h1>
+      </header>
       <div className={styles.inner}>
-        <header className={styles.brand}>
-          <h1 className={styles.wordmark}>{t('app.name')}</h1>
-          <p className={styles.tagline}>{t('app.tagline')}</p>
-        </header>
-
-        <div className={styles.columns}>
           <Section id="new-career" label={t('start.newCareerTitle')}>
             <Panel>
               <form className={styles.form} onSubmit={onStart} noValidate>
@@ -129,7 +125,7 @@ export function StartScreen() {
                 </div>
                 <div className={styles.field}>
                   <span className={styles.fieldLabel}>{t('start.seasonLabel')}</span>
-                  <span className={`${styles.static} num`}>{t('start.seasonValue', { season: START_SEASON })}</span>
+                  <span className={styles.static}>{t('start.seasonValue', { season: START_SEASON })}</span>
                   <span className={styles.hint}>{t('start.seasonHint')}</span>
                 </div>
                 <Button type="submit" variant="primary" disabled={starting} aria-busy={starting}>
@@ -139,7 +135,7 @@ export function StartScreen() {
             </Panel>
           </Section>
 
-          <Section id="saved-careers" label={t('start.savesTitle')}>
+          <Section id="saved-careers" label={t('start.savesTitle')} aside={saves && saves.length > 0 ? String(saves.length) : undefined}>
             <Panel>
               {saves === null ? (
                 <EmptyState text={t('start.loading')} />
@@ -192,7 +188,6 @@ export function StartScreen() {
               )}
             </Panel>
           </Section>
-        </div>
       </div>
 
       <ConfirmDialog

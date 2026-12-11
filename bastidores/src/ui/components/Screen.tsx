@@ -9,7 +9,7 @@ export function ScreenHeader({ title, subtitle, actions }: { title: string; subt
   return (
     <header className={styles.header}>
       <div className={styles.titles}>
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={`${styles.title} display`}>{title}</h1>
         {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
       </div>
       {actions}
@@ -17,12 +17,15 @@ export function ScreenHeader({ title, subtitle, actions }: { title: string; subt
   );
 }
 
-export function Section({ label, children, id }: { label: string; children: ReactNode; id?: string }) {
+export function Section({ label, aside, children, id, className }: { label: string; aside?: ReactNode; children: ReactNode; id?: string; className?: string }) {
   return (
-    <section className={styles.section} aria-labelledby={id}>
-      <h2 id={id} className={styles.label}>
-        {label}
-      </h2>
+    <section className={[styles.section, className].filter(Boolean).join(' ')} aria-labelledby={id}>
+      <div className={styles.sectionHead}>
+        <h2 id={id} className={styles.label}>
+          {label}
+        </h2>
+        {aside && <span className={styles.aside}>{aside}</span>}
+      </div>
       {children}
     </section>
   );

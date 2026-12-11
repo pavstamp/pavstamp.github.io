@@ -23,7 +23,6 @@ export function Toaster() {
             animate={{ opacity: 1, y: 0, transition: { duration: DUR.mid, ease: EASE_IN } }}
             exit={{ opacity: 0, transition: { duration: DUR.midExit } }}
           >
-            <span className={styles.dot} aria-hidden="true" />
             <span>{toast.message}</span>
             <button type="button" className={styles.close} aria-label={t('toast.dismiss')} onClick={() => dismiss(toast.id)}>
               <X {...iconProps} size={14} />

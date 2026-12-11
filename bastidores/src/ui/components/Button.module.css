@@ -7,10 +7,10 @@
   padding: 0 var(--sp-4);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: transparent;
+  background: var(--surface-2);
   color: var(--text);
-  font-size: var(--fs-sm);
-  font-weight: var(--fw-strong);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -20,7 +20,7 @@
 }
 
 .button:hover:not(:disabled) {
-  background: var(--surface-2);
+  background: var(--surface-3);
 }
 
 .button:disabled {
@@ -33,6 +33,7 @@
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);
+  font-weight: var(--fw-strong);
 }
 
 .primary:hover:not(:disabled) {
@@ -48,10 +49,12 @@
 
 .ghost {
   border-color: transparent;
+  background: transparent;
   color: var(--text-2);
 }
 
 .ghost:hover:not(:disabled) {
+  background: var(--surface-2);
   color: var(--text);
 }
 
@@ -59,6 +62,7 @@
   background: var(--neg);
   border-color: var(--neg);
   color: var(--accent-ink);
+  font-weight: var(--fw-strong);
 }
 
 .danger:hover:not(:disabled) {
@@ -71,8 +75,7 @@
 }
 
 .kbd {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta);
   font-weight: var(--fw-medium);
-  opacity: 0.7;
+  opacity: 0.65;
 }

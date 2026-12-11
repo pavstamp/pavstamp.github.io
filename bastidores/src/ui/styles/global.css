@@ -15,10 +15,11 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-sans);
-  font-size: var(--fs-md);
+  font-family: var(--font);
+  font-size: var(--fs-body);
   font-weight: var(--fw-regular);
-  line-height: 1.45;
+  line-height: var(--lh-body);
+  font-feature-settings: 'tnum' 1;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -68,10 +69,18 @@ a {
   white-space: nowrap;
 }
 
-/* Números: algarismos tabulares (GDD 10.2) */
+/* Números: algarismos tabulares, alinhados (GDD 10.2) */
 .num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* Títulos: Archivo em largura condensada */
+.display {
+  font-family: var(--font);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.005em;
 }
 
 @media (prefers-reduced-motion: reduce) {

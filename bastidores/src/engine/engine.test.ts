@@ -9,7 +9,13 @@ describe('Engine', () => {
     const w = world();
     expect(w.date).toBe(gameDate(2027, 1, 2));
     expect(w.career.clubId).toBeNull();
-    expect(new Engine(w).query('summary')).toEqual({ date: w.date, club: null, nextCommitment: null, pending: {} });
+    expect(new Engine(w).query('summary')).toEqual({
+      date: w.date,
+      career: { startDate: w.date, daysPlayed: 0 },
+      club: null,
+      nextCommitment: null,
+      pending: {},
+    });
   });
 
   it('advanceDays move a data e emite um evento por dia', () => {

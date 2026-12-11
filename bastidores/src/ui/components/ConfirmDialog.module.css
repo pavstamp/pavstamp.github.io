@@ -24,13 +24,14 @@
 }
 
 .title {
-  font-size: var(--fs-lg);
+  font-size: var(--fs-head);
   font-weight: var(--fw-strong);
+  line-height: var(--lh-tight);
 }
 
 .text {
   color: var(--text-2);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-body);
 }
 
 .actions {

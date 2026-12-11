@@ -30,6 +30,7 @@ export type CommandResult =
 /** Resumo que a moldura (barra superior e lateral) precisa a todo momento. */
 export interface ShellSummary {
   readonly date: GameDate;
+  readonly career: { readonly startDate: GameDate; readonly daysPlayed: number };
   readonly club: { readonly id: string; readonly name: string; readonly shortName: string; readonly primaryColor: string } | null;
   /** Próximo compromisso (jogo, prazo); null quando não há nada marcado. */
   readonly nextCommitment: { readonly date: GameDate; readonly kind: 'match' | 'deadline'; readonly labelKey: string } | null;

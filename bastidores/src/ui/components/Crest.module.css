@@ -14,12 +14,18 @@
 
 .initials {
   fill: var(--crest-primary, var(--text-2));
-  font-family: var(--font-display);
+  font-family: var(--font);
+  font-stretch: var(--stretch-display);
   font-weight: var(--fw-strong);
 }
 
+/* Sem clube: escudo sólido neutro com um traço */
 .empty .outer {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 1.5;
+  fill: var(--surface-3);
+}
+
+.dash {
+  stroke: var(--text-3);
+  stroke-width: 2;
+  stroke-linecap: round;
 }

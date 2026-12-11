@@ -21,6 +21,7 @@ export function Crest({ initials, color, size = 28 }: CrestProps) {
       aria-hidden="true"
     >
       <path className={styles.outer} d="M15 1 L28 5 V16 C28 24 22 30 15 33 C8 30 2 24 2 16 V5 Z" />
+      {!initials && <path className={styles.dash} d="M11 17 H19" />}
       {initials && (
         <>
           <path className={styles.inner} d="M15 4 L25 7 V16 C25 22 20 27 15 30 C10 27 5 22 5 16 V7 Z" />

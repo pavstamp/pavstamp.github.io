@@ -1,0 +1,58 @@
+.calendar {
+  padding: var(--sp-4);
+}
+
+.head {
+  margin-bottom: var(--sp-3);
+  font-size: var(--fs-head);
+  font-stretch: var(--stretch-display);
+  font-weight: var(--fw-strong);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekday {
+  padding-bottom: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  text-align: center;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: var(--radius-tag);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.past {
+  background: transparent;
+  color: var(--text-3);
+}
+
+.today {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: var(--fw-strong);
+}
+
+.blank {
+  height: 32px;
+}
+
+.foot {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}

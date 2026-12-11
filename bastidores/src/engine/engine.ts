@@ -80,6 +80,12 @@ export class Engine {
   }
 
   private summary(): ShellSummary {
-    return { date: this.world.date, club: null, nextCommitment: null, pending: {} };
+    return {
+      date: this.world.date,
+      career: { startDate: this.world.startDate, daysPlayed: this.world.career.daysPlayed },
+      club: null,
+      nextCommitment: null,
+      pending: {},
+    };
   }
 }

@@ -1,12 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from '@tanstack/react-router';
-import '@fontsource/barlow-condensed/latin-600.css';
-import '@fontsource/geist-sans/latin-400.css';
-import '@fontsource/geist-sans/latin-500.css';
-import '@fontsource/geist-sans/latin-600.css';
-import '@fontsource/geist-mono/latin-400.css';
-import '@fontsource/geist-mono/latin-500.css';
+import '@fontsource-variable/archivo/wdth.css';
 import './ui/tokens.css';
 import './ui/styles/global.css';
 import { createI18n, DEFAULT_LOCALE, LOCALES, type Locale } from './app/i18n';
