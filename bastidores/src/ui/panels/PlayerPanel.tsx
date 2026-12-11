@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { AttributeKey, PlayerView } from '../../engine';
+import { PlayerMarketActions } from './PlayerMarketActions';
 import { Crest } from '../components/Crest';
 import { Meter } from '../components/Meter';
 import { PositionTag } from '../components/PositionTag';
@@ -38,7 +39,8 @@ export function PlayerPanel({ id }: { id: string }) {
             ))}
             <span>{t('player.age', { age: p.age })}</span>
             <span>{p.nationality}</span>
-            {p.club && <span>{p.club.popularName}</span>}
+            {p.club ? <span>{p.club.popularName}</span> : <span>{t('player.free')}</span>}
+            {p.loan && <span>{t('player.onLoanFrom', { club: p.loan.parent.popularName })}</span>}
           </p>
         </div>
       </div>
@@ -48,7 +50,13 @@ export function PlayerPanel({ id }: { id: string }) {
           <div>
             <dt>{t('player.level')}</dt>
             <dd>
-              <Stars value={p.stars} />
+              <Stars value={p.stars[0]} max={p.stars[1]} />
+            </dd>
+          </div>
+          <div>
+            <dt>{t('player.potential')}</dt>
+            <dd>
+              <Stars value={p.potentialStars[0]} max={p.potentialStars[1]} muted />
             </dd>
           </div>
           <div>
@@ -84,6 +92,8 @@ export function PlayerPanel({ id }: { id: string }) {
         </dl>
       </div>
 
+      <PlayerMarketActions player={p} />
+
       <div className={styles.block}>
         <h3 className={styles.blockTitle}>{t('player.season')}</h3>
         <dl className={styles.stats}>
@@ -108,19 +118,28 @@ export function PlayerPanel({ id }: { id: string }) {
       </div>
 
       <div className={styles.block}>
+        {p.knowledge < 100 && (
+          <p className={styles.muted}>{p.knowledge === 0 ? t('player.unknown') : t('player.partlyKnown', { value: p.knowledge })}</p>
+        )}
+        {p.grade && <p className={styles.grade}>{t('player.grade', { grade: p.grade })}</p>}
         <div className={styles.attrGroups}>
           {groups.map(([group, keys]) => (
             <div key={group} className={styles.attrGroup}>
               <h3 className={styles.attrGroupTitle}>{t(`attributes.groups.${group}`)}</h3>
               {keys.map((k) => {
-                const v = p.attributes[k];
+                const [lo, hi] = p.attributes[k];
+                const exact = lo === hi;
                 return (
-                  <div key={k} className={[styles.attr, v >= 15 && styles.attrHigh, v <= 7 && styles.attrLow].filter(Boolean).join(' ')}>
+                  <div
+                    key={k}
+                    className={[styles.attr, !exact && styles.attrRange, exact && lo >= 15 && styles.attrHigh, exact && lo <= 7 && styles.attrLow].filter(Boolean).join(' ')}
+                  >
                     <span>{t(`attributes.${k}`)}</span>
                     <span className={styles.attrBar} aria-hidden="true">
-                      <span style={{ width: `${(v / 20) * 100}%` }} />
+                      <span style={{ width: `${(lo / 20) * 100}%` }} />
+                      {!exact && <span className={styles.attrSpan} style={{ left: `${(lo / 20) * 100}%`, width: `${((hi - lo) / 20) * 100}%` }} />}
                     </span>
-                    <span className={`${styles.attrValue} num`}>{v}</span>
+                    <span className={`${styles.attrValue} num`}>{exact ? lo : t('common.range', { lo, hi })}</span>
                   </div>
                 );
               })}

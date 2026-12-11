@@ -1,0 +1,67 @@
+.missions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mission {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  min-height: var(--row-h);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.mission:last-child {
+  border-bottom: 0;
+}
+
+.link {
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.grade {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: var(--tag-h);
+  border-radius: var(--radius-tag);
+  background: var(--surface-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-strong);
+}
+
+.gradeA {
+  background: var(--pos);
+  color: var(--accent-ink);
+}
+
+.gradeB {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.gradeD,
+.gradeE {
+  color: var(--text-2);
+}

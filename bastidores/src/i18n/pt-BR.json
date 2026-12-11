@@ -68,7 +68,14 @@
       "pendingChooseAction": "Ver clubes",
       "seasonOver": "A temporada acabou. A virada de temporada chega na Fase 7.",
       "openMatch": "Abrir súmula",
-      "viewSquad": "Ver elenco"
+      "viewSquad": "Ver elenco",
+      "pendingMarket_one": "{{count}} negociação ou proposta esperando sua resposta",
+      "pendingMarket_other": "{{count}} negociações e propostas esperando sua resposta",
+      "pendingMarketAction": "Abrir mercado",
+      "pendingSixMonths": "6 meses",
+      "pendingContracts_one": "{{count}} contrato vence em até seis meses",
+      "pendingContracts_other": "{{count}} contratos vencem em até seis meses",
+      "pendingContractsAction": "Ver contratos"
     },
     "placeholder": {
       "comingIn": "Chega na Fase {{phase}} · {{phaseName}}"
@@ -183,7 +190,29 @@
     "invalidDate": "Escolha uma data entre amanhã e um ano à frente.",
     "seasonOver": "Não há mais jogos nesta temporada. A virada de temporada chega na Fase 7.",
     "alreadyEmployed": "Você já dirige um clube.",
-    "unknownClub": "Esse clube não existe neste mundo."
+    "unknownClub": "Esse clube não existe neste mundo.",
+    "unknownPlayer": "Esse jogador não existe neste mundo.",
+    "unknownNegotiation": "Essa negociação não existe mais.",
+    "unknownOffer": "Essa proposta não existe mais.",
+    "windowClosed": "A janela de transferências está fechada. Fora dela, só jogadores livres e pré-contratos.",
+    "ownPlayer": "Esse jogador já é do seu clube.",
+    "notOwnPlayer": "Só dá para fazer isso com jogadores do seu clube.",
+    "onLoan": "O jogador está emprestado; espere ele voltar ao clube de origem.",
+    "negotiationExists": "Já existe uma conversa aberta sobre esse jogador.",
+    "negotiationClosed": "Essa negociação já terminou.",
+    "wrongStage": "A negociação não está nessa etapa.",
+    "invalidBid": "Confira os valores da proposta.",
+    "invalidTerms": "Confira salário, luvas, duração e multa.",
+    "transferBudgetExceeded": "O valor passa da verba de transferências.",
+    "wageBudgetExceeded": "O salário estoura o teto da folha definido pela diretoria.",
+    "squadFull": "O elenco já tem 30 jogadores. Venda, empreste ou rescinda antes.",
+    "squadTooSmall": "O elenco não pode ficar com menos de 22 jogadores.",
+    "tooSoon": "O jogador acabou de recusar. Tente de novo daqui a um mês.",
+    "tooEarly": "Pré-contrato só nos últimos seis meses do contrato atual.",
+    "scoutsBusy": "Todos os olheiros estão em missão. Espere um voltar.",
+    "alreadyKnown": "O clube já conhece bem esse jogador.",
+    "alreadyScouting": "Um olheiro já está observando esse jogador.",
+    "offerClosed": "Essa proposta já foi respondida ou expirou."
   },
   "format": {
     "moneyMillions": "€ {{value}} mi",
@@ -231,7 +260,8 @@
       "Outubro",
       "Novembro",
       "Dezembro"
-    ]
+    ],
+    "currency": "€"
   },
   "common": {
     "stars": "Nível {{value}} de 5",
@@ -250,7 +280,9 @@
     "nextRound": "Próxima rodada",
     "prevMonth": "Mês anterior",
     "nextMonth": "Próximo mês",
-    "loading": "Carregando…"
+    "loading": "Carregando…",
+    "range": "{{lo}}–{{hi}}",
+    "starsRange": "Nível entre {{lo}} e {{hi}} de 5"
   },
   "positions": {
     "short": {
@@ -503,7 +535,31 @@
     "foot": "Pé",
     "nationality": "País",
     "status": "Situação",
-    "fit": "Disponível"
+    "fit": "Disponível",
+    "market": "Mercado",
+    "makeBid": "Fazer proposta",
+    "signFree": "Contratar sem custo",
+    "askLoan": "Pedir empréstimo",
+    "precontract": "Assinar pré-contrato",
+    "renew": "Renovar contrato",
+    "openNegotiation": "Abrir negociação",
+    "shortlist": "Observar",
+    "unshortlist": "Deixar de observar",
+    "sendScout": "Mandar olheiro ({{cost}})",
+    "scoutingUntil": "Olheiro observando; relatório em {{date}}.",
+    "listTransfer": "Pôr à venda",
+    "unlistTransfer": "Tirar da venda",
+    "listLoan": "Oferecer por empréstimo",
+    "unlistLoan": "Tirar do empréstimo",
+    "release": "Rescindir contrato",
+    "releaseTitle": "Rescindir o contrato de {{player}}?",
+    "releaseBody": "O clube paga {{cost}} de multa (metade dos salários restantes) e o jogador fica livre. Não dá para desfazer.",
+    "releaseConfirm": "Rescindir com {{player}}",
+    "releaseKeep": "Manter no elenco",
+    "unknown": "Seu departamento ainda não observou este jogador: os atributos são estimativas largas.",
+    "partlyKnown": "Conhecimento de {{value}}%: atributos em faixas. Um olheiro fecha a conta.",
+    "grade": "Relatório do olheiro: nota {{grade}}",
+    "onLoanFrom": "Emprestado pelo {{club}}"
   },
   "clubPanel": {
     "title": "Clube",
@@ -520,5 +576,241 @@
   },
   "relations": {
     "neutral": "Neutro"
+  },
+  "market": {
+    "noClub": "Assuma um clube para entrar no mercado.",
+    "tabsLabel": "Seções do mercado",
+    "tabs": {
+      "search": "Busca",
+      "shortlist": "Observação",
+      "negotiations": "Negociações",
+      "offers": "Propostas recebidas",
+      "transfers": "Transferências"
+    },
+    "windowOpenUntil": "Janela aberta até {{date}}",
+    "windowClosedUntil": "Janela fechada · abre em {{date}}. Livres e pré-contratos seguem valendo.",
+    "windowClosed": "Janela fechada.",
+    "budget": {
+      "transfer": "Verba",
+      "wageRoom": "Folga na folha",
+      "squad": "Elenco",
+      "squadValue": "{{size}} de {{max}}"
+    },
+    "filters": {
+      "name": "Nome",
+      "position": "Posição",
+      "ageMin": "Idade mín.",
+      "ageMax": "Idade máx.",
+      "valueMax": "Valor até",
+      "wageMax": "Salário até",
+      "contract": "Contrato",
+      "contractUntil": "Até {{year}}",
+      "club": "Clube",
+      "anyClub": "Todos os clubes",
+      "freeAgents": "Só livres",
+      "minLevel": "Nível mín.",
+      "starsMin": "{{value}}+",
+      "any": "Qualquer"
+    },
+    "results_one": "{{count}} jogador",
+    "results_other": "{{count}} jogadores · mostrando {{shown}}",
+    "rangeHint": "Contorno nas estrelas = faixa estimada",
+    "searchLabel": "Resultado da busca",
+    "noResults": "Nenhum jogador com esses filtros. Afrouxe idade, valor ou nível.",
+    "shortlistEmpty": "Lista vazia. Abra um jogador na busca e use Observar.",
+    "negotiationsEmpty": "Nenhuma conversa ainda. Faça uma proposta pelo perfil de um jogador.",
+    "offersEmpty": "Nenhuma proposta recebida. Ponha jogadores à venda para atrair interessados.",
+    "transfersEmpty": "Nenhuma transferência registrada nesta temporada.",
+    "transfersCount_one": "{{count}} movimentação",
+    "transfersCount_other": "{{count}} movimentações",
+    "showMyTransfers": "Só do meu clube",
+    "showAllTransfers": "Ver toda a liga",
+    "flags": {
+      "shortlisted": "Na lista de observação",
+      "negotiating": "Em negociação"
+    },
+    "col": {
+      "club": "Clube",
+      "potential": "Potencial",
+      "kind": "Tipo",
+      "state": "Situação",
+      "fee": "Taxa",
+      "updated": "Atualizada",
+      "date": "Data",
+      "from": "De",
+      "to": "Para"
+    },
+    "offerValue": "valor {{value}}",
+    "offerFrom": "Proposta de compra do {{club}} · {{date}}",
+    "offerLoanFrom": "Pedido de empréstimo do {{club}} · {{date}}",
+    "loanShare": "Paga {{value}}% do salário",
+    "offerExpires": "Responder até {{date}}",
+    "offerStatus": {
+      "pending": "Aguardando",
+      "accepted": "Aceita",
+      "rejected": "Recusada",
+      "withdrawn": "Retirada",
+      "expired": "Expirou",
+      "playerRefused": "O jogador recusou"
+    },
+    "counterFee": "Pedir",
+    "counter": "Contrapropor",
+    "reject": "Recusar",
+    "accept": "Aceitar proposta",
+    "transferKind": {
+      "transfer": "Compra",
+      "loan": "Empréstimo",
+      "free": "Sem custo",
+      "loanReturn": "Volta de empréstimo",
+      "released": "Rescisão",
+      "expired": "Fim de contrato"
+    },
+    "toast": {
+      "offers_one": "Chegou {{count}} proposta por um jogador seu",
+      "offers_other": "Chegaram {{count}} propostas por jogadores seus",
+      "windowClosing": "Último dia da janela de transferências"
+    }
+  },
+  "negotiation": {
+    "title": "Negociação",
+    "stepsLabel": "Etapas da negociação",
+    "step": {
+      "club": "Clube",
+      "player": "Jogador",
+      "signed": "Assinatura"
+    },
+    "kind": {
+      "transfer": "Compra",
+      "loan": "Empréstimo",
+      "free": "Jogador livre",
+      "precontract": "Pré-contrato",
+      "renewal": "Renovação"
+    },
+    "stageShort": {
+      "club": "Com o clube",
+      "player": "Com o jogador",
+      "closed": "Encerrada"
+    },
+    "outcome": {
+      "signed": "Negócio fechado com {{player}}.",
+      "brokenOff": "A conversa morreu: o outro lado se cansou das propostas.",
+      "withdrawn": "Você desistiu da negociação.",
+      "lost": "{{player}} foi para outro clube antes do acordo.",
+      "refused": "{{player}} não quis conversar."
+    },
+    "outcomeShort": {
+      "signed": "Assinado",
+      "brokenOff": "Encerrada",
+      "withdrawn": "Desistência",
+      "lost": "Perdido para rival",
+      "refused": "Recusou"
+    },
+    "joinsOn": "Chega ao clube em {{date}}.",
+    "mood": "{{who}} está {{mood}}",
+    "moods": {
+      "calm": "receptivo",
+      "impatient": "impaciente",
+      "irritated": "irritado"
+    },
+    "roundsLeft_one": "{{count}} rodada restante",
+    "roundsLeft_other": "{{count}} rodadas restantes",
+    "currentWage": "Salário atual",
+    "marketWage": "Salário de mercado",
+    "transferBudget": "Sua verba",
+    "wageRoom": "Folga na folha",
+    "bidTitle": "Proposta ao clube",
+    "loanTitle": "Pedido de empréstimo",
+    "clubCounter_one": "{{club}} pede {{fee}} à vista.",
+    "clubCounter_other": "{{club}} pede {{fee}} em {{count}} parcelas.",
+    "clubCounterLoan": "{{club}} empresta se você pagar {{fee}} e {{share}}% do salário.",
+    "acceptCounter": "Aceitar contraproposta",
+    "fee": "Valor",
+    "loanFee": "Taxa de empréstimo",
+    "wageShare": "Parte do salário que você paga",
+    "percent": "{{value}}%",
+    "installments": "Pagamento",
+    "upfront": "À vista",
+    "installmentsN_one": "{{count}} parcela",
+    "installmentsN_other": "{{count}} parcelas semestrais",
+    "sellOn": "% de revenda",
+    "noSellOn": "Sem revenda",
+    "sendBid": "Enviar proposta",
+    "termsTitle": "Termos com o jogador",
+    "agreedFee_one": "Taxa combinada com o clube: {{fee}} à vista.",
+    "agreedFee_other": "Taxa combinada com o clube: {{fee}} em {{count}} parcelas.",
+    "playerCounter_one": "{{player}} pede {{wage}}/sem por {{count}} ano, com {{bonus}} de luvas.",
+    "playerCounter_other": "{{player}} pede {{wage}}/sem por {{count}} anos, com {{bonus}} de luvas.",
+    "acceptTerms": "Aceitar e assinar",
+    "wage": "Salário semanal",
+    "years": "Duração",
+    "signingBonus": "Luvas",
+    "releaseClause": "Multa rescisória",
+    "releaseClauseHint": "Vazio = sem multa",
+    "sendTerms": "Enviar termos",
+    "history": "Histórico",
+    "you": "Você",
+    "withdraw": "Desistir da negociação",
+    "log": {
+      "bid": "{{who}} ofereceu {{fee}}",
+      "counter": "{{who}} contrapropôs {{fee}}{{wage}}",
+      "accept": "{{who}} aceitou",
+      "breakOff": "{{who}} encerrou a conversa",
+      "terms": "{{who}} ofereceu {{wage}}/sem",
+      "withdraw": "{{who}} desistiu",
+      "refuse": "{{who}} recusou conversar",
+      "signed": "Contrato assinado",
+      "lost": "O jogador foi para outro clube"
+    },
+    "toast": {
+      "refused": "{{player}} não quis conversar com o clube."
+    }
+  },
+  "contracts": {
+    "subtitle": "Folha {{bill}}/sem de um teto de {{budget}}/sem · folga {{room}}/sem",
+    "timeline": "Vencimentos",
+    "timelineHint": "Pré-contrato com outro clube é possível nos últimos 6 meses",
+    "horizon": {
+      "expiring": "Vencido",
+      "sixMonths": "Até 6 meses",
+      "oneYear": "Até 12 meses",
+      "twoYears": "Até 24 meses",
+      "later": "Mais de 24 meses"
+    },
+    "tableLabel": "Contratos do elenco",
+    "col": {
+      "end": "Vence",
+      "clause": "Multa",
+      "status": "Situação"
+    },
+    "status": {
+      "incoming": "Chega em {{date}}",
+      "loanOut": "Emprestado ao {{club}}",
+      "loanIn": "Emprestado pelo {{club}}",
+      "renewing": "Renovação em conversa",
+      "listed": "À venda",
+      "listedLoan": "Para empréstimo",
+      "listedBoth": "À venda ou empréstimo"
+    },
+    "toast": {
+      "moves_one": "{{count}} movimentação no seu elenco",
+      "moves_other": "{{count}} movimentações no seu elenco"
+    }
+  },
+  "scouting": {
+    "subtitle": "Cada missão custa {{cost}} e leva {{days}} dias · até {{max}} ao mesmo tempo",
+    "missions": "Em campo",
+    "missionsCount": "{{count}} de {{max}}",
+    "missionsEmpty": "Nenhum olheiro em missão. Mande um pelo perfil de qualquer jogador de fora.",
+    "returns": "Volta {{date}}",
+    "reports": "Relatórios",
+    "gradeHint": "Nota comparada ao 11º melhor do seu elenco",
+    "reportsEmpty": "Nenhum relatório ainda.",
+    "col": {
+      "grade": "Nota"
+    },
+    "toast": {
+      "reports_one": "Relatório de olheiro pronto",
+      "reports_other": "{{count}} relatórios de olheiro prontos"
+    }
   }
 }

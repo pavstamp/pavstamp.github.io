@@ -136,6 +136,8 @@ export function generatePlayer(ctx: PlayerGenContext, role: Position): Player {
     suspendedMatches: 0,
     yellowAccum: 0,
     stats: { apps: 0, starts: 0, minutes: 0, goals: 0, assists: 0, yellows: 0, reds: 0, ratingSum: 0 },
+    loan: null,
+    sellOn: null,
   };
 }
 
@@ -174,3 +176,19 @@ export function generateCoach(
   };
 }
 
+
+/**
+ * Jogadores livres no início do mundo (GDD 5.1): gente sem clube, em geral
+ * abaixo do nível da Série A, contratável fora da janela.
+ */
+export function generateFreeAgents(rng: Rng, today: GameDate, nextId: () => string, count: number): Player[] {
+  const out: Player[] = [];
+  for (let i = 0; i < count; i++) {
+    const role = rng.weighted(SQUAD_TEMPLATE);
+    const p = generatePlayer({ rng, today, clubId: null, clubReputation: rng.int(15, 45), nextId }, role);
+    p.contract = null;
+    p.value = marketValue({ ability: p.ability, potential: p.potential, age: ageOn(p.birthDate, today), contractYearsLeft: 0 });
+    out.push(p);
+  }
+  return out;
+}

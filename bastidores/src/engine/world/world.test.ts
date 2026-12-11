@@ -48,7 +48,7 @@ describe('criação do mundo', () => {
   });
 
   it('jogadores têm idade, contrato e valores plausíveis', () => {
-    for (const p of Object.values(w.players)) {
+    for (const p of Object.values(w.players).filter((x) => x.clubId)) {
       const age = ageOn(p.birthDate, w.date);
       expect(age).toBeGreaterThanOrEqual(16);
       expect(age).toBeLessThanOrEqual(36);
@@ -57,6 +57,17 @@ describe('criação do mundo', () => {
       expect(p.contract!.wageWeekly).toBeGreaterThan(0);
       expect(Number.isInteger(p.value)).toBe(true);
     }
+  });
+
+  it('há jogadores livres, sem contrato, e o teto salarial cobre a folha inicial', () => {
+    const free = Object.values(w.players).filter((p) => !p.clubId);
+    expect(free).toHaveLength(60);
+    for (const p of free) expect(p.contract).toBeNull();
+    for (const c of Object.values(w.clubs)) {
+      const bill = Object.values(w.players).filter((p) => p.clubId === c.id).reduce((s, p) => s + (p.contract?.wageWeekly ?? 0), 0);
+      expect(c.finances.wageBudgetWeekly).toBeGreaterThanOrEqual(bill);
+    }
+    expect(w.market.negotiations).toEqual([]);
   });
 
   it('clubes maiores têm elencos melhores, em média', () => {

@@ -185,6 +185,8 @@ export const calendarTemplateSchema = z.object({
   midweekRoundWeeks: z.array(z.number().int().nonnegative()),
   /** Semanas sem rodada (datas FIFA, pausas). */
   breakWeeks: z.array(z.number().int().nonnegative()).default([]),
+  /** Janelas de transferência (MM-DD a MM-DD, inclusivas), GDD 4.3. */
+  transferWindows: z.array(z.object({ from: z.string().regex(/^\d{2}-\d{2}$/), to: z.string().regex(/^\d{2}-\d{2}$/) })).default([]),
 });
 export type CalendarTemplate = z.infer<typeof calendarTemplateSchema>;
 

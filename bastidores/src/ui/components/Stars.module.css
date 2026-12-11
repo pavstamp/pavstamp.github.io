@@ -30,3 +30,13 @@
 .muted .half::after {
   background: var(--text-3);
 }
+
+/* Faixa estimada: barra com contorno, sem preenchimento. */
+.stars .range {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: transparent;
+}
+
+.muted .range {
+  box-shadow: inset 0 0 0 1px var(--text-3);
+}

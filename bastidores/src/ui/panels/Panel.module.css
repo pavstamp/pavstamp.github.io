@@ -65,6 +65,7 @@
 .kv dd {
   margin: 0;
   text-align: right;
+  white-space: nowrap;
 }
 
 .stats {
@@ -127,10 +128,41 @@
   overflow: hidden;
 }
 
+.attrBar {
+  position: relative;
+}
+
 .attrBar span {
   display: block;
   height: 100%;
   background: var(--text-2);
+}
+
+/* Faixa estimada: trecho incerto com contorno, sem preenchimento. */
+.attrBar .attrSpan {
+  position: absolute;
+  top: 0;
+  box-shadow: inset 0 0 0 1px var(--text-2);
+  background: transparent;
+}
+
+.attrRange {
+  grid-template-columns: minmax(0, 1fr) 48px 44px;
+}
+
+.attrRange .attrValue {
+  color: var(--text-2);
+}
+
+.grade {
+  color: var(--text);
+  font-weight: var(--fw-medium);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
 }
 
 .attrHigh .attrBar span {

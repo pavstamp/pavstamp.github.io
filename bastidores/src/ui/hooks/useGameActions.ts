@@ -37,8 +37,22 @@ export function useGameActions() {
       }
     }
 
+    /** Avisos do que aconteceu enquanto o tempo passou (propostas, olheiros, contratos). */
+    function notifyMarket(result: CommandResult | null) {
+      if (!result?.ok) return;
+      const toasts = useToasts.getState();
+      const offers = result.events.filter((e) => e.type === 'offerReceived').length;
+      if (offers) toasts.push(t('market.toast.offers', { count: offers }), 'neutral');
+      const reports = result.events.filter((e) => e.type === 'scoutReport').length;
+      if (reports) toasts.push(t('scouting.toast.reports', { count: reports }), 'neutral');
+      const moves = result.events.filter((e) => e.type === 'transferCompleted' && e.involvesCareerClub).length;
+      if (moves) toasts.push(t('contracts.toast.moves', { count: moves }), 'neutral');
+      if (result.events.some((e) => e.type === 'windowClosing')) toasts.push(t('market.toast.windowClosing'), 'neutral');
+    }
+
     /** Depois de um jogo do clube, a súmula abre sozinha no painel lateral. */
     function showClubMatch(result: CommandResult | null) {
+      notifyMarket(result);
       if (!result?.ok) return;
       const played = result.events.filter((e) => e.type === 'matchPlayed' && e.involvesCareerClub);
       const last = played[played.length - 1];
@@ -47,8 +61,10 @@ export function useGameActions() {
 
     return {
       continueGame: async () => showClubMatch(await run({ type: 'continue' })),
-      advanceDays: async (days: number) => void (await run({ type: 'advanceDays', days })),
-      advanceTo: async (date: GameDate) => void (await run({ type: 'advanceTo', date })),
+      advanceDays: async (days: number) => notifyMarket(await run({ type: 'advanceDays', days })),
+      advanceTo: async (date: GameDate) => notifyMarket(await run({ type: 'advanceTo', date })),
+      /** Qualquer outro comando (mercado, contratos): devolve o resultado. */
+      act: run,
       async takeJob(clubId: string): Promise<boolean> {
         const result = await run({ type: 'takeJob', clubId });
         return result?.ok === true;

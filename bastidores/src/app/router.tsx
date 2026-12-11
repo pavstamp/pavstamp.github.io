@@ -15,6 +15,9 @@ import { ClubSelectScreen } from '../ui/screens/clubs/ClubSelectScreen';
 import { SquadScreen } from '../ui/screens/squad/SquadScreen';
 import { MatchesScreen } from '../ui/screens/matches/MatchesScreen';
 import { CalendarScreen } from '../ui/screens/calendar/CalendarScreen';
+import { MarketScreen } from '../ui/screens/market/MarketScreen';
+import { ContractsScreen } from '../ui/screens/contracts/ContractsScreen';
+import { ScoutingScreen } from '../ui/screens/scouting/ScoutingScreen';
 import { Toaster } from '../ui/components/Toaster';
 import { useSession } from '../ui/stores/session';
 
@@ -73,6 +76,12 @@ const screenRoute = createRoute({
         return <MatchesScreen />;
       case 'calendar':
         return <CalendarScreen />;
+      case 'market':
+        return <MarketScreen />;
+      case 'contracts':
+        return <ContractsScreen />;
+      case 'scouting':
+        return <ScoutingScreen />;
       default:
         return <PlaceholderScreen key={screen} id={screen} />;
     }

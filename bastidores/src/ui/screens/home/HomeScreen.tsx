@@ -84,7 +84,26 @@ export function HomeScreen() {
                 <span>{t('screens.home.colDeadline')}</span>
                 <span>{t('screens.home.colDecision')}</span>
               </div>
-              {summary.club ? (
+              {summary.club && pendingTotal > 0 ? (
+                <>
+                  {summary.pending['market'] ? (
+                    <div className={styles.pendingRow}>
+                      <span className={styles.deadline}>{summary.window.open && summary.window.closesOn ? formatDateShort(summary.window.closesOn, t) : t('screens.home.pendingNow')}</span>
+                      <span>{t('screens.home.pendingMarket', { count: summary.pending['market'] })}</span>
+                      <Button variant="primary" onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'market' } })}>
+                        {t('screens.home.pendingMarketAction')}
+                      </Button>
+                    </div>
+                  ) : null}
+                  {summary.pending['contracts'] ? (
+                    <div className={styles.pendingRow}>
+                      <span className={styles.deadline}>{t('screens.home.pendingSixMonths')}</span>
+                      <span>{t('screens.home.pendingContracts', { count: summary.pending['contracts'] })}</span>
+                      <Button onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'contracts' } })}>{t('screens.home.pendingContractsAction')}</Button>
+                    </div>
+                  ) : null}
+                </>
+              ) : summary.club ? (
                 <EmptyState
                   text={t('screens.home.pendingEmpty')}
                   action={

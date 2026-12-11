@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Engine, createWorld } from './engine';
 import { addDays, gameDate, toIso } from './core/gameDate';
+import { loadGameData, type GameData } from './world/data';
 
 const world = () => createWorld({ seed: 'teste', startYear: 2027 });
 
@@ -46,12 +47,26 @@ describe('Engine: tempo e comandos', () => {
     expect(engine.execute({ type: 'takeJob', clubId: 'aurora' })).toMatchObject({ ok: true });
     const next = engine.query('summary').nextMatch!;
     expect([next.home.id, next.away.id]).toContain('aurora');
-    const result = engine.execute({ type: 'continue' });
-    expect(engine.date).toBe(next.date);
-    const played = result.ok ? result.events.find((e) => e.type === 'matchPlayed' && e.involvesCareerClub) : undefined;
+    // Antes do jogo, o Continuar pode parar em eventos do mercado (propostas, fim da janela).
+    let played;
+    for (let guard = 0; !played && guard < 30; guard++) {
+      const result = engine.execute({ type: 'continue' });
+      played = result.ok ? result.events.find((e) => e.type === 'matchPlayed' && e.involvesCareerClub) : undefined;
+      if (!played) expect(engine.date).toBeLessThan(next.date);
+    }
     expect(played).toBeDefined();
+    expect(engine.date).toBe(next.date);
     const match = engine.query('match', { fixtureId: next.fixtureId });
     expect(match?.fixture.score).not.toBeNull();
+  });
+
+  it('continue para no último dia da janela, antes do jogo', () => {
+    const engine = new Engine(world());
+    engine.execute({ type: 'takeJob', clubId: 'aurora' });
+    engine.execute({ type: 'advanceTo', date: gameDate(2027, 3, 5) });
+    const result = engine.execute({ type: 'continue' });
+    expect(result.ok && result.events.some((e) => e.type === 'windowClosing')).toBe(true);
+    expect(engine.date).toBe(gameDate(2027, 3, 7));
   });
 
   it('takeJob só vale para quem está sem clube e para clubes que existem', () => {
@@ -66,7 +81,7 @@ describe('Engine: tempo e comandos', () => {
     const engine = new Engine(world());
     engine.execute({ type: 'takeJob', clubId: 'cerrado' });
     let guard = 0;
-    while (engine.query('summary').nextMatch && guard++ < 60) engine.execute({ type: 'continue' });
+    while (engine.query('summary').nextMatch && guard++ < 300) engine.execute({ type: 'continue' });
     expect(engine.execute({ type: 'continue' })).toEqual({ ok: false, error: { code: 'seasonOver' } });
     engine.execute({ type: 'advanceDays', days: 40 });
     const table = engine.query('competition', {})!;
@@ -140,7 +155,13 @@ describe('Engine: efeitos dos jogos', () => {
   });
 
   it('a renda do jogo entra no caixa do mandante', () => {
-    const engine = new Engine(world());
+    // Sem janelas, a IA não compra ninguém e o caixa só muda com a renda.
+    const data = loadGameData();
+    const closed: GameData = {
+      ...data,
+      calendars: Object.fromEntries(Object.entries(data.calendars).map(([k, v]) => [k, { ...v, transferWindows: [] }])),
+    };
+    const engine = new Engine(world(), closed);
     const before = engine.snapshot();
     engine.execute({ type: 'continue' });
     const after = engine.snapshot();

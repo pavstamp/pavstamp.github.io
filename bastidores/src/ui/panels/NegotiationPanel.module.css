@@ -1,0 +1,71 @@
+.steps {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  padding-top: var(--sp-2);
+  border-top: 2px solid var(--surface-3);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.stepDone {
+  border-top-color: var(--text-2);
+  color: var(--text-2);
+}
+
+.stepCurrent {
+  border-top-color: var(--accent);
+  color: var(--text);
+}
+
+.good {
+  color: var(--pos);
+  font-weight: var(--fw-medium);
+}
+
+.bad {
+  color: var(--neg);
+  font-weight: var(--fw-medium);
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.log {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logRow {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: baseline;
+  padding: var(--sp-1) 0;
+}

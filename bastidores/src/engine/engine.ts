@@ -29,6 +29,9 @@ import { ageOn } from './people/ability';
 import { simulateMatch } from './sim/match';
 import type { Club, Fixture, MatchReport, Player, WorldState } from './state/world';
 import { loadGameData, type GameData } from './world/data';
+import { MarketService, type MarketResult } from './market/service';
+import { MarketViews } from './market/views';
+import { PRECONTRACT_DAYS } from './market/contracts';
 
 export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
@@ -36,6 +39,8 @@ export const MAX_ADVANCE_DAYS = 366;
 /** Três amarelos acumulados = um jogo de suspensão. */
 export const YELLOWS_FOR_SUSPENSION = 3;
 const SEARCH_LIMIT = 8;
+/** Eventos do mercado que fazem o Continuar parar. */
+const ATTENTION = new Set<DomainEvent['type']>(['offerReceived', 'scoutReport', 'transferCompleted']);
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -61,12 +66,47 @@ export class Engine {
   private rng: Rng;
   private readonly data: GameData;
   private squads = new Map<string, Player[]>();
+  private readonly market: MarketService;
+  private readonly marketViews: MarketViews;
 
   constructor(world: WorldState, data: GameData = loadGameData()) {
     this.world = structuredClone(world);
     this.rng = new Rng(this.world.rng);
     this.data = data;
     this.reindex();
+    const engine = this;
+    this.market = new MarketService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      get calendar() {
+        return engine.calendarTemplate();
+      },
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      reindex: () => this.reindex(),
+    });
+    this.marketViews = new MarketViews({
+      get world() {
+        return engine.world;
+      },
+      market: this.market,
+      clubRef: (id) => this.clubRef(id),
+      playerName,
+      starsFor,
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+    });
+  }
+
+  /** Modelo de calendário da liga do clube (ou da primeira liga). */
+  private calendarTemplate() {
+    const clubId = this.world.career.clubId;
+    const comp =
+      Object.values(this.world.competitions).find((c) => clubId && c.clubIds.includes(clubId)) ?? Object.values(this.world.competitions)[0];
+    const file = comp ? this.data.competitions.find((f) => f.id === comp.id) : undefined;
+    return file ? this.data.calendars[file.calendarId] : undefined;
   }
 
   /** Cópia do estado atual, pronta para o save. */
@@ -94,7 +134,32 @@ export class Engine {
         return this.advance({ until: addDays(this.world.date, MAX_ADVANCE_DAYS), stopOnMatch: true });
       case 'takeJob':
         return this.takeJob(command.clubId);
+      case 'setShortlist':
+        return marketResult(this.market.setShortlist(command));
+      case 'setListing':
+        return this.careerOnly(() => this.market.setListing(command));
+      case 'startNegotiation':
+        return this.careerOnly(() => this.market.startNegotiation(command));
+      case 'submitBid':
+        return this.careerOnly(() => this.market.submitBid(command));
+      case 'acceptCounter':
+        return this.careerOnly(() => this.market.acceptCounter(command));
+      case 'submitTerms':
+        return this.careerOnly(() => this.market.submitTerms(command));
+      case 'withdrawNegotiation':
+        return this.careerOnly(() => this.market.withdrawNegotiation(command));
+      case 'respondOffer':
+        return this.careerOnly(() => this.market.respondOffer(command));
+      case 'releasePlayer':
+        return this.careerOnly(() => this.market.releasePlayer(command));
+      case 'scoutPlayer':
+        return this.careerOnly(() => this.market.scoutPlayer(command));
     }
+  }
+
+  private careerOnly(run: () => MarketResult): CommandResult {
+    if (!this.world.career.clubId) return fail('noCareer');
+    return marketResult(run());
   }
 
   query<K extends QueryType>(type: K, params?: QueryParams<K>): QueryMap[K]['result'] {
@@ -109,6 +174,15 @@ export class Engine {
       match: () => this.matchView(p['fixtureId'] as string),
       calendar: () => this.calendar(p['from'] as GameDate, p['to'] as GameDate),
       search: () => this.search(String(p['text'] ?? '')),
+      marketStatus: () => this.marketViews.status(),
+      marketSearch: () => this.marketViews.search(p as QueryParams<'marketSearch'>),
+      shortlist: () => this.marketViews.shortlist(),
+      negotiations: () => this.marketViews.negotiations(),
+      negotiation: () => this.marketViews.negotiation(String(p['negotiationId'] ?? '')),
+      offers: () => this.marketViews.offers(),
+      contracts: () => this.marketViews.contracts(),
+      transfers: () => this.marketViews.transfers(p['clubId'] as string | undefined, p['limit'] as number | undefined),
+      scouting: () => this.marketViews.scouting(),
     };
     const handler = handlers[type];
     if (!handler) throw new Error(`unknown query ${String(type)}`);
@@ -124,8 +198,15 @@ export class Engine {
     while (this.world.date < until) {
       this.world.date = addDays(this.world.date, 1);
       this.world.career.daysPlayed += 1;
-      const played = this.processDay();
-      let stop = false;
+      const { played, market } = this.processDay();
+      events.push(...market);
+      // Continuar também para no que pede atenção no mercado.
+      let stop = stopOnMatch && careerClub !== null && market.some((e) => ATTENTION.has(e.type));
+      const win = this.market.window();
+      if (careerClub !== null && win.open && win.closesOn === this.world.date) {
+        events.push({ type: 'windowClosing', date: this.world.date });
+        if (stopOnMatch) stop = true;
+      }
       for (const fixture of played) {
         const involves = careerClub !== null && (fixture.homeId === careerClub || fixture.awayId === careerClub);
         if (involves || careerClub === null) events.push({ type: 'matchPlayed', fixtureId: fixture.id, involvesCareerClub: involves });
@@ -138,9 +219,10 @@ export class Engine {
     return { ok: true, events };
   }
 
-  /** Um dia de jogo: recuperação, lesões que terminam e partidas do dia. */
-  private processDay(): Fixture[] {
+  /** Um dia de jogo: mercado, recuperação, lesões que terminam e partidas do dia. */
+  private processDay(): { played: Fixture[]; market: DomainEvent[] } {
     const today = this.world.date;
+    const market = this.market.onDay();
     const playing = new Set<string>();
     const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
     for (const f of todays) {
@@ -156,7 +238,7 @@ export class Engine {
     }
 
     for (const fixture of todays) this.playFixture(fixture);
-    return todays;
+    return { played: todays, market };
   }
 
   private playFixture(fixture: Fixture): void {
@@ -187,6 +269,7 @@ export class Engine {
       if (p) p.suspendedMatches = Math.max(0, p.suspendedMatches - 1);
     }
     this.applyReport(report, score, effects.conditionAfter);
+    this.market.afterMatch(report, home.id, away.id);
   }
 
   private applyReport(report: MatchReport, score: readonly [number, number], conditionAfter: Readonly<Record<string, number>>): void {
@@ -304,16 +387,30 @@ export class Engine {
       club: clubId ? this.clubRef(clubId) : null,
       nextCommitment: next ? { date: next.date, kind: 'match', labelKey: 'commitment.match' } : null,
       nextMatch,
-      pending: {},
+      pending: this.pending(),
       relations: clubId ? { ...this.world.career.relations } : null,
       seasonOver: next === null,
+      window: this.market.window(),
     };
   }
 
+  /** Pendências por tela da barra lateral: só o que pede ação sua. */
+  private pending(): Record<string, number> {
+    const clubId = this.world.career.clubId;
+    if (!clubId) return {};
+    const m = this.world.market;
+    const out: Record<string, number> = {};
+    const market = m.offers.filter((o) => o.status === 'pending').length + m.negotiations.filter((n) => n.stage !== 'closed').length;
+    if (market) out['market'] = market;
+    const expiring = (this.squads.get(clubId) ?? []).filter(
+      (p) => !p.loan && p.contract && p.contract.endDate - this.world.date <= PRECONTRACT_DAYS && !this.market.openNegotiationFor(p.id),
+    ).length;
+    if (expiring) out['contracts'] = expiring;
+    return out;
+  }
+
   private wageBill(clubId: string): Cents {
-    let total: Cents = ZERO;
-    for (const p of this.squads.get(clubId) ?? []) if (p.contract) total = add(total, p.contract.wageWeekly);
-    return total;
+    return this.market.wageBill(clubId);
   }
 
   private squadLevel(clubId: string): number {
@@ -395,6 +492,7 @@ export class Engine {
   private playerView(playerId: string): PlayerView | null {
     const p = this.world.players[playerId];
     if (!p) return null;
+    const knowledge = this.market.knowledgeOf(p);
     const recent: PlayerView['recent'][number][] = [];
     for (let i = this.world.fixtures.length - 1; i >= 0 && recent.length < 5; i--) {
       const f = this.world.fixtures[i] as Fixture;
@@ -423,10 +521,12 @@ export class Engine {
       nationality: p.nationality,
       foot: p.foot,
       club: p.clubId ? this.clubRef(p.clubId) : null,
-      attributes: p.attributes,
-      personality: p.personality,
-      stars: starsFor(p.ability),
-      potentialStars: starsFor(p.potential),
+      knowledge,
+      attributes: this.marketViews.attributeRanges(p, knowledge),
+      personality: knowledge >= 60 ? p.personality : null,
+      stars: this.marketViews.starsRange(p, knowledge, 'ability'),
+      potentialStars: this.marketViews.starsRange(p, knowledge, 'potential'),
+      grade: this.marketViews.grade(p, knowledge),
       condition: p.condition,
       morale: p.morale,
       value: p.value,
@@ -435,6 +535,8 @@ export class Engine {
       suspended: p.suspendedMatches,
       stats: p.stats,
       recent,
+      loan: p.loan ? { parent: this.clubRef(p.loan.parentClubId), until: p.loan.until } : null,
+      market: this.marketViews.playerMarket(p),
     };
   }
 
@@ -531,4 +633,8 @@ export class Engine {
 
 function fail(code: EngineErrorCode): CommandResult {
   return { ok: false, error: { code } };
+}
+
+function marketResult(r: MarketResult): CommandResult {
+  return r.ok ? { ok: true, events: r.events } : fail(r.code);
 }

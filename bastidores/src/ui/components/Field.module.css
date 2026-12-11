@@ -1,0 +1,66 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.input {
+  width: 100%;
+  height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--fs-body);
+  transition: border-color var(--dur-fast) var(--ease-in);
+}
+
+.input:hover {
+  border-color: var(--surface-3);
+}
+
+.input:focus-visible {
+  outline: 0;
+  border-color: var(--accent);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--neg);
+}
+
+.select {
+  padding-right: var(--sp-2);
+  cursor: pointer;
+}
+
+.money {
+  position: relative;
+  display: block;
+}
+
+.currency {
+  position: absolute;
+  top: 50%;
+  left: var(--sp-3);
+  color: var(--text-3);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.moneyInput {
+  padding-left: var(--sp-6);
+  text-align: right;
+}

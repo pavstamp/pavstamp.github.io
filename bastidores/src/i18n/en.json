@@ -68,7 +68,14 @@
       "pendingChooseAction": "See clubs",
       "seasonOver": "The season is over. Season rollover arrives in Phase 7.",
       "openMatch": "Open report",
-      "viewSquad": "View squad"
+      "viewSquad": "View squad",
+      "pendingMarket_one": "{{count}} negotiation or offer awaiting your reply",
+      "pendingMarket_other": "{{count}} negotiations and offers awaiting your reply",
+      "pendingMarketAction": "Open market",
+      "pendingSixMonths": "6 months",
+      "pendingContracts_one": "{{count}} contract expires within six months",
+      "pendingContracts_other": "{{count}} contracts expire within six months",
+      "pendingContractsAction": "View contracts"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -183,7 +190,29 @@
     "invalidDate": "Pick a date between tomorrow and one year ahead.",
     "seasonOver": "There are no more matches this season. Season rollover arrives in Phase 7.",
     "alreadyEmployed": "You already run a club.",
-    "unknownClub": "That club does not exist in this world."
+    "unknownClub": "That club does not exist in this world.",
+    "unknownPlayer": "That player doesn't exist in this world.",
+    "unknownNegotiation": "That negotiation no longer exists.",
+    "unknownOffer": "That offer no longer exists.",
+    "windowClosed": "The transfer window is closed. Outside it, only free agents and pre-contracts.",
+    "ownPlayer": "That player already belongs to your club.",
+    "notOwnPlayer": "That only works with your own players.",
+    "onLoan": "The player is on loan; wait until he returns to his parent club.",
+    "negotiationExists": "There's already an open talk about this player.",
+    "negotiationClosed": "That negotiation is over.",
+    "wrongStage": "The negotiation isn't at that stage.",
+    "invalidBid": "Check the offer values.",
+    "invalidTerms": "Check wage, signing bonus, length and release clause.",
+    "transferBudgetExceeded": "That's above the transfer budget.",
+    "wageBudgetExceeded": "That wage breaks the board's wage cap.",
+    "squadFull": "The squad already has 30 players. Sell, loan or release first.",
+    "squadTooSmall": "The squad can't drop below 22 players.",
+    "tooSoon": "The player just said no. Try again in a month.",
+    "tooEarly": "Pre-contracts only in the last six months of the current deal.",
+    "scoutsBusy": "Every scout is out. Wait for one to come back.",
+    "alreadyKnown": "The club already knows this player well.",
+    "alreadyScouting": "A scout is already watching this player.",
+    "offerClosed": "That offer was already answered or expired."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -231,7 +260,8 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "currency": "€"
   },
   "common": {
     "stars": "Level {{value}} of 5",
@@ -250,7 +280,9 @@
     "nextRound": "Next round",
     "prevMonth": "Previous month",
     "nextMonth": "Next month",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "range": "{{lo}}–{{hi}}",
+    "starsRange": "Level between {{lo}} and {{hi}} of 5"
   },
   "positions": {
     "short": {
@@ -503,7 +535,31 @@
     "foot": "Foot",
     "nationality": "Nation",
     "status": "Status",
-    "fit": "Available"
+    "fit": "Available",
+    "market": "Market",
+    "makeBid": "Make an offer",
+    "signFree": "Sign on a free",
+    "askLoan": "Ask for a loan",
+    "precontract": "Sign pre-contract",
+    "renew": "Renew contract",
+    "openNegotiation": "Open negotiation",
+    "shortlist": "Shortlist",
+    "unshortlist": "Remove from shortlist",
+    "sendScout": "Send a scout ({{cost}})",
+    "scoutingUntil": "Scout watching; report on {{date}}.",
+    "listTransfer": "List for transfer",
+    "unlistTransfer": "Remove from transfer list",
+    "listLoan": "List for loan",
+    "unlistLoan": "Remove from loan list",
+    "release": "Release player",
+    "releaseTitle": "Release {{player}}?",
+    "releaseBody": "The club pays {{cost}} in compensation (half the remaining wages) and the player becomes a free agent. This can't be undone.",
+    "releaseConfirm": "Release {{player}}",
+    "releaseKeep": "Keep in squad",
+    "unknown": "Your department hasn't watched this player yet: attributes are wide estimates.",
+    "partlyKnown": "{{value}}% knowledge: attributes shown as ranges. A scout settles it.",
+    "grade": "Scout report: grade {{grade}}",
+    "onLoanFrom": "On loan from {{club}}"
   },
   "clubPanel": {
     "title": "Club",
@@ -520,5 +576,241 @@
   },
   "relations": {
     "neutral": "Neutral"
+  },
+  "market": {
+    "noClub": "Take over a club to enter the market.",
+    "tabsLabel": "Market sections",
+    "tabs": {
+      "search": "Search",
+      "shortlist": "Shortlist",
+      "negotiations": "Negotiations",
+      "offers": "Offers received",
+      "transfers": "Transfers"
+    },
+    "windowOpenUntil": "Window open until {{date}}",
+    "windowClosedUntil": "Window closed · opens {{date}}. Free agents and pre-contracts still work.",
+    "windowClosed": "Window closed.",
+    "budget": {
+      "transfer": "Budget",
+      "wageRoom": "Wage room",
+      "squad": "Squad",
+      "squadValue": "{{size}} of {{max}}"
+    },
+    "filters": {
+      "name": "Name",
+      "position": "Position",
+      "ageMin": "Min age",
+      "ageMax": "Max age",
+      "valueMax": "Value up to",
+      "wageMax": "Wage up to",
+      "contract": "Contract",
+      "contractUntil": "Until {{year}}",
+      "club": "Club",
+      "anyClub": "All clubs",
+      "freeAgents": "Free agents only",
+      "minLevel": "Min level",
+      "starsMin": "{{value}}+",
+      "any": "Any"
+    },
+    "results_one": "{{count}} player",
+    "results_other": "{{count}} players · showing {{shown}}",
+    "rangeHint": "Outlined stars = estimated range",
+    "searchLabel": "Search results",
+    "noResults": "No players match. Loosen age, value or level.",
+    "shortlistEmpty": "Empty list. Open a player from search and use Shortlist.",
+    "negotiationsEmpty": "No talks yet. Make an offer from a player's profile.",
+    "offersEmpty": "No offers received. List players to attract buyers.",
+    "transfersEmpty": "No transfers recorded this season.",
+    "transfersCount_one": "{{count}} move",
+    "transfersCount_other": "{{count}} moves",
+    "showMyTransfers": "My club only",
+    "showAllTransfers": "Whole league",
+    "flags": {
+      "shortlisted": "On the shortlist",
+      "negotiating": "In negotiation"
+    },
+    "col": {
+      "club": "Club",
+      "potential": "Potential",
+      "kind": "Type",
+      "state": "Status",
+      "fee": "Fee",
+      "updated": "Updated",
+      "date": "Date",
+      "from": "From",
+      "to": "To"
+    },
+    "offerValue": "value {{value}}",
+    "offerFrom": "Transfer offer from {{club}} · {{date}}",
+    "offerLoanFrom": "Loan request from {{club}} · {{date}}",
+    "loanShare": "Pays {{value}}% of wages",
+    "offerExpires": "Reply by {{date}}",
+    "offerStatus": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired",
+      "playerRefused": "Player refused"
+    },
+    "counterFee": "Ask for",
+    "counter": "Counter",
+    "reject": "Reject",
+    "accept": "Accept offer",
+    "transferKind": {
+      "transfer": "Transfer",
+      "loan": "Loan",
+      "free": "Free",
+      "loanReturn": "Loan return",
+      "released": "Released",
+      "expired": "Contract expired"
+    },
+    "toast": {
+      "offers_one": "{{count}} offer arrived for one of your players",
+      "offers_other": "{{count}} offers arrived for your players",
+      "windowClosing": "Last day of the transfer window"
+    }
+  },
+  "negotiation": {
+    "title": "Negotiation",
+    "stepsLabel": "Negotiation stages",
+    "step": {
+      "club": "Club",
+      "player": "Player",
+      "signed": "Signing"
+    },
+    "kind": {
+      "transfer": "Transfer",
+      "loan": "Loan",
+      "free": "Free agent",
+      "precontract": "Pre-contract",
+      "renewal": "Renewal"
+    },
+    "stageShort": {
+      "club": "With the club",
+      "player": "With the player",
+      "closed": "Closed"
+    },
+    "outcome": {
+      "signed": "Deal done with {{player}}.",
+      "brokenOff": "Talks died: the other side ran out of patience.",
+      "withdrawn": "You walked away from the negotiation.",
+      "lost": "{{player}} joined another club before a deal.",
+      "refused": "{{player}} didn't want to talk."
+    },
+    "outcomeShort": {
+      "signed": "Signed",
+      "brokenOff": "Broken off",
+      "withdrawn": "Withdrawn",
+      "lost": "Lost to rival",
+      "refused": "Refused"
+    },
+    "joinsOn": "Joins the club on {{date}}.",
+    "mood": "{{who}} is {{mood}}",
+    "moods": {
+      "calm": "receptive",
+      "impatient": "impatient",
+      "irritated": "irritated"
+    },
+    "roundsLeft_one": "{{count}} round left",
+    "roundsLeft_other": "{{count}} rounds left",
+    "currentWage": "Current wage",
+    "marketWage": "Market wage",
+    "transferBudget": "Your budget",
+    "wageRoom": "Wage room",
+    "bidTitle": "Offer to the club",
+    "loanTitle": "Loan request",
+    "clubCounter_one": "{{club}} wants {{fee}} up front.",
+    "clubCounter_other": "{{club}} wants {{fee}} in {{count}} installments.",
+    "clubCounterLoan": "{{club}} will loan him if you pay {{fee}} and {{share}}% of wages.",
+    "acceptCounter": "Accept counter-offer",
+    "fee": "Fee",
+    "loanFee": "Loan fee",
+    "wageShare": "Share of wages you pay",
+    "percent": "{{value}}%",
+    "installments": "Payment",
+    "upfront": "Up front",
+    "installmentsN_one": "{{count}} installment",
+    "installmentsN_other": "{{count}} half-yearly installments",
+    "sellOn": "Sell-on %",
+    "noSellOn": "No sell-on",
+    "sendBid": "Send offer",
+    "termsTitle": "Personal terms",
+    "agreedFee_one": "Fee agreed with the club: {{fee}} up front.",
+    "agreedFee_other": "Fee agreed with the club: {{fee}} in {{count}} installments.",
+    "playerCounter_one": "{{player}} wants {{wage}}/wk for {{count}} year, with a {{bonus}} signing bonus.",
+    "playerCounter_other": "{{player}} wants {{wage}}/wk for {{count}} years, with a {{bonus}} signing bonus.",
+    "acceptTerms": "Accept and sign",
+    "wage": "Weekly wage",
+    "years": "Length",
+    "signingBonus": "Signing bonus",
+    "releaseClause": "Release clause",
+    "releaseClauseHint": "Empty = no clause",
+    "sendTerms": "Send terms",
+    "history": "History",
+    "you": "You",
+    "withdraw": "Walk away",
+    "log": {
+      "bid": "{{who}} offered {{fee}}",
+      "counter": "{{who}} countered {{fee}}{{wage}}",
+      "accept": "{{who}} accepted",
+      "breakOff": "{{who}} ended the talks",
+      "terms": "{{who}} offered {{wage}}/wk",
+      "withdraw": "{{who}} walked away",
+      "refuse": "{{who}} refused to talk",
+      "signed": "Contract signed",
+      "lost": "The player joined another club"
+    },
+    "toast": {
+      "refused": "{{player}} didn't want to talk to the club."
+    }
+  },
+  "contracts": {
+    "subtitle": "Wage bill {{bill}}/wk of a {{budget}}/wk cap · room {{room}}/wk",
+    "timeline": "Expiry",
+    "timelineHint": "Other clubs can sign a pre-contract in the last 6 months",
+    "horizon": {
+      "expiring": "Expired",
+      "sixMonths": "Within 6 months",
+      "oneYear": "Within 12 months",
+      "twoYears": "Within 24 months",
+      "later": "Over 24 months"
+    },
+    "tableLabel": "Squad contracts",
+    "col": {
+      "end": "Expires",
+      "clause": "Clause",
+      "status": "Status"
+    },
+    "status": {
+      "incoming": "Arrives {{date}}",
+      "loanOut": "On loan at {{club}}",
+      "loanIn": "On loan from {{club}}",
+      "renewing": "Renewal in talks",
+      "listed": "Transfer listed",
+      "listedLoan": "Loan listed",
+      "listedBoth": "Transfer or loan listed"
+    },
+    "toast": {
+      "moves_one": "{{count}} move in your squad",
+      "moves_other": "{{count}} moves in your squad"
+    }
+  },
+  "scouting": {
+    "subtitle": "Each mission costs {{cost}} and takes {{days}} days · up to {{max}} at a time",
+    "missions": "In the field",
+    "missionsCount": "{{count}} of {{max}}",
+    "missionsEmpty": "No scouts out. Send one from any outside player's profile.",
+    "returns": "Back {{date}}",
+    "reports": "Reports",
+    "gradeHint": "Grade compared to your 11th best player",
+    "reportsEmpty": "No reports yet.",
+    "col": {
+      "grade": "Grade"
+    },
+    "toast": {
+      "reports_one": "Scout report ready",
+      "reports_other": "{{count}} scout reports ready"
+    }
   }
 }

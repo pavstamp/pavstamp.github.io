@@ -6,7 +6,7 @@
 export type RngState = readonly [number, number, number, number];
 
 /** Hash de texto → 32 bits (cyrb53 reduzido), para semear a partir de strings. */
-function hashString(text: string, salt: number): number {
+export function hashString(text: string, salt = 0): number {
   let h1 = 0xdeadbeef ^ salt;
   let h2 = 0x41c6ce57 ^ salt;
   for (let i = 0; i < text.length; i++) {

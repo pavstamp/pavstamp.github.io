@@ -1,0 +1,78 @@
+.name {
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bucket {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--surface-3);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.bucket_sixMonths {
+  border-top-color: var(--neg);
+}
+
+.bucket_oneYear {
+  border-top-color: var(--warn);
+}
+
+.bucket_twoYears {
+  border-top-color: var(--text-2);
+}
+
+.bucketCount {
+  font-size: var(--fs-head);
+  font-weight: var(--fw-strong);
+}
+
+.bucketLabel {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.expiring,
+.sixMonths {
+  color: var(--neg);
+}
+
+.oneYear {
+  color: var(--warn);
+}
+
+.twoYears,
+.later {
+  color: var(--text);
+}
+
+.pos {
+  color: var(--pos);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--text-2);
+}

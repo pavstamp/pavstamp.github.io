@@ -9,8 +9,9 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 |------|------|----------|
 | 0 | Fundação | **Concluída** |
 | 1 | Mundo mínimo | **Concluída** |
-| 2 | Mercado | Próxima |
-| 3–8 | — | Pendentes |
+| 2 | Mercado | **Concluída** |
+| 3 | Técnico e pessoas | Próxima |
+| 4–8 | — | Pendentes |
 
 ## Fase 0 · Fundação
 
@@ -198,7 +199,71 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 - O mesmo pendente da Fase 0: salvamento automático, exportar/importar, idioma
   pela interface.
 
-## Próximo: Fase 2 · Mercado
+## Fase 2 · Mercado
 
-Busca de jogadores, lista de observação, negociação de transferências e de
-contratos, propostas recebidas, janelas de transferência, agentes.
+### Feito
+
+- **Janelas de transferência** no modelo de calendário (`transferWindows`, MM-DD):
+  Brasil 1/1–7/3 e 1/7–31/7. A barra superior mostra janela aberta/fechada e
+  quando fecha ou abre. Contratações fora da janela só como pré-contrato.
+- **Negociação em duas etapas** (`market/negotiation.ts`, `market/service.ts`):
+  - *Clube vendedor*: valor, parcelas (1–4, a cada 6 meses), percentual de
+    revenda e, no empréstimo, parte do salário. O vendedor tem um preço pedido e
+    um mínimo escondidos (contrato curto, caixa negativo e importância do jogador
+    mudam os dois) e paciência. Oferta abaixo de metade do pedido ofende; cada
+    contraproposta desce em direção ao mínimo; 3 rodadas no máximo. Multa
+    rescisória paga à vista é aceita sempre.
+  - *Jogador*: salário, luvas, anos (1–5) e multa. Interesse do jogador (reputação,
+    tempo de jogo, salário) define o piso; abaixo de 25 de interesse ele recusa
+    conversar.
+  - Também: jogador livre (sem clube), pré-contrato (últimos 183 dias),
+    renovação (espera de 30 dias após recusa), empréstimo até 31/12.
+- **Propostas recebidas** pelos seus jogadores: aceitar, recusar ou pedir mais
+  (a IA sobe uma vez até o teto dela, depois desiste). Prazo de validade.
+- **Seus jogadores**: colocar à venda ou para empréstimo, rescindir (paga 50% do
+  restante do contrato), elenco entre 22 e 30.
+- **IA do mercado**: às segundas, durante a janela, clubes compram por
+  necessidade de posição e fazem até 2 propostas por semana pelos seus jogadores.
+- **Observação (scouting)**: conhecimento de 0 a 100 por jogador. Atributos e
+  estrelas aparecem como faixas que estreitam com o conhecimento; jogos vistos
+  somam 20 (até 60); missões de 7 dias (até 3, € 3 mil) levam a 100. Nota A–E
+  comparando com o seu elenco.
+- **Dinheiro**: parcelas pagas nas datas, revenda paga ao clube de origem,
+  verba de transferências e teto salarial checados em cada etapa.
+- **Telas**: Mercado (busca com filtros, observados, negociações, propostas,
+  movimentações), painel de negociação (etapas, humor, histórico, desistir),
+  Contratos (linha do tempo dos vencimentos), Observação. A Mesa mostra
+  propostas, negociações abertas e contratos vencendo.
+- **Continuar** para em proposta recebida, relatório de observação,
+  transferência concluída e no último dia da janela.
+- **Save v3** com o estado do mercado; migração v2 → v3.
+- **Testes** (141): regras de negociação, contratos, scouting e janelas (24) e
+  integração do mercado no motor (20), além dos anteriores.
+
+### Decisões
+
+20. **Respostas imediatas**: clube e jogador respondem na hora a cada oferta, sem
+    esperar dias. Mais simples e mantém o ritmo; prazos entram só nas propostas
+    recebidas.
+21. **Venda devolve 50%** do valor à verba de transferências (o resto vai para o
+    caixa). O caixa pode ficar negativo; finanças de verdade são a Fase 4.
+22. **Teto salarial** = o maior entre o valor do arquivo e a folha atual × 1,1,
+    para todo clube começar com alguma folga.
+23. **60 jogadores livres** gerados no início do mundo.
+24. **Contratos terminam sempre em 31/12**; assinar no segundo semestre conta um
+    ano a mais. Empréstimos também vão até 31/12.
+25. **IA semanal às segundas**, com chance de 35% por clube e até 6 negócios por
+    semana no mundo, para não esvaziar elencos.
+26. **Faixas de atributo** com deslocamento determinístico (hash do jogador), para
+    a faixa não "pular" a cada consulta.
+
+### Ainda não feito
+
+- Exame médico e inscrição na competição, leilões entre clubes, jogador
+  insatisfeito pedindo para sair, troca de jogadores e direitos parciais.
+- Agentes e pedidos do técnico por posição: entram na Fase 3.
+- Bundle principal cresceu (~900 kB): dividir por rota segue pendente.
+
+## Próximo: Fase 3 · Técnico e pessoas
+
+Técnico, staff e agentes; mensagens e reuniões. Marco: primeira versão jogável.
