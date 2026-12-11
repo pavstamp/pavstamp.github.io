@@ -4,13 +4,14 @@ import styles from './Crest.module.css';
 export interface CrestProps {
   /** Até 3 letras. Sem valor: escudo vazio (diretor sem clube). */
   initials?: string | undefined;
-  /** Cor primária vinda dos dados do clube. */
+  /** Cores vindas dos dados do clube. */
   color?: string | undefined;
+  secondary?: string | undefined;
   size?: number;
 }
 
-export function Crest({ initials, color, size = 28 }: CrestProps) {
-  const style = color ? ({ '--crest-primary': color } as CSSProperties) : undefined;
+export function Crest({ initials, color, secondary, size = 28 }: CrestProps) {
+  const style = color ? ({ '--crest-primary': color, ...(secondary ? { '--crest-secondary': secondary } : {}) } as CSSProperties) : undefined;
   return (
     <svg
       className={[styles.crest, !initials && styles.empty].filter(Boolean).join(' ')}

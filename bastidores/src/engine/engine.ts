@@ -265,8 +265,8 @@ export class Engine {
 
   private clubRef(id: string): ClubRef {
     const c = this.world.clubs[id];
-    if (!c) return { id, name: id, shortName: id.slice(0, 3).toUpperCase(), primaryColor: '#808080', secondaryColor: '#808080' };
-    return { id: c.id, name: c.name, shortName: c.shortName, primaryColor: c.colors.primary, secondaryColor: c.colors.secondary };
+    if (!c) return { id, name: id, popularName: id, shortName: id.slice(0, 3).toUpperCase(), primaryColor: '#808080', secondaryColor: '#808080' };
+    return { id: c.id, name: c.name, popularName: c.popularName, shortName: c.shortName, primaryColor: c.colors.primary, secondaryColor: c.colors.secondary };
   }
 
   private fixtureView(f: Fixture): FixtureView {
@@ -515,7 +515,7 @@ export class Engine {
     if (q.length < 2) return [];
     const hits: SearchHit[] = [];
     for (const c of Object.values(this.world.clubs)) {
-      if (normalize(`${c.name} ${c.shortName} ${c.nickname ?? ''} ${c.city}`).includes(q)) {
+      if (normalize(`${c.name} ${c.popularName} ${c.shortName} ${c.nickname ?? ''} ${c.city}`).includes(q)) {
         hits.push({ kind: 'club', id: c.id, label: c.name, detail: c.city });
       }
     }

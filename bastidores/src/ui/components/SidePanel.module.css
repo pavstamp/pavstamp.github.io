@@ -1,0 +1,39 @@
+.panel {
+  position: fixed;
+  z-index: 20;
+  top: calc(var(--club-stripe-h) + var(--topbar-h));
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--panel-w), 100vw);
+  border-left: 1px solid var(--line);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-float);
+}
+
+.panel:focus {
+  outline: none;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-3) var(--sp-2) var(--sp-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  overflow: hidden;
+  font-size: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+}

@@ -1,0 +1,240 @@
+.score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: center;
+  padding: var(--sp-6) var(--sp-6) var(--sp-3);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-1);
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.side:hover .sideName {
+  color: var(--accent);
+}
+
+.sideName {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.goals {
+  font-size: 40px;
+}
+
+.ft {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 var(--sp-6) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  text-align: center;
+}
+
+.events {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: 28px;
+}
+
+.minute {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  text-align: right;
+}
+
+.evBody {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.evAway .evBody {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  margin-left: auto;
+  text-align: right;
+}
+
+.evGoal {
+  font-weight: var(--fw-strong);
+}
+
+.evExtra {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mark {
+  flex: none;
+  width: 10px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+.mark_goal {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.mark_yellow {
+  background: var(--accent);
+}
+
+.mark_red {
+  background: var(--neg);
+}
+
+.mark_injury {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--neg);
+  border-radius: 2px;
+}
+
+.mark_sub {
+  width: 10px;
+  height: 2px;
+  background: var(--text-3);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-1) 0;
+}
+
+.statHead {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: baseline;
+}
+
+.statHead > :last-child {
+  text-align: right;
+}
+
+.statLabel {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  text-align: center;
+}
+
+.statBar {
+  height: 4px;
+  border-radius: 1px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.statHome {
+  display: block;
+  height: 100%;
+  background: var(--text-2);
+}
+
+.motm {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.lineups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+.formation {
+  margin-bottom: var(--sp-1);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.lineup {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.player {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 28px;
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: 28px;
+}
+
+.firstSub {
+  margin-top: var(--sp-1);
+  padding-top: var(--sp-1);
+  border-top: 1px solid var(--line);
+}
+
+.playerName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rating {
+  color: var(--text-2);
+  text-align: right;
+}
+
+.ratingHigh {
+  color: var(--pos);
+  font-weight: var(--fw-strong);
+}
+
+.ratingLow {
+  color: var(--neg);
+}

@@ -6,6 +6,9 @@ import {
   type Command,
   type CommandResult,
   type EngineErrorCode,
+  type QueryParams,
+  type QueryResult,
+  type QueryType,
   type ShellSummary,
 } from '../engine';
 import type { SaveMeta } from '../persistence/db';
@@ -39,6 +42,8 @@ export interface EngineHostApi {
   currentSaveId(): Promise<string | null>;
   command(command: Command): Promise<HostResult<CommandResponse>>;
   summary(): Promise<HostResult<ShellSummary>>;
+  /** Consultas de leitura para as telas (elenco, tabela, súmula…). */
+  query<K extends QueryType>(type: K, params: QueryParams<K>): Promise<HostResult<QueryResult<K>>>;
 }
 
 interface Session {
@@ -123,6 +128,11 @@ export function createEngineHost({ repo, clock = () => Date.now(), newId, newSee
     async summary() {
       if (!session) return noCareer;
       return { ok: true, value: session.engine.query('summary') };
+    },
+
+    async query(type, params) {
+      if (!session) return noCareer;
+      return { ok: true, value: session.engine.query(type, params) };
     },
   };
 

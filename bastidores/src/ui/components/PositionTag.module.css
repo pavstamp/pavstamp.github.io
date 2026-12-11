@@ -1,0 +1,31 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: var(--tag-h);
+  padding: 0 var(--sp-1);
+  border-radius: var(--radius-tag);
+  color: var(--pos-ink);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-strong);
+  line-height: 1;
+  text-decoration: none;
+  cursor: default;
+}
+
+.GK {
+  background: var(--pos-gk);
+}
+
+.DF {
+  background: var(--pos-df);
+}
+
+.MF {
+  background: var(--pos-mf);
+}
+
+.FW {
+  background: var(--pos-fw);
+}

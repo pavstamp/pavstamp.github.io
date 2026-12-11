@@ -53,7 +53,22 @@
       "colDecision": "Decision",
       "calendarTitle": "Calendar",
       "calendarEmpty": "No matches scheduled this month.",
-      "today": "Today"
+      "today": "Today",
+      "subtitleClub": "{{club}} · {{season}} season · career day {{day}}",
+      "nextMatch": "Next match",
+      "nextMatchNone": "No match scheduled.",
+      "lastResults": "Recent results",
+      "lastResultsEmpty": "The club has not played this season yet.",
+      "table": "League position",
+      "tablePosition": "{{position}}",
+      "tablePoints_one": "{{count}} point",
+      "tablePoints_other": "{{count}} points",
+      "pendingChooseClub": "Choose a club to run",
+      "pendingNow": "Now",
+      "pendingChooseAction": "See clubs",
+      "seasonOver": "The season is over. Season rollover arrives in Phase 7.",
+      "openMatch": "Open report",
+      "viewSquad": "View squad"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -93,7 +108,7 @@
   "shell": {
     "back": "Back",
     "forward": "Forward",
-    "searchPlaceholder": "Player, club, agent…",
+    "searchPlaceholder": "Player, club, screen…",
     "searchOpen": "Open search",
     "continue": "Continue",
     "next": "Next: {{label}} · {{date}}",
@@ -117,10 +132,12 @@
   },
   "palette": {
     "label": "Global search",
-    "inputLabel": "Search screens, players, clubs and agents",
+    "inputLabel": "Search screens, players and clubs",
     "screensGroup": "Screens",
     "empty": "Nothing found for “{{query}}”.",
-    "hint": "↑↓ to choose · Enter to open · Esc to close"
+    "hint": "↑↓ to choose · Enter to open · Esc to close",
+    "playersGroup": "Players",
+    "clubsGroup": "Clubs"
   },
   "start": {
     "newCareerTitle": "New career",
@@ -129,7 +146,7 @@
     "saveNameRequired": "Name the save so you can find it later.",
     "seasonLabel": "Starting season",
     "seasonValue": "{{season}} · starts on 2 January",
-    "seasonHint": "The director starts without a club in this version.",
+    "seasonHint": "After creating it you can choose a club or start without one.",
     "startCareer": "Start career",
     "starting": "Building the world…",
     "savesTitle": "Saved careers",
@@ -162,7 +179,11 @@
     "saveCorrupted": "The save is damaged and could not be opened. Your other saves are intact.",
     "saveTooNew": "This save was made by a newer version of the game. Update Bastidores to open it.",
     "workerFailed": "The game engine stopped responding. Reload the page; your last save is kept.",
-    "storageUnavailable": "The browser blocked local storage. Leave private mode to save careers."
+    "storageUnavailable": "The browser blocked local storage. Leave private mode to save careers.",
+    "invalidDate": "Pick a date between tomorrow and one year ahead.",
+    "seasonOver": "There are no more matches this season. Season rollover arrives in Phase 7.",
+    "alreadyEmployed": "You already run a club.",
+    "unknownClub": "That club does not exist in this world."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -211,5 +232,293 @@
       "November",
       "December"
     ]
+  },
+  "common": {
+    "stars": "Level {{value}} of 5",
+    "closePanel": "Close panel",
+    "sortBy": "Sort",
+    "home": "Home",
+    "away": "Away",
+    "vs": "v",
+    "perWeek": "{{value}}/wk",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "none": "—",
+    "round": "Round {{n}}",
+    "roundOf": "Round {{n}} of {{total}}",
+    "prevRound": "Previous round",
+    "nextRound": "Next round",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "loading": "Loading…"
+  },
+  "positions": {
+    "short": {
+      "GK": "GK",
+      "RB": "RB",
+      "CB": "CB",
+      "LB": "LB",
+      "DM": "DM",
+      "CM": "CM",
+      "AM": "AM",
+      "RW": "RW",
+      "LW": "LW",
+      "ST": "ST"
+    },
+    "long": {
+      "GK": "Goalkeeper",
+      "RB": "Right back",
+      "CB": "Centre back",
+      "LB": "Left back",
+      "DM": "Defensive midfielder",
+      "CM": "Central midfielder",
+      "AM": "Attacking midfielder",
+      "RW": "Right winger",
+      "LW": "Left winger",
+      "ST": "Striker"
+    }
+  },
+  "foot": {
+    "left": "Left",
+    "right": "Right",
+    "both": "Either"
+  },
+  "attributes": {
+    "groups": {
+      "technical": "Technical",
+      "mental": "Mental",
+      "physical": "Physical",
+      "goalkeeping": "Goalkeeping"
+    },
+    "finishing": "Finishing",
+    "passing": "Passing",
+    "dribbling": "Dribbling",
+    "crossing": "Crossing",
+    "tackling": "Tackling",
+    "heading": "Heading",
+    "vision": "Vision",
+    "positioning": "Positioning",
+    "composure": "Composure",
+    "workRate": "Work rate",
+    "pace": "Pace",
+    "stamina": "Stamina",
+    "strength": "Strength",
+    "handling": "Handling",
+    "reflexes": "Reflexes"
+  },
+  "personality": {
+    "title": "Personality",
+    "professionalism": "Professionalism",
+    "ambition": "Ambition",
+    "loyalty": "Loyalty",
+    "temperament": "Temperament"
+  },
+  "injuries": {
+    "muscle": "Muscle strain",
+    "hamstring": "Hamstring injury",
+    "ankle": "Sprained ankle",
+    "knee": "Knee injury",
+    "bruise": "Knock"
+  },
+  "expectation": {
+    "title": "Challenge for the title",
+    "continental": "Reach the Libertadores",
+    "topHalf": "Top half",
+    "midTable": "Mid-table",
+    "survival": "Avoid relegation"
+  },
+  "difficulty": {
+    "easy": "Easy",
+    "normal": "Normal",
+    "hard": "Hard",
+    "veryHard": "Very hard"
+  },
+  "clubModel": {
+    "association": "Members' club",
+    "saf": "Company (SAF)"
+  },
+  "commitment": {
+    "match": "Match"
+  },
+  "clubSelect": {
+    "title": "Choose a club",
+    "subtitle": "{{competition}} · {{season}} season · {{count}} clubs. You join as director of football.",
+    "unemployed": "Start without a club",
+    "tableLabel": "Available clubs",
+    "col": {
+      "club": "Club",
+      "expectation": "Board target",
+      "squad": "Squad",
+      "budget": "Budget",
+      "wageBill": "Wages/wk",
+      "difficulty": "Difficulty"
+    },
+    "detail": {
+      "stadium": "Stadium",
+      "capacity": "{{value}} seats",
+      "model": "Ownership",
+      "reputation": "Reputation",
+      "expectation": "Board target",
+      "budget": "Transfer budget",
+      "wageBill": "Wage bill",
+      "wageBudget": "Wage ceiling",
+      "balance": "Cash",
+      "debt": "Debt",
+      "squad": "Squad level",
+      "title": "Club profile"
+    },
+    "take": "Join {{club}}",
+    "pick": "Pick a club from the list to see details.",
+    "taken": "Contract signed: you now run football at {{club}}"
+  },
+  "squad": {
+    "subtitle": "{{coach}} · {{formation}} · {{count}} players",
+    "noCoach": "No coach",
+    "tableLabel": "First-team squad",
+    "wageBill": "Wages {{value}}/wk",
+    "col": {
+      "pos": "Pos",
+      "name": "Player",
+      "age": "Age",
+      "level": "Level",
+      "condition": "Condition",
+      "morale": "Morale",
+      "apps": "Apps",
+      "goals": "Gls",
+      "assists": "Ast",
+      "rating": "Rating",
+      "wage": "Wage/wk",
+      "contract": "Contract",
+      "value": "Value",
+      "status": "Status"
+    },
+    "injured": "Injured until {{date}}",
+    "suspended_one": "Suspended for {{count}} match",
+    "suspended_other": "Suspended for {{count}} matches",
+    "noClubText": "Without a club there is no squad to run.",
+    "noClubAction": "Choose a club"
+  },
+  "matches": {
+    "subtitle": "{{competition}} · {{season}} season · round {{round}} of {{rounds}}",
+    "standings": "Table",
+    "fixtures": "Fixtures",
+    "tableLabel": "League table",
+    "col": {
+      "pos": "#",
+      "club": "Club",
+      "played": "P",
+      "won": "W",
+      "drawn": "D",
+      "lost": "L",
+      "gf": "GF",
+      "ga": "GA",
+      "gd": "GD",
+      "points": "Pts",
+      "form": "Form"
+    },
+    "form": {
+      "W": "W",
+      "D": "D",
+      "L": "L"
+    },
+    "formLabel": {
+      "W": "Win",
+      "D": "Draw",
+      "L": "Loss"
+    },
+    "zones": {
+      "title": "Leader",
+      "relegation": "Relegation zone"
+    },
+    "notPlayed": "To play",
+    "openReport": "Open match report for {{home}} v {{away}}"
+  },
+  "calendar": {
+    "subtitle": "Your club's matches this month. Pick a day to simulate up to it.",
+    "subtitleAll": "Without a club the calendar shows every match.",
+    "simulateTo": "Simulate to {{date}}",
+    "pickDay": "Pick a future day",
+    "matchesCount_one": "{{count}} match",
+    "matchesCount_other": "{{count}} matches",
+    "gridLabel": "Days of the month"
+  },
+  "match": {
+    "title": "Match report",
+    "fullTime": "Full time",
+    "meta": "{{competition}} · round {{round}} · {{date}}",
+    "attendance": "{{value}} attendance",
+    "gate": "Gate {{value}}",
+    "events": "Events",
+    "stats": "Stats",
+    "lineups": "Line-ups",
+    "motm": "Player of the match",
+    "sub": "Substitution",
+    "penalty": "pen.",
+    "assist": "ast. {{name}}",
+    "injuryDays_one": "{{count}} day out",
+    "injuryDays_other": "{{count}} days out",
+    "statPossession": "Possession",
+    "statShots": "Shots",
+    "statOnTarget": "On target",
+    "statXg": "Expected goals (xG)",
+    "noEvents": "No goals, cards or injuries.",
+    "minute": "{{m}}'",
+    "starters": "Starters",
+    "bench": "Came on",
+    "rating": "Rating",
+    "event": {
+      "goal": "Goal",
+      "yellow": "Yellow",
+      "red": "Red",
+      "injury": "Injury",
+      "sub": "Sub"
+    }
+  },
+  "player": {
+    "title": "Player",
+    "age": "{{age}} years old",
+    "born": "Born {{date}}",
+    "level": "Level",
+    "potential": "Potential",
+    "condition": "Condition",
+    "morale": "Morale",
+    "value": "Market value",
+    "contract": "Contract",
+    "wage": "Wage",
+    "until": "Until {{date}}",
+    "clause": "Release clause",
+    "noContract": "No contract",
+    "free": "Free agent",
+    "season": "Season",
+    "apps": "Apps",
+    "starts": "Starts",
+    "minutes": "Minutes",
+    "goals": "Goals",
+    "assists": "Assists",
+    "yellows": "Yellows",
+    "reds": "Reds",
+    "avgRating": "Avg rating",
+    "recent": "Recent matches",
+    "noRecent": "Has not played this season.",
+    "foot": "Foot",
+    "nationality": "Nation",
+    "status": "Status",
+    "fit": "Available"
+  },
+  "clubPanel": {
+    "title": "Club",
+    "squad": "Squad",
+    "coach": "Coach",
+    "stadium": "Stadium",
+    "reputation": "Reputation",
+    "position": "Position"
+  },
+  "morale": {
+    "low": "Shaken",
+    "ok": "Steady",
+    "high": "Confident"
+  },
+  "relations": {
+    "neutral": "Neutral"
   }
 }

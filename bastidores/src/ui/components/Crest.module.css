@@ -6,10 +6,13 @@
 
 .outer {
   fill: var(--crest-primary, var(--text-3));
+  stroke: var(--text-3);
+  stroke-width: 1;
 }
 
+/* Miolo na cor secundária, iniciais na primária: legível com qualquer par. */
 .inner {
-  fill: var(--surface-1);
+  fill: var(--crest-secondary, var(--surface-1));
 }
 
 .initials {

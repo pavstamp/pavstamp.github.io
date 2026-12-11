@@ -49,6 +49,8 @@ export type CommandResult =
 export interface ClubRef {
   readonly id: string;
   readonly name: string;
+  /** Nome curto de uso diário; listas e tabelas usam este. */
+  readonly popularName: string;
   readonly shortName: string;
   readonly primaryColor: string;
   readonly secondaryColor: string;

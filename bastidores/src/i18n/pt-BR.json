@@ -53,7 +53,22 @@
       "colDecision": "Decisão",
       "calendarTitle": "Calendário",
       "calendarEmpty": "Nenhum jogo marcado neste mês.",
-      "today": "Hoje"
+      "today": "Hoje",
+      "subtitleClub": "{{club}} · temporada {{season}} · {{day}}º dia de carreira",
+      "nextMatch": "Próximo jogo",
+      "nextMatchNone": "Nenhum jogo marcado.",
+      "lastResults": "Últimos resultados",
+      "lastResultsEmpty": "O clube ainda não jogou nesta temporada.",
+      "table": "Na tabela",
+      "tablePosition": "{{position}}º lugar",
+      "tablePoints_one": "{{count}} ponto",
+      "tablePoints_other": "{{count}} pontos",
+      "pendingChooseClub": "Escolher um clube para dirigir",
+      "pendingNow": "Agora",
+      "pendingChooseAction": "Ver clubes",
+      "seasonOver": "A temporada acabou. A virada de temporada chega na Fase 7.",
+      "openMatch": "Abrir súmula",
+      "viewSquad": "Ver elenco"
     },
     "placeholder": {
       "comingIn": "Chega na Fase {{phase}} · {{phaseName}}"
@@ -93,7 +108,7 @@
   "shell": {
     "back": "Voltar",
     "forward": "Avançar",
-    "searchPlaceholder": "Jogador, clube, agente…",
+    "searchPlaceholder": "Jogador, clube, tela…",
     "searchOpen": "Abrir busca",
     "continue": "Continuar",
     "next": "Próximo: {{label}} · {{date}}",
@@ -117,10 +132,12 @@
   },
   "palette": {
     "label": "Busca global",
-    "inputLabel": "Buscar telas, jogadores, clubes e agentes",
+    "inputLabel": "Buscar telas, jogadores e clubes",
     "screensGroup": "Telas",
     "empty": "Nada encontrado para “{{query}}”.",
-    "hint": "↑↓ para escolher · Enter para abrir · Esc para fechar"
+    "hint": "↑↓ para escolher · Enter para abrir · Esc para fechar",
+    "playersGroup": "Jogadores",
+    "clubsGroup": "Clubes"
   },
   "start": {
     "newCareerTitle": "Nova carreira",
@@ -129,7 +146,7 @@
     "saveNameRequired": "Dê um nome ao save para encontrá-lo depois.",
     "seasonLabel": "Temporada inicial",
     "seasonValue": "{{season}} · começa em 2 de janeiro",
-    "seasonHint": "O diretor começa sem clube nesta versão.",
+    "seasonHint": "Depois de criar, você escolhe um clube ou começa sem clube.",
     "startCareer": "Começar carreira",
     "starting": "Preparando o mundo…",
     "savesTitle": "Carreiras salvas",
@@ -162,7 +179,11 @@
     "saveCorrupted": "O save está danificado e não pôde ser aberto. Os outros saves continuam intactos.",
     "saveTooNew": "Este save foi criado por uma versão mais nova do jogo. Atualize o Bastidores para abri-lo.",
     "workerFailed": "O motor do jogo parou de responder. Recarregue a página; o último save está guardado.",
-    "storageUnavailable": "O navegador bloqueou o armazenamento local. Saia do modo anônimo para salvar carreiras."
+    "storageUnavailable": "O navegador bloqueou o armazenamento local. Saia do modo anônimo para salvar carreiras.",
+    "invalidDate": "Escolha uma data entre amanhã e um ano à frente.",
+    "seasonOver": "Não há mais jogos nesta temporada. A virada de temporada chega na Fase 7.",
+    "alreadyEmployed": "Você já dirige um clube.",
+    "unknownClub": "Esse clube não existe neste mundo."
   },
   "format": {
     "moneyMillions": "€ {{value}} mi",
@@ -211,5 +232,293 @@
       "Novembro",
       "Dezembro"
     ]
+  },
+  "common": {
+    "stars": "Nível {{value}} de 5",
+    "closePanel": "Fechar painel",
+    "sortBy": "Ordenar",
+    "home": "Casa",
+    "away": "Fora",
+    "vs": "x",
+    "perWeek": "{{value}}/sem",
+    "years_one": "{{count}} ano",
+    "years_other": "{{count}} anos",
+    "none": "—",
+    "round": "Rodada {{n}}",
+    "roundOf": "Rodada {{n}} de {{total}}",
+    "prevRound": "Rodada anterior",
+    "nextRound": "Próxima rodada",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "loading": "Carregando…"
+  },
+  "positions": {
+    "short": {
+      "GK": "GOL",
+      "RB": "LD",
+      "CB": "ZAG",
+      "LB": "LE",
+      "DM": "VOL",
+      "CM": "MC",
+      "AM": "MEI",
+      "RW": "PD",
+      "LW": "PE",
+      "ST": "ATA"
+    },
+    "long": {
+      "GK": "Goleiro",
+      "RB": "Lateral-direito",
+      "CB": "Zagueiro",
+      "LB": "Lateral-esquerdo",
+      "DM": "Volante",
+      "CM": "Meio-campista",
+      "AM": "Meia-atacante",
+      "RW": "Ponta-direita",
+      "LW": "Ponta-esquerda",
+      "ST": "Atacante"
+    }
+  },
+  "foot": {
+    "left": "Canhoto",
+    "right": "Destro",
+    "both": "Ambidestro"
+  },
+  "attributes": {
+    "groups": {
+      "technical": "Técnicos",
+      "mental": "Mentais",
+      "physical": "Físicos",
+      "goalkeeping": "Goleiro"
+    },
+    "finishing": "Finalização",
+    "passing": "Passe",
+    "dribbling": "Drible",
+    "crossing": "Cruzamento",
+    "tackling": "Desarme",
+    "heading": "Cabeceio",
+    "vision": "Visão de jogo",
+    "positioning": "Posicionamento",
+    "composure": "Frieza",
+    "workRate": "Entrega",
+    "pace": "Velocidade",
+    "stamina": "Fôlego",
+    "strength": "Força",
+    "handling": "Firmeza",
+    "reflexes": "Reflexos"
+  },
+  "personality": {
+    "title": "Personalidade",
+    "professionalism": "Profissionalismo",
+    "ambition": "Ambição",
+    "loyalty": "Lealdade",
+    "temperament": "Temperamento"
+  },
+  "injuries": {
+    "muscle": "Lesão muscular",
+    "hamstring": "Lesão na coxa",
+    "ankle": "Entorse no tornozelo",
+    "knee": "Lesão no joelho",
+    "bruise": "Pancada"
+  },
+  "expectation": {
+    "title": "Brigar pelo título",
+    "continental": "Vaga na Libertadores",
+    "topHalf": "Primeira metade",
+    "midTable": "Meio de tabela",
+    "survival": "Escapar do rebaixamento"
+  },
+  "difficulty": {
+    "easy": "Fácil",
+    "normal": "Normal",
+    "hard": "Difícil",
+    "veryHard": "Muito difícil"
+  },
+  "clubModel": {
+    "association": "Associação",
+    "saf": "SAF"
+  },
+  "commitment": {
+    "match": "Jogo"
+  },
+  "clubSelect": {
+    "title": "Escolha um clube",
+    "subtitle": "{{competition}} · temporada {{season}} · {{count}} clubes. Você assume como diretor de futebol.",
+    "unemployed": "Começar sem clube",
+    "tableLabel": "Clubes disponíveis",
+    "col": {
+      "club": "Clube",
+      "expectation": "Meta da diretoria",
+      "squad": "Elenco",
+      "budget": "Verba",
+      "wageBill": "Folha/sem",
+      "difficulty": "Dificuldade"
+    },
+    "detail": {
+      "stadium": "Estádio",
+      "capacity": "{{value}} lugares",
+      "model": "Modelo",
+      "reputation": "Reputação",
+      "expectation": "Meta da diretoria",
+      "budget": "Verba para contratações",
+      "wageBill": "Folha salarial",
+      "wageBudget": "Teto da folha",
+      "balance": "Caixa",
+      "debt": "Dívida",
+      "squad": "Nível do elenco",
+      "title": "Ficha do clube"
+    },
+    "take": "Assumir o {{club}}",
+    "pick": "Escolha um clube na lista para ver os detalhes.",
+    "taken": "Contrato assinado: você agora dirige o futebol de {{club}}"
+  },
+  "squad": {
+    "subtitle": "{{coach}} · {{formation}} · {{count}} jogadores",
+    "noCoach": "Sem técnico",
+    "tableLabel": "Elenco profissional",
+    "wageBill": "Folha {{value}}/sem",
+    "col": {
+      "pos": "Pos",
+      "name": "Jogador",
+      "age": "Idade",
+      "level": "Nível",
+      "condition": "Condição",
+      "morale": "Moral",
+      "apps": "J",
+      "goals": "G",
+      "assists": "A",
+      "rating": "Nota",
+      "wage": "Salário/sem",
+      "contract": "Contrato",
+      "value": "Valor",
+      "status": "Situação"
+    },
+    "injured": "Lesionado até {{date}}",
+    "suspended_one": "Suspenso por {{count}} jogo",
+    "suspended_other": "Suspenso por {{count}} jogos",
+    "noClubText": "Sem clube, não há elenco para dirigir.",
+    "noClubAction": "Escolher clube"
+  },
+  "matches": {
+    "subtitle": "{{competition}} · temporada {{season}} · rodada {{round}} de {{rounds}}",
+    "standings": "Classificação",
+    "fixtures": "Jogos",
+    "tableLabel": "Classificação",
+    "col": {
+      "pos": "#",
+      "club": "Clube",
+      "played": "J",
+      "won": "V",
+      "drawn": "E",
+      "lost": "D",
+      "gf": "GP",
+      "ga": "GC",
+      "gd": "SG",
+      "points": "Pts",
+      "form": "Últimos"
+    },
+    "form": {
+      "W": "V",
+      "D": "E",
+      "L": "D"
+    },
+    "formLabel": {
+      "W": "Vitória",
+      "D": "Empate",
+      "L": "Derrota"
+    },
+    "zones": {
+      "title": "Líder",
+      "relegation": "Zona de rebaixamento"
+    },
+    "notPlayed": "A jogar",
+    "openReport": "Ver súmula de {{home}} x {{away}}"
+  },
+  "calendar": {
+    "subtitle": "Jogos do seu clube no mês. Escolha um dia para simular até ele.",
+    "subtitleAll": "Sem clube: o calendário mostra a rodada inteira.",
+    "simulateTo": "Simular até {{date}}",
+    "pickDay": "Escolha um dia futuro",
+    "matchesCount_one": "{{count}} jogo",
+    "matchesCount_other": "{{count}} jogos",
+    "gridLabel": "Dias do mês"
+  },
+  "match": {
+    "title": "Súmula",
+    "fullTime": "Fim de jogo",
+    "meta": "{{competition}} · rodada {{round}} · {{date}}",
+    "attendance": "{{value}} pagantes",
+    "gate": "Renda {{value}}",
+    "events": "Lances",
+    "stats": "Estatísticas",
+    "lineups": "Escalações",
+    "motm": "Melhor em campo",
+    "sub": "Substituição",
+    "penalty": "pên.",
+    "assist": "assist. {{name}}",
+    "injuryDays_one": "{{count}} dia fora",
+    "injuryDays_other": "{{count}} dias fora",
+    "statPossession": "Posse de bola",
+    "statShots": "Finalizações",
+    "statOnTarget": "No alvo",
+    "statXg": "Gols esperados (xG)",
+    "noEvents": "Nenhum gol, cartão ou lesão.",
+    "minute": "{{m}}'",
+    "starters": "Titulares",
+    "bench": "Entraram",
+    "rating": "Nota",
+    "event": {
+      "goal": "Gol",
+      "yellow": "Amarelo",
+      "red": "Vermelho",
+      "injury": "Lesão",
+      "sub": "Troca"
+    }
+  },
+  "player": {
+    "title": "Jogador",
+    "age": "{{age}} anos",
+    "born": "Nascido em {{date}}",
+    "level": "Nível",
+    "potential": "Potencial",
+    "condition": "Condição",
+    "morale": "Moral",
+    "value": "Valor de mercado",
+    "contract": "Contrato",
+    "wage": "Salário",
+    "until": "Até {{date}}",
+    "clause": "Multa rescisória",
+    "noContract": "Sem contrato",
+    "free": "Livre",
+    "season": "Temporada",
+    "apps": "Jogos",
+    "starts": "Titular",
+    "minutes": "Minutos",
+    "goals": "Gols",
+    "assists": "Assistências",
+    "yellows": "Amarelos",
+    "reds": "Vermelhos",
+    "avgRating": "Nota média",
+    "recent": "Últimos jogos",
+    "noRecent": "Ainda não jogou nesta temporada.",
+    "foot": "Pé",
+    "nationality": "País",
+    "status": "Situação",
+    "fit": "Disponível"
+  },
+  "clubPanel": {
+    "title": "Clube",
+    "squad": "Elenco",
+    "coach": "Técnico",
+    "stadium": "Estádio",
+    "reputation": "Reputação",
+    "position": "Posição"
+  },
+  "morale": {
+    "low": "Abalado",
+    "ok": "Estável",
+    "high": "Confiante"
+  },
+  "relations": {
+    "neutral": "Neutro"
   }
 }

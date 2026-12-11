@@ -15,7 +15,7 @@ import { useToasts } from '../../stores/toasts';
 import { formatDateMedium, formatPlayTime, formatTimestamp } from '../../format';
 import styles from './StartScreen.module.css';
 
-/** Temporada inicial disponível nos dados (Fase 0: só 2027). */
+/** Temporada inicial disponível nos dados fictícios (até a Fase 5: só 2027). */
 const START_SEASON = 2027;
 
 /** Tela de entrada: carreiras salvas e nova carreira. */
@@ -52,9 +52,10 @@ export function StartScreen() {
 
   const nameInvalid = nameTouched && name.trim() === '';
 
-  async function enterGame(saveId: string, saveName: string, summary: Parameters<typeof openSession>[2]) {
+  async function enterGame(saveId: string, saveName: string, summary: Parameters<typeof openSession>[2], chooseClub = false) {
     openSession(saveId, saveName, summary);
-    await navigate({ to: '/game/$screen', params: { screen: 'home' } });
+    if (chooseClub) await navigate({ to: '/game/club-select' });
+    else await navigate({ to: '/game/$screen', params: { screen: 'home' } });
   }
 
   async function onStart(e: FormEvent) {
@@ -67,7 +68,7 @@ export function StartScreen() {
       const result = await engine().newCareer({ saveName, startYear: START_SEASON });
       if (!result.ok) return fail(result.error);
       const id = await engine().currentSaveId();
-      if (id) await enterGame(id, saveName, result.value);
+      if (id) await enterGame(id, saveName, result.value, true);
     } catch {
       fail('workerFailed');
     } finally {

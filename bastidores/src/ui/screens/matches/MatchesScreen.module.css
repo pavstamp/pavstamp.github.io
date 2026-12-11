@@ -1,0 +1,188 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+@media (max-width: 1240px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pos {
+  color: var(--text-2);
+}
+
+.club {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.clubName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.zone_title {
+  box-shadow: inset 2px 0 0 var(--pos);
+}
+
+.zone_relegation {
+  box-shadow: inset 2px 0 0 var(--neg);
+}
+
+.legend {
+  display: flex;
+  gap: var(--sp-4);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.legendTitle,
+.legendRelegation {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.legendTitle::before,
+.legendRelegation::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  content: '';
+}
+
+.legendTitle::before {
+  background: var(--pos);
+}
+
+.legendRelegation::before {
+  background: var(--neg);
+}
+
+.form {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.formChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  color: var(--accent-ink);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-strong);
+  line-height: 1;
+  text-decoration: none;
+}
+
+.form_W {
+  background: var(--pos);
+}
+
+.form_D {
+  background: var(--text-3);
+}
+
+.form_L {
+  background: var(--neg);
+}
+
+.roundNav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.roundLabel {
+  min-width: 110px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.fixtures {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fixture {
+  border-bottom: 1px solid var(--line);
+}
+
+.fixture:last-child {
+  border-bottom: 0;
+}
+
+.fixtureButton {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 56px minmax(0, 1fr);
+  gap: var(--sp-2);
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.fixtureButton {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-in);
+}
+
+button.fixtureButton:hover {
+  background: var(--surface-2);
+}
+
+button.fixtureButton:focus-visible {
+  outline-offset: -2px;
+}
+
+.mine {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.mine .teamName {
+  font-weight: var(--fw-medium);
+}
+
+.date {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.home {
+  justify-content: flex-end;
+}
+
+.teamName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.score {
+  font-weight: var(--fw-strong);
+  text-align: center;
+}

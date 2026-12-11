@@ -8,8 +8,9 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 | Fase | Nome | Situação |
 |------|------|----------|
 | 0 | Fundação | **Concluída** |
-| 1 | Mundo mínimo | Próxima |
-| 2–8 | — | Pendentes |
+| 1 | Mundo mínimo | **Concluída** |
+| 2 | Mercado | Próxima |
+| 3–8 | — | Pendentes |
 
 ## Fase 0 · Fundação
 
@@ -109,8 +110,95 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
   pendências com cabeçalho de tabela e calendário do mês com o dia atual. O
   resumo do motor agora informa início e dias de carreira.
 
-## Próximo: Fase 1 · Mundo mínimo
+## Fase 1 · Mundo mínimo
 
-Série A fictícia (gerador de clubes e jogadores), esquemas Zod de clubes,
-jogadores e competições, calendário da temporada, simulação de partidas com
-súmula, Elenco e Partidas com tabelas densas, escolha de clube.
+### Feito
+
+- **Dados** (`src/engine/data/`): esquemas Zod de país, clube, jogador, técnico,
+  competição, parâmetros de simulação e modelo de calendário, com mensagens de
+  erro que dizem arquivo, campo e motivo. Dinheiro em centavos (`…Cents`), datas
+  ISO. Arquivos: 20 clubes fictícios da Série A (nome oficial, nome popular,
+  sigla, cores, estádio, reputação, finanças, rivais), a competição, o calendário
+  e os parâmetros da liga. Checagem de referências (ids únicos, rivais e países
+  existentes, clubes suficientes).
+- **Gerador** (`people/generate.ts`): elencos de 26 jogadores por clube com
+  atributos coerentes com a posição (15 atributos de 1 a 20), habilidade atual
+  (1 a 200) e potencial, idade, nacionalidade (bancos de nomes por país, sem
+  pessoas reais), personalidade, contrato, salário e valor de mercado
+  (`market/valuation.ts`). Técnico por clube com formação, qualidade e gosto por
+  jovens. Cada clube usa seu próprio fluxo do RNG.
+- **Calendário**: turno e returno pelo método do círculo (ninguém joga três
+  vezes seguidas com o mesmo mando), datas a partir do modelo (sábado/domingo,
+  quartas nas semanas indicadas, pausas). Série A de 10 de abril a dezembro.
+- **Simulação** (`sim/`): o técnico escala pela formação dele (melhor por
+  função, poupando cansados, sem lesionados ou suspensos, banco de 9). Partida em
+  18 blocos de 5 minutos: finalizações por Poisson, xG por chute, gol com
+  probabilidade do xG ajustada por finalizador e goleiro; pênaltis; amarelos,
+  segundo amarelo e vermelho direto; lesões (mais prováveis com cansaço);
+  substituições do técnico aos 60/70/80 e por lesão (até 5); desgaste por fôlego;
+  notas de 3 a 10; melhor em campo; público e renda. Calibrada: ~2,4 gols por
+  jogo, ~48% mandante / 26% empate / 26% visitante, ~0,25 vermelho por jogo,
+  < 1 ms por partida.
+- **Dia a dia do motor**: recuperação física, fim de lesões, jogos do dia,
+  estatísticas da temporada, suspensões (3 amarelos = 1 jogo; vermelho direto =
+  2; segundo amarelo = 1), moral por resultado e nota, renda no caixa do mandante.
+- **Comandos**: `continue` (para logo depois do próximo jogo do seu clube; sem
+  clube, no próximo dia com jogos; `seasonOver` quando acaba a temporada),
+  `advanceTo` (simular até uma data), `advanceDays`, `takeJob`.
+- **Consultas**: resumo da moldura (próximo jogo, relações, fim de temporada),
+  opções de clube, elenco, jogador, competição com classificação (critérios:
+  vitórias, saldo, gols pró, confronto direto), jogos, súmula, calendário e busca.
+- **Save v2** com o mundo inteiro e **migração v1 → v2** (recria o mundo pela
+  semente e avança até a data do save).
+- **Interface**:
+  - *Escolha de clube* ao criar a carreira: tabela dos 20 clubes (meta da
+    diretoria, nível do elenco, verba, folha, dificuldade) e ficha ao lado;
+    ou começar sem clube (fica como pendência na Mesa).
+  - *Mesa do diretor*: relações (neutras ao assumir), pendências, próximo jogo,
+    posição na tabela, últimos resultados, calendário do mês com dias de jogo.
+  - *Elenco*: tabela densa (TanStack Table v9 + Virtual, linhas de 36 px,
+    ordenação por coluna) com posição, nível em estrelas, condição, moral,
+    números da temporada, salário, contrato e valor; lesões e suspensões.
+  - *Partidas*: classificação com zonas e forma, rodadas navegáveis.
+  - *Calendário*: mês em grade com os jogos do clube e "Simular até".
+  - *Painel lateral de 480 px*: jogador (atributos, temporada, contrato, últimos
+    jogos), súmula (placar, lances, estatísticas, escalações com notas) e clube.
+    Depois de um jogo do seu clube a súmula abre sozinha.
+  - *Busca Ctrl+K* encontra telas, clubes e jogadores.
+  - Faixa de 2 px e escudos com as cores do clube.
+- **Testes** (95): dados e esquemas, geração determinística, propriedades do
+  turno/returno e das datas, calibração e regras da simulação, escalação,
+  classificação e desempates, motor (continuar, simular até, temporada inteira,
+  suspensões, renda, determinismo e retomada do snapshot), consultas e migração.
+
+### Decisões
+
+12. **Nome popular do clube** (`popularName`, ex.: "Aurora"): listas e tabelas
+    usam esse nome; o oficial ("Sociedade Esportiva Aurora") aparece na ficha e na
+    barra superior. O GDD não fala disso; sem ele as tabelas ficavam ilegíveis.
+13. **Força do time na simulação** é relativa: o xG de cada lado vem da diferença
+    entre (ataque − defesa adversária) e o duelo inverso, então o total de gols
+    não depende da escala absoluta dos atributos, só a vantagem de um sobre o outro.
+14. **Atributos 1–20 visíveis** no perfil do jogador do próprio mundo. Ocultar ou
+    estimar atributos de quem não foi observado entra com o scouting (Fase 2).
+15. **Expectativa e dificuldade** derivadas da posição do clube no ranking de
+    reputação (meta) e de nível do elenco (dificuldade), em cinco e quatro faixas.
+16. **Relações começam em 50** ao assumir o clube; quem as move é a Fase 3.
+17. **Fim de temporada**: em dezembro o `continue` responde `seasonOver`; a virada
+    de temporada (rebaixamento, novas datas, envelhecimento) é da Fase 7.
+18. **TanStack Table v9** (a versão instalada) com `useTable` e recursos
+    registrados uma vez (`tableFeatures`).
+19. **Escudo genérico**: contorno na cor primária, miolo na secundária e iniciais
+    na primária, para continuar legível com cores escuras.
+
+### Ainda não feito
+
+- Copas e estaduais (só a Série A por enquanto).
+- Bundle principal ~750 kB minificado: dividir por rota.
+- O mesmo pendente da Fase 0: salvamento automático, exportar/importar, idioma
+  pela interface.
+
+## Próximo: Fase 2 · Mercado
+
+Busca de jogadores, lista de observação, negociação de transferências e de
+contratos, propostas recebidas, janelas de transferência, agentes.

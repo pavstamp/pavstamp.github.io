@@ -11,6 +11,10 @@ import { SCREEN_IDS, type ScreenId } from '../ui/shell/nav';
 import { StartScreen } from '../ui/screens/start/StartScreen';
 import { HomeScreen } from '../ui/screens/home/HomeScreen';
 import { PlaceholderScreen } from '../ui/screens/placeholder/PlaceholderScreen';
+import { ClubSelectScreen } from '../ui/screens/clubs/ClubSelectScreen';
+import { SquadScreen } from '../ui/screens/squad/SquadScreen';
+import { MatchesScreen } from '../ui/screens/matches/MatchesScreen';
+import { CalendarScreen } from '../ui/screens/calendar/CalendarScreen';
 import { Toaster } from '../ui/components/Toaster';
 import { useSession } from '../ui/stores/session';
 
@@ -47,6 +51,9 @@ const gameIndexRoute = createRoute({
   },
 });
 
+/** Escolha de clube: fora da navegação lateral, aberta ao criar a carreira. */
+const clubSelectRoute = createRoute({ getParentRoute: () => gameRoute, path: 'club-select', component: ClubSelectScreen });
+
 const screenRoute = createRoute({
   getParentRoute: () => gameRoute,
   path: '$screen',
@@ -57,12 +64,22 @@ const screenRoute = createRoute({
   component: function ScreenRoute() {
     const { screen } = screenRoute.useParams();
     // Fases seguintes trocam os marcadores pelas telas reais.
-    if (screen === 'home') return <HomeScreen />;
-    return <PlaceholderScreen key={screen} id={screen} />;
+    switch (screen) {
+      case 'home':
+        return <HomeScreen />;
+      case 'squad':
+        return <SquadScreen />;
+      case 'matches':
+        return <MatchesScreen />;
+      case 'calendar':
+        return <CalendarScreen />;
+      default:
+        return <PlaceholderScreen key={screen} id={screen} />;
+    }
   },
 });
 
-const routeTree = rootRoute.addChildren([startRoute, gameRoute.addChildren([gameIndexRoute, screenRoute])]);
+const routeTree = rootRoute.addChildren([startRoute, gameRoute.addChildren([gameIndexRoute, clubSelectRoute, screenRoute])]);
 
 // Hash: funciona servido de qualquer pasta estática e, depois, no Tauri.
 export const router = createRouter({ routeTree, history: createHashHistory(), defaultPreload: 'intent' });

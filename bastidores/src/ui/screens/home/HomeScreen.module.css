@@ -71,3 +71,152 @@
   font-size: var(--fs-meta);
   font-weight: var(--fw-medium);
 }
+
+.stateOn {
+  color: var(--text);
+}
+
+.scale .scaleOn {
+  background: var(--text-2);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+.pendingRow {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.deadline {
+  color: var(--warn);
+  font-weight: var(--fw-medium);
+}
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: center;
+  padding: var(--sp-6) var(--sp-4);
+}
+
+.team {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  text-align: center;
+}
+
+.teamName {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nextMid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+.nextDate {
+  font-size: 20px;
+}
+
+.nextMeta {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  border-bottom: 1px solid var(--line);
+}
+
+.results li:last-child {
+  border-bottom: 0;
+}
+
+.resultRow {
+  display: grid;
+  grid-template-columns: 20px 44px minmax(0, 1fr) auto;
+  gap: var(--sp-3);
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-in);
+}
+
+.resultRow:hover {
+  background: var(--surface-2);
+}
+
+.resultRow:focus-visible {
+  outline-offset: -2px;
+}
+
+.resultChip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  color: var(--accent-ink);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-strong);
+}
+
+.r_W {
+  background: var(--pos);
+}
+
+.r_D {
+  background: var(--text-3);
+}
+
+.r_L {
+  background: var(--neg);
+}
+
+.opp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.muted {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.resultScore {
+  font-weight: var(--fw-strong);
+}

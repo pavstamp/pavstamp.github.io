@@ -21,6 +21,7 @@ function clubFromFile(file: ClubFile): Club {
   return {
     id: file.id,
     name: file.name,
+    popularName: file.popularName,
     shortName: file.shortName,
     nickname: file.nickname ?? null,
     city: file.city,

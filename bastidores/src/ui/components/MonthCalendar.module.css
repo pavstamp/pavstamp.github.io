@@ -56,3 +56,23 @@
   border-top: 1px solid var(--line);
   color: var(--text-2);
 }
+
+/* Dia com jogo: traço âmbar na base, sem trocar a cor do número. */
+.day.match {
+  position: relative;
+}
+
+.day.match::after {
+  position: absolute;
+  right: 30%;
+  bottom: 4px;
+  left: 30%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+  content: '';
+}
+
+.today.match::after {
+  background: var(--accent-ink);
+}

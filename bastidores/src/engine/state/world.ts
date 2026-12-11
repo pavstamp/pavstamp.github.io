@@ -87,6 +87,7 @@ export type Coach = z.infer<typeof coachSchema>;
 export const clubSchema = z.object({
   id: z.string(),
   name: z.string(),
+  popularName: z.string(),
   shortName: z.string(),
   nickname: z.string().nullable(),
   city: z.string(),

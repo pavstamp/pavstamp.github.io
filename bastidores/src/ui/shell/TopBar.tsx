@@ -18,12 +18,13 @@ export function TopBar({ onContinue }: { onContinue: () => void }) {
   const openPalette = usePalette((s) => s.setOpen);
 
   if (!summary) return null;
-  const { club, date, nextCommitment } = summary;
+  const { club, date, nextCommitment, nextMatch } = summary;
+  const nextLabel = nextMatch ? `${nextMatch.home.shortName} ${t('common.vs')} ${nextMatch.away.shortName}` : nextCommitment ? t(nextCommitment.labelKey) : '';
 
   return (
     <header className={styles.bar}>
       <div className={styles.club}>
-        <Crest initials={club?.shortName} color={club?.primaryColor} />
+        <Crest initials={club?.shortName} color={club?.primaryColor} secondary={club?.secondaryColor} />
         <div className={styles.clubText}>
           <span className={styles.clubName}>{club?.name ?? t('shell.noClub')}</span>
           {!club && <span className={styles.clubRole}>{t('shell.unemployed')}</span>}
@@ -48,7 +49,7 @@ export function TopBar({ onContinue }: { onContinue: () => void }) {
           <span className={styles.date}>{formatDateLong(date, t)}</span>
           <span className={styles.next}>
             {nextCommitment
-              ? t('shell.next', { label: t(nextCommitment.labelKey), date: formatDateShort(nextCommitment.date, t) })
+              ? t('shell.next', { label: nextLabel, date: formatDateShort(nextCommitment.date, t) })
               : t('shell.nextNone')}
           </span>
         </div>

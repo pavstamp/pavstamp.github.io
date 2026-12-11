@@ -17,7 +17,7 @@ export function ScreenHeader({ title, subtitle, actions }: { title: string; subt
   );
 }
 
-export function Section({ label, aside, children, id, className }: { label: string; aside?: ReactNode; children: ReactNode; id?: string; className?: string }) {
+export function Section({ label, aside, children, id, className }: { label: string; aside?: ReactNode; children: ReactNode; id?: string | undefined; className?: string | undefined }) {
   return (
     <section className={[styles.section, className].filter(Boolean).join(' ')} aria-labelledby={id}>
       <div className={styles.sectionHead}>

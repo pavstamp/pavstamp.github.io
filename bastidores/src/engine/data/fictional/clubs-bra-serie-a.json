@@ -2,6 +2,7 @@
   {
     "id": "monte-claro",
     "name": "Clube Atlético Monte Claro",
+    "popularName": "Monte Claro",
     "shortName": "MCL",
     "nickname": "Galo da Serra",
     "city": "Monte Claro",
@@ -31,6 +32,7 @@
   {
     "id": "riacho-grande",
     "name": "Sociedade Esportiva Riacho Grande",
+    "popularName": "Riacho Grande",
     "shortName": "RGR",
     "nickname": "Periquito",
     "city": "Riacho Grande",
@@ -61,6 +63,7 @@
   {
     "id": "baia-azul",
     "name": "Esporte Clube Baía Azul",
+    "popularName": "Baía Azul",
     "shortName": "BAZ",
     "nickname": "Tricolor da Baía",
     "city": "Baía Azul",
@@ -88,6 +91,7 @@
   {
     "id": "campos-altos",
     "name": "Grêmio Esportivo Campos Altos",
+    "popularName": "Campos Altos",
     "shortName": "GCA",
     "nickname": "Imortal do Planalto",
     "city": "Campos Altos",
@@ -117,6 +121,7 @@
   {
     "id": "ilha-bela",
     "name": "Clube de Regatas Ilha Bela",
+    "popularName": "Ilha Bela",
     "shortName": "CRI",
     "nickname": "Rubro-negro da Ilha",
     "city": "Ilha Bela",
@@ -146,6 +151,7 @@
   {
     "id": "santa-luzia",
     "name": "Associação Atlética Santa Luzia",
+    "popularName": "Santa Luzia",
     "shortName": "SLU",
     "nickname": "Leão",
     "city": "Santa Luzia",
@@ -175,6 +181,7 @@
   {
     "id": "pedra-branca",
     "name": "Sport Club Pedra Branca",
+    "popularName": "Pedra Branca",
     "shortName": "SPB",
     "nickname": "Alviverde",
     "city": "Pedra Branca",
@@ -204,6 +211,7 @@
   {
     "id": "cerrado",
     "name": "Clube Atlético Cerrado",
+    "popularName": "Cerrado",
     "shortName": "CER",
     "nickname": "Dragão do Cerrado",
     "city": "Chapada Grande",
@@ -233,6 +241,7 @@
   {
     "id": "costa-verde",
     "name": "Esporte Clube Costa Verde",
+    "popularName": "Costa Verde",
     "shortName": "ECV",
     "nickname": "Tubarão",
     "city": "Costa Verde",
@@ -260,6 +269,7 @@
   {
     "id": "portuaria",
     "name": "Associação Portuária",
+    "popularName": "Portuária",
     "shortName": "APO",
     "nickname": "Lusa do Cais",
     "city": "Cais Novo",
@@ -289,6 +299,7 @@
   {
     "id": "araucaria",
     "name": "Atlético Araucária",
+    "popularName": "Araucária",
     "shortName": "ARA",
     "nickname": "Pinhão",
     "city": "Campo dos Pinheiros",
@@ -316,6 +327,7 @@
   {
     "id": "bandeirante",
     "name": "Esporte Clube Bandeirante",
+    "popularName": "Bandeirante",
     "shortName": "BAN",
     "nickname": "Bandeira",
     "city": "Rio Pardo Novo",
@@ -345,6 +357,7 @@
   {
     "id": "aurora",
     "name": "Sociedade Esportiva Aurora",
+    "popularName": "Aurora",
     "shortName": "AUR",
     "nickname": "Aurora",
     "city": "Aurora do Norte",
@@ -372,6 +385,7 @@
   {
     "id": "mandacaru",
     "name": "Clube Atlético Mandacaru",
+    "popularName": "Mandacaru",
     "shortName": "MAN",
     "nickname": "Cacto",
     "city": "Sertão Alto",
@@ -399,6 +413,7 @@
   {
     "id": "estrela",
     "name": "Esporte Clube Estrela",
+    "popularName": "Estrela",
     "shortName": "EST",
     "nickname": "Estrela",
     "city": "Santa Estrela",
@@ -426,6 +441,7 @@
   {
     "id": "aguas-claras",
     "name": "Grêmio Águas Claras",
+    "popularName": "Águas Claras",
     "shortName": "GAC",
     "nickname": "Tigre das Águas",
     "city": "Águas Claras",
@@ -453,6 +469,7 @@
   {
     "id": "planalto",
     "name": "Associação Desportiva Planalto",
+    "popularName": "Planalto",
     "shortName": "ADP",
     "nickname": "Alvinegro do Planalto",
     "city": "Nova Planaltina",
@@ -482,6 +499,7 @@
   {
     "id": "mares",
     "name": "Esporte Clube Porto das Marés",
+    "popularName": "Porto das Marés",
     "shortName": "PMA",
     "nickname": "Leão da Maré",
     "city": "Porto das Marés",
@@ -509,6 +527,7 @@
   {
     "id": "serra-do-mar",
     "name": "Associação Atlética Serra do Mar",
+    "popularName": "Serra do Mar",
     "shortName": "ASM",
     "nickname": "Serrano",
     "city": "Serra do Mar",
@@ -538,6 +557,7 @@
   {
     "id": "ferroviario",
     "name": "Futebol Clube Ferroviário Central",
+    "popularName": "Ferroviário Central",
     "shortName": "FER",
     "nickname": "Locomotiva",
     "city": "Nova Estação",

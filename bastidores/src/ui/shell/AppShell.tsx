@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 import { CommandPalette } from './CommandPalette';
+import { PanelHost } from '../panels/PanelHost';
 import { useSession } from '../stores/session';
 import { useGameActions } from '../hooks/useGameActions';
 import { useGlobalShortcuts } from '../hooks/useGlobalShortcuts';
@@ -47,6 +48,7 @@ export function AppShell() {
           </main>
         </div>
       </div>
+      <PanelHost />
       <CommandPalette />
     </div>
   );

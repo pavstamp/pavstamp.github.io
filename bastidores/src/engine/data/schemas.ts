@@ -65,6 +65,8 @@ export type NationFile = z.infer<typeof nationSchema>;
 export const clubFileSchema = z.object({
   id,
   name: z.string().min(1),
+  /** Como a torcida e a imprensa chamam o clube (ex.: "Aurora"). */
+  popularName: z.string().min(1).max(24),
   shortName: z.string().regex(/^[A-Z]{2,4}$/, 'sigla com 2 a 4 letras maiúsculas'),
   nickname: z.string().min(1).optional(),
   city: z.string().min(1),

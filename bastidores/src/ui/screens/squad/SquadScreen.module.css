@@ -1,0 +1,35 @@
+.bill {
+  color: var(--text-2);
+}
+
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.nameText {
+  overflow: hidden;
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+}
+
+.nation {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.injury {
+  display: inline-flex;
+  color: var(--neg);
+}
+
+.suspended {
+  display: inline-flex;
+  color: var(--warn);
+}
+
+.unavailable .nameText {
+  color: var(--text-2);
+}

@@ -1,0 +1,32 @@
+.stars {
+  display: inline-grid;
+  grid-template-columns: repeat(5, 8px);
+  gap: 2px;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.stars span {
+  position: relative;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.stars .full {
+  background: var(--accent);
+}
+
+/* Meia barra: preenchimento sólido na metade esquerda, sem gradiente. */
+.stars .half::after {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: var(--accent);
+  content: '';
+}
+
+.muted .full,
+.muted .half::after {
+  background: var(--text-3);
+}

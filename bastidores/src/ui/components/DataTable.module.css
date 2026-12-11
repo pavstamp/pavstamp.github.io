@@ -1,0 +1,110 @@
+.scroll {
+  overflow: auto;
+}
+
+.table {
+  display: block;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead,
+.table tbody {
+  display: block;
+}
+
+.head {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+}
+
+.row {
+  display: grid;
+  min-width: min-content;
+  align-items: center;
+  column-gap: var(--sp-3);
+  min-height: var(--row-h);
+  padding: 0 var(--sp-4);
+}
+
+.head .row {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.th {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  max-width: 100%;
+  height: var(--row-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sort:hover {
+  color: var(--text);
+}
+
+.bodyRow {
+  height: var(--row-h);
+  border-bottom: 1px solid var(--line);
+}
+
+.bodyRow:last-of-type {
+  border-bottom: 0;
+}
+
+.td {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start {
+  text-align: start;
+  justify-self: stretch;
+}
+
+.end {
+  text-align: end;
+  justify-self: stretch;
+}
+
+.center {
+  text-align: center;
+  justify-self: stretch;
+}
+
+.clickable {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-in);
+}
+
+.clickable:hover {
+  background: var(--surface-2);
+}
+
+.clickable:focus-visible {
+  outline-offset: -2px;
+}
+
+.selected,
+.selected:hover {
+  background: var(--surface-3);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
