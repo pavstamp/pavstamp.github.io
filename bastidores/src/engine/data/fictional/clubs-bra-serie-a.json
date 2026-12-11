@@ -1,0 +1,565 @@
+[
+  {
+    "id": "monte-claro",
+    "name": "Clube Atlético Monte Claro",
+    "shortName": "MCL",
+    "nickname": "Galo da Serra",
+    "city": "Monte Claro",
+    "state": "MG",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#1C1C1C",
+      "secondary": "#F2F2F2"
+    },
+    "stadium": {
+      "name": "Estádio do Alto",
+      "capacity": 58000
+    },
+    "reputation": 84,
+    "model": "association",
+    "fanBaseThousands": 9000,
+    "finances": {
+      "balanceCents": 2160000000,
+      "transferBudgetCents": 1440000000,
+      "wageBudgetWeeklyCents": 48600000,
+      "debtCents": 3360000000
+    },
+    "rivals": [
+      "campos-altos"
+    ]
+  },
+  {
+    "id": "riacho-grande",
+    "name": "Sociedade Esportiva Riacho Grande",
+    "shortName": "RGR",
+    "nickname": "Periquito",
+    "city": "Riacho Grande",
+    "state": "SP",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#0F7A3D",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Arena Riacho",
+      "capacity": 43000
+    },
+    "reputation": 86,
+    "model": "saf",
+    "fanBaseThousands": 11000,
+    "finances": {
+      "balanceCents": 2340000000,
+      "transferBudgetCents": 1560000000,
+      "wageBudgetWeeklyCents": 50400000,
+      "debtCents": 1290000000
+    },
+    "rivals": [
+      "bandeirante",
+      "serra-do-mar"
+    ]
+  },
+  {
+    "id": "baia-azul",
+    "name": "Esporte Clube Baía Azul",
+    "shortName": "BAZ",
+    "nickname": "Tricolor da Baía",
+    "city": "Baía Azul",
+    "state": "BA",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#1E4FA3",
+      "secondary": "#D32F2F"
+    },
+    "stadium": {
+      "name": "Fonte da Baía",
+      "capacity": 47000
+    },
+    "reputation": 74,
+    "model": "saf",
+    "fanBaseThousands": 6000,
+    "finances": {
+      "balanceCents": 1365000000,
+      "transferBudgetCents": 910000000,
+      "wageBudgetWeeklyCents": 39600000,
+      "debtCents": 1110000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "campos-altos",
+    "name": "Grêmio Esportivo Campos Altos",
+    "shortName": "GCA",
+    "nickname": "Imortal do Planalto",
+    "city": "Campos Altos",
+    "state": "RS",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#1B6FB8",
+      "secondary": "#101010"
+    },
+    "stadium": {
+      "name": "Arena dos Campos",
+      "capacity": 55000
+    },
+    "reputation": 82,
+    "model": "association",
+    "fanBaseThousands": 8000,
+    "finances": {
+      "balanceCents": 1995000000,
+      "transferBudgetCents": 1330000000,
+      "wageBudgetWeeklyCents": 46800000,
+      "debtCents": 3280000000
+    },
+    "rivals": [
+      "monte-claro"
+    ]
+  },
+  {
+    "id": "ilha-bela",
+    "name": "Clube de Regatas Ilha Bela",
+    "shortName": "CRI",
+    "nickname": "Rubro-negro da Ilha",
+    "city": "Ilha Bela",
+    "state": "RJ",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#C62828",
+      "secondary": "#111111"
+    },
+    "stadium": {
+      "name": "Estádio da Enseada",
+      "capacity": 78000
+    },
+    "reputation": 88,
+    "model": "association",
+    "fanBaseThousands": 40000,
+    "finances": {
+      "balanceCents": 2535000000,
+      "transferBudgetCents": 1690000000,
+      "wageBudgetWeeklyCents": 52200000,
+      "debtCents": 3520000000
+    },
+    "rivals": [
+      "portuaria"
+    ]
+  },
+  {
+    "id": "santa-luzia",
+    "name": "Associação Atlética Santa Luzia",
+    "shortName": "SLU",
+    "nickname": "Leão",
+    "city": "Santa Luzia",
+    "state": "PE",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#B71C1C",
+      "secondary": "#F9C80E"
+    },
+    "stadium": {
+      "name": "Ilha do Leão",
+      "capacity": 32000
+    },
+    "reputation": 62,
+    "model": "association",
+    "fanBaseThousands": 4000,
+    "finances": {
+      "balanceCents": 660000000,
+      "transferBudgetCents": 440000000,
+      "wageBudgetWeeklyCents": 28800000,
+      "debtCents": 2480000000
+    },
+    "rivals": [
+      "pedra-branca"
+    ]
+  },
+  {
+    "id": "pedra-branca",
+    "name": "Sport Club Pedra Branca",
+    "shortName": "SPB",
+    "nickname": "Alviverde",
+    "city": "Pedra Branca",
+    "state": "CE",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#2E7D32",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Castelo de Pedra",
+      "capacity": 60000
+    },
+    "reputation": 64,
+    "model": "association",
+    "fanBaseThousands": 3500,
+    "finances": {
+      "balanceCents": 750000000,
+      "transferBudgetCents": 500000000,
+      "wageBudgetWeeklyCents": 30600000,
+      "debtCents": 2560000000
+    },
+    "rivals": [
+      "santa-luzia"
+    ]
+  },
+  {
+    "id": "cerrado",
+    "name": "Clube Atlético Cerrado",
+    "shortName": "CER",
+    "nickname": "Dragão do Cerrado",
+    "city": "Chapada Grande",
+    "state": "GO",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#D32F2F",
+      "secondary": "#000000"
+    },
+    "stadium": {
+      "name": "Estádio do Cerrado",
+      "capacity": 41000
+    },
+    "reputation": 58,
+    "model": "saf",
+    "fanBaseThousands": 2500,
+    "finances": {
+      "balanceCents": 480000000,
+      "transferBudgetCents": 320000000,
+      "wageBudgetWeeklyCents": 25200000,
+      "debtCents": 870000000
+    },
+    "rivals": [
+      "planalto"
+    ]
+  },
+  {
+    "id": "costa-verde",
+    "name": "Esporte Clube Costa Verde",
+    "shortName": "ECV",
+    "nickname": "Tubarão",
+    "city": "Costa Verde",
+    "state": "SC",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#0B3D91",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Arena Costa Verde",
+      "capacity": 30000
+    },
+    "reputation": 56,
+    "model": "saf",
+    "fanBaseThousands": 1500,
+    "finances": {
+      "balanceCents": 390000000,
+      "transferBudgetCents": 260000000,
+      "wageBudgetWeeklyCents": 23400000,
+      "debtCents": 840000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "portuaria",
+    "name": "Associação Portuária",
+    "shortName": "APO",
+    "nickname": "Lusa do Cais",
+    "city": "Cais Novo",
+    "state": "RJ",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#8E1B1B",
+      "secondary": "#0B6E4F"
+    },
+    "stadium": {
+      "name": "Estádio do Cais",
+      "capacity": 25000
+    },
+    "reputation": 52,
+    "model": "association",
+    "fanBaseThousands": 1200,
+    "finances": {
+      "balanceCents": 255000000,
+      "transferBudgetCents": 170000000,
+      "wageBudgetWeeklyCents": 19800000,
+      "debtCents": 2080000000
+    },
+    "rivals": [
+      "ilha-bela"
+    ]
+  },
+  {
+    "id": "araucaria",
+    "name": "Atlético Araucária",
+    "shortName": "ARA",
+    "nickname": "Pinhão",
+    "city": "Campo dos Pinheiros",
+    "state": "PR",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#C62828",
+      "secondary": "#1C1C1C"
+    },
+    "stadium": {
+      "name": "Arena Araucária",
+      "capacity": 42000
+    },
+    "reputation": 72,
+    "model": "saf",
+    "fanBaseThousands": 4000,
+    "finances": {
+      "balanceCents": 1230000000,
+      "transferBudgetCents": 820000000,
+      "wageBudgetWeeklyCents": 37800000,
+      "debtCents": 1080000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "bandeirante",
+    "name": "Esporte Clube Bandeirante",
+    "shortName": "BAN",
+    "nickname": "Bandeira",
+    "city": "Rio Pardo Novo",
+    "state": "SP",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#FFFFFF",
+      "secondary": "#111111"
+    },
+    "stadium": {
+      "name": "Estádio Bandeirante",
+      "capacity": 36000
+    },
+    "reputation": 76,
+    "model": "association",
+    "fanBaseThousands": 9000,
+    "finances": {
+      "balanceCents": 1515000000,
+      "transferBudgetCents": 1010000000,
+      "wageBudgetWeeklyCents": 41400000,
+      "debtCents": 3040000000
+    },
+    "rivals": [
+      "riacho-grande"
+    ]
+  },
+  {
+    "id": "aurora",
+    "name": "Sociedade Esportiva Aurora",
+    "shortName": "AUR",
+    "nickname": "Aurora",
+    "city": "Aurora do Norte",
+    "state": "PA",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#1565C0",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Estádio da Aurora",
+      "capacity": 45000
+    },
+    "reputation": 50,
+    "model": "association",
+    "fanBaseThousands": 2800,
+    "finances": {
+      "balanceCents": 210000000,
+      "transferBudgetCents": 140000000,
+      "wageBudgetWeeklyCents": 18000000,
+      "debtCents": 2000000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "mandacaru",
+    "name": "Clube Atlético Mandacaru",
+    "shortName": "MAN",
+    "nickname": "Cacto",
+    "city": "Sertão Alto",
+    "state": "RN",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#00897B",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Arena Mandacaru",
+      "capacity": 31000
+    },
+    "reputation": 48,
+    "model": "saf",
+    "fanBaseThousands": 1800,
+    "finances": {
+      "balanceCents": 150000000,
+      "transferBudgetCents": 100000000,
+      "wageBudgetWeeklyCents": 16200000,
+      "debtCents": 720000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "estrela",
+    "name": "Esporte Clube Estrela",
+    "shortName": "EST",
+    "nickname": "Estrela",
+    "city": "Santa Estrela",
+    "state": "MT",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#F9A825",
+      "secondary": "#1B5E20"
+    },
+    "stadium": {
+      "name": "Estádio Estrela",
+      "capacity": 28000
+    },
+    "reputation": 46,
+    "model": "saf",
+    "fanBaseThousands": 1100,
+    "finances": {
+      "balanceCents": 105000000,
+      "transferBudgetCents": 70000000,
+      "wageBudgetWeeklyCents": 14400000,
+      "debtCents": 690000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "aguas-claras",
+    "name": "Grêmio Águas Claras",
+    "shortName": "GAC",
+    "nickname": "Tigre das Águas",
+    "city": "Águas Claras",
+    "state": "DF",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#000000",
+      "secondary": "#F9A825"
+    },
+    "stadium": {
+      "name": "Estádio das Águas",
+      "capacity": 22000
+    },
+    "reputation": 44,
+    "model": "saf",
+    "fanBaseThousands": 900,
+    "finances": {
+      "balanceCents": 75000000,
+      "transferBudgetCents": 50000000,
+      "wageBudgetWeeklyCents": 12600000,
+      "debtCents": 660000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "planalto",
+    "name": "Associação Desportiva Planalto",
+    "shortName": "ADP",
+    "nickname": "Alvinegro do Planalto",
+    "city": "Nova Planaltina",
+    "state": "GO",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#111111",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Estádio do Planalto",
+      "capacity": 35000
+    },
+    "reputation": 60,
+    "model": "association",
+    "fanBaseThousands": 3000,
+    "finances": {
+      "balanceCents": 570000000,
+      "transferBudgetCents": 380000000,
+      "wageBudgetWeeklyCents": 27000000,
+      "debtCents": 2400000000
+    },
+    "rivals": [
+      "cerrado"
+    ]
+  },
+  {
+    "id": "mares",
+    "name": "Esporte Clube Porto das Marés",
+    "shortName": "PMA",
+    "nickname": "Leão da Maré",
+    "city": "Porto das Marés",
+    "state": "MA",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#0D47A1",
+      "secondary": "#E53935"
+    },
+    "stadium": {
+      "name": "Arena das Marés",
+      "capacity": 40000
+    },
+    "reputation": 54,
+    "model": "association",
+    "fanBaseThousands": 2600,
+    "finances": {
+      "balanceCents": 330000000,
+      "transferBudgetCents": 220000000,
+      "wageBudgetWeeklyCents": 21600000,
+      "debtCents": 2160000000
+    },
+    "rivals": []
+  },
+  {
+    "id": "serra-do-mar",
+    "name": "Associação Atlética Serra do Mar",
+    "shortName": "ASM",
+    "nickname": "Serrano",
+    "city": "Serra do Mar",
+    "state": "SP",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#4A148C",
+      "secondary": "#FFFFFF"
+    },
+    "stadium": {
+      "name": "Estádio da Serra",
+      "capacity": 26000
+    },
+    "reputation": 66,
+    "model": "saf",
+    "fanBaseThousands": 2200,
+    "finances": {
+      "balanceCents": 870000000,
+      "transferBudgetCents": 580000000,
+      "wageBudgetWeeklyCents": 32400000,
+      "debtCents": 990000000
+    },
+    "rivals": [
+      "riacho-grande"
+    ]
+  },
+  {
+    "id": "ferroviario",
+    "name": "Futebol Clube Ferroviário Central",
+    "shortName": "FER",
+    "nickname": "Locomotiva",
+    "city": "Nova Estação",
+    "state": "MG",
+    "nation": "BRA",
+    "colors": {
+      "primary": "#E65100",
+      "secondary": "#000000"
+    },
+    "stadium": {
+      "name": "Estádio Operário",
+      "capacity": 20000
+    },
+    "reputation": 42,
+    "model": "association",
+    "fanBaseThousands": 700,
+    "finances": {
+      "balanceCents": 45000000,
+      "transferBudgetCents": 30000000,
+      "wageBudgetWeeklyCents": 10800000,
+      "debtCents": 1680000000
+    },
+    "rivals": []
+  }
+]

@@ -2,7 +2,7 @@ import {
   Engine,
   createEnvelope,
   createWorld,
-  migrateSave,
+  openSave,
   type Command,
   type CommandResult,
   type EngineErrorCode,
@@ -84,7 +84,7 @@ export function createEngineHost({ repo, clock = () => Date.now(), newId, newSee
     async loadSave(id) {
       const stored = await repo.get(id);
       if (!stored) return { ok: false, error: 'saveNotFound' };
-      const migrated = migrateSave(stored.envelope);
+      const migrated = openSave(stored.envelope);
       if (!migrated.ok) return { ok: false, error: migrated.error };
       session = {
         engine: new Engine(migrated.envelope.world),

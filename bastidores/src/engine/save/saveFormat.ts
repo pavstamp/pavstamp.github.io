@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { WorldState } from '../state/world';
+import { worldStateSchema, type WorldState } from '../state/world';
 import type { GameDate } from '../core/gameDate';
 
 /**
@@ -7,7 +7,7 @@ import type { GameDate } from '../core/gameDate';
  * Ao abrir um save antigo, `migrateSave` aplica as migrações em ordem.
  */
 export const SAVE_FORMAT_ID = 'bastidores-save';
-export const CURRENT_SAVE_VERSION = 1;
+export const CURRENT_SAVE_VERSION = 2;
 
 const gameDateSchema = z.number().int().transform((n) => n as GameDate);
 const rngStateSchema = z.tuple([z.number().int(), z.number().int(), z.number().int(), z.number().int()]);
@@ -38,12 +38,6 @@ export interface SaveEnvelope {
 /** Migração de uma versão para a seguinte: recebe o mundo cru da versão N. */
 export type Migration = (world: unknown) => unknown;
 
-/**
- * Registro de migrações: a chave N transforma um mundo da versão N na N+1.
- * Vazio enquanto existir só a versão 1.
- */
-export const MIGRATIONS: Readonly<Record<number, Migration>> = {};
-
 export type SaveLoadError = 'saveCorrupted' | 'saveTooNew';
 
 export type MigrateResult =
@@ -56,9 +50,9 @@ export function createEnvelope(world: WorldState): SaveEnvelope {
 
 export function migrateSave(
   raw: unknown,
-  migrations: Readonly<Record<number, Migration>> = MIGRATIONS,
+  migrations: Readonly<Record<number, Migration>>,
   currentVersion: number = CURRENT_SAVE_VERSION,
-  schema: z.ZodType<WorldState, unknown> = worldStateSchemaV1 as unknown as z.ZodType<WorldState, unknown>,
+  schema: z.ZodType<WorldState, unknown> = worldStateSchema as unknown as z.ZodType<WorldState, unknown>,
 ): MigrateResult {
   const envelope = saveEnvelopeSchema.safeParse(raw);
   if (!envelope.success) return { ok: false, error: 'saveCorrupted', detail: envelope.error.message };

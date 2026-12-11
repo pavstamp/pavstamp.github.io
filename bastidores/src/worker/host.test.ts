@@ -42,7 +42,7 @@ describe('host do motor (worker) com saves no IndexedDB', () => {
     expect(created).toMatchObject({ ok: true, value: { date: gameDate(2027, 1, 2), club: null } });
     const list = await host.listSaves();
     expect(list).toHaveLength(1);
-    expect(list[0]).toMatchObject({ id: 'save-1', name: 'Minha carreira', gameDate: gameDate(2027, 1, 2), formatVersion: 1 });
+    expect(list[0]).toMatchObject({ id: 'save-1', name: 'Minha carreira', gameDate: gameDate(2027, 1, 2), formatVersion: 2 });
   });
 
   it('salvar e recarregar mantém data e tempo jogado', async () => {

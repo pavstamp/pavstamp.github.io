@@ -1,0 +1,16 @@
+{
+  "id": "bra-serie-a",
+  "firstRoundOnOrAfter": "04-10",
+  "midweekRoundWeeks": [
+    3,
+    7,
+    12,
+    16,
+    20,
+    27
+  ],
+  "breakWeeks": [
+    9,
+    23
+  ]
+}

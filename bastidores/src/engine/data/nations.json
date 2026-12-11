@@ -1,0 +1,38 @@
+[
+  {
+    "code": "BRA",
+    "name": "Brasil",
+    "confederation": "CONMEBOL",
+    "foreignersPerMatch": 9
+  },
+  {
+    "code": "ARG",
+    "name": "Argentina",
+    "confederation": "CONMEBOL",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "URU",
+    "name": "Uruguai",
+    "confederation": "CONMEBOL",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "COL",
+    "name": "Colômbia",
+    "confederation": "CONMEBOL",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "PAR",
+    "name": "Paraguai",
+    "confederation": "CONMEBOL",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "POR",
+    "name": "Portugal",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  }
+]

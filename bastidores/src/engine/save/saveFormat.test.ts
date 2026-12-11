@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { createWorld } from '../engine';
-import { CURRENT_SAVE_VERSION, SAVE_FORMAT_ID, createEnvelope, migrateSave } from './saveFormat';
+import { CURRENT_SAVE_VERSION, SAVE_FORMAT_ID, createEnvelope, migrateSave as rawMigrate, type Migration } from './saveFormat';
+import { MIGRATIONS } from './migrations';
+
+const migrateSave = (raw: unknown, m: Readonly<Record<number, Migration>> = MIGRATIONS, v?: number, s?: never) => rawMigrate(raw, m, v, s);
 
 describe('formato do save', () => {
   const world = createWorld({ seed: 's', startYear: 2027 });

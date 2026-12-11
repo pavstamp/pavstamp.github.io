@@ -1,27 +1,55 @@
-import { addDays, gameDate, type GameDate } from './core/gameDate';
+import { addDays, type GameDate } from './core/gameDate';
+import { add, ZERO, type Cents } from './core/money';
 import { Rng } from './core/rng';
-import type { Command, CommandResult, DomainEvent, QueryMap, QueryType, ShellSummary } from './commands/types';
-import type { WorldState } from './state/world';
+import type {
+  CalendarDay,
+  ClubOption,
+  ClubRef,
+  Command,
+  CommandResult,
+  CompetitionView,
+  DifficultyKey,
+  DomainEvent,
+  EngineErrorCode,
+  ExpectationKey,
+  FixtureView,
+  MatchView,
+  NextMatch,
+  PlayerView,
+  QueryMap,
+  QueryParams,
+  QueryType,
+  SearchHit,
+  ShellSummary,
+  SquadRow,
+  SquadView,
+} from './commands/types';
+import { computeStandings, goalDifference } from './competition/standings';
+import { ageOn } from './people/ability';
+import { simulateMatch } from './sim/match';
+import type { Club, Fixture, MatchReport, Player, WorldState } from './state/world';
+import { loadGameData, type GameData } from './world/data';
+
+export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
 export const MAX_ADVANCE_DAYS = 366;
-/** Início padrão para carreiras no Brasil (GDD 3.2): 2 de janeiro. */
-export const DEFAULT_START = { month: 1, day: 2 } as const;
+/** Três amarelos acumulados = um jogo de suspensão. */
+export const YELLOWS_FOR_SUSPENSION = 3;
+const SEARCH_LIMIT = 8;
 
-export interface NewWorldOptions {
-  readonly seed: string;
-  readonly startYear: number;
+const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+
+/** Nível em estrelas (0,5 a 5) a partir da habilidade (1 a 200). */
+export function starsFor(ability: number): number {
+  return clamp(Math.round(((ability - 75) / 20) * 2) / 2, 0.5, 5);
 }
 
-export function createWorld({ seed, startYear }: NewWorldOptions): WorldState {
-  const rng = Rng.fromSeed(seed);
-  const start = gameDate(startYear, DEFAULT_START.month, DEFAULT_START.day);
-  return {
-    seed,
-    rng: rng.state,
-    date: start,
-    startDate: start,
-    career: { clubId: null, daysPlayed: 0 },
-  };
+export function playerName(p: Pick<Player, 'firstName' | 'lastName' | 'knownAs'>): string {
+  return p.knownAs ?? `${p.firstName} ${p.lastName}`;
+}
+
+function normalize(text: string): string {
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 /**
@@ -31,15 +59,19 @@ export function createWorld({ seed, startYear }: NewWorldOptions): WorldState {
 export class Engine {
   private world: WorldState;
   private rng: Rng;
+  private readonly data: GameData;
+  private squads = new Map<string, Player[]>();
 
-  constructor(world: WorldState) {
+  constructor(world: WorldState, data: GameData = loadGameData()) {
     this.world = structuredClone(world);
     this.rng = new Rng(this.world.rng);
+    this.data = data;
+    this.reindex();
   }
 
   /** Cópia do estado atual, pronta para o save. */
   snapshot(): WorldState {
-    this.world.rng = this.rng.state;
+    this.world.rng = [...this.rng.state] as [number, number, number, number];
     return structuredClone(this.world);
   }
 
@@ -50,42 +82,453 @@ export class Engine {
   execute(command: Command): CommandResult {
     switch (command.type) {
       case 'advanceDays':
-        return this.advanceDays(command.days);
+        if (!Number.isInteger(command.days) || command.days < 1 || command.days > MAX_ADVANCE_DAYS) return fail('invalidDays');
+        return this.advance({ until: addDays(this.world.date, command.days), stopOnMatch: false });
+      case 'advanceTo': {
+        const days = command.date - this.world.date;
+        if (!Number.isInteger(days) || days < 1 || days > MAX_ADVANCE_DAYS) return fail('invalidDate');
+        return this.advance({ until: command.date, stopOnMatch: false });
+      }
       case 'continue':
-        return this.advanceDays(1);
+        if (!this.nextFixture(this.world.career.clubId)) return fail('seasonOver');
+        return this.advance({ until: addDays(this.world.date, MAX_ADVANCE_DAYS), stopOnMatch: true });
+      case 'takeJob':
+        return this.takeJob(command.clubId);
     }
   }
 
-  query<K extends QueryType>(type: K): QueryMap[K]['result'] {
-    switch (type) {
-      case 'summary':
-        return this.summary() as QueryMap[K]['result'];
-    }
-    throw new Error(`unknown query ${String(type)}`);
+  query<K extends QueryType>(type: K, params?: QueryParams<K>): QueryMap[K]['result'] {
+    const p = (params ?? {}) as Record<string, unknown>;
+    const handlers: { [Q in QueryType]: () => QueryMap[Q]['result'] } = {
+      summary: () => this.summary(),
+      clubOptions: () => this.clubOptions(),
+      squad: () => this.squadView((p['clubId'] as string | undefined) ?? this.world.career.clubId),
+      player: () => this.playerView(p['playerId'] as string),
+      competition: () => this.competitionView(p['competitionId'] as string | undefined),
+      fixtures: () => this.fixtureList(p['competitionId'] as string | undefined, p['clubId'] as string | undefined),
+      match: () => this.matchView(p['fixtureId'] as string),
+      calendar: () => this.calendar(p['from'] as GameDate, p['to'] as GameDate),
+      search: () => this.search(String(p['text'] ?? '')),
+    };
+    const handler = handlers[type];
+    if (!handler) throw new Error(`unknown query ${String(type)}`);
+    return handler() as QueryMap[K]['result'];
   }
 
-  private advanceDays(days: number): CommandResult {
-    if (!Number.isInteger(days) || days < 1 || days > MAX_ADVANCE_DAYS) {
-      return { ok: false, error: { code: 'invalidDays' } };
-    }
+  // ---------------------------------------------------------------- avanço
+
+  private advance({ until, stopOnMatch }: { until: GameDate; stopOnMatch: boolean }): CommandResult {
+    const from = this.world.date;
     const events: DomainEvent[] = [];
-    for (let i = 0; i < days; i++) {
+    const careerClub = this.world.career.clubId;
+    while (this.world.date < until) {
       this.world.date = addDays(this.world.date, 1);
       this.world.career.daysPlayed += 1;
-      events.push({ type: 'dayAdvanced', date: this.world.date });
-      // Fases seguintes: processar jogos, mensagens e IA do dia, e parar aqui
-      // quando surgir uma decisão obrigatória.
+      const played = this.processDay();
+      let stop = false;
+      for (const fixture of played) {
+        const involves = careerClub !== null && (fixture.homeId === careerClub || fixture.awayId === careerClub);
+        if (involves || careerClub === null) events.push({ type: 'matchPlayed', fixtureId: fixture.id, involvesCareerClub: involves });
+        if (stopOnMatch && (involves || careerClub === null)) stop = true;
+      }
+      if (stop) break;
+      if (stopOnMatch && !this.nextFixture(careerClub)) break;
     }
+    events.unshift({ type: 'advanced', from, to: this.world.date });
     return { ok: true, events };
   }
 
+  /** Um dia de jogo: recuperação, lesões que terminam e partidas do dia. */
+  private processDay(): Fixture[] {
+    const today = this.world.date;
+    const playing = new Set<string>();
+    const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
+    for (const f of todays) {
+      playing.add(f.homeId);
+      playing.add(f.awayId);
+    }
+
+    for (const p of Object.values(this.world.players)) {
+      if (p.injury && p.injury.until <= today) p.injury = null;
+      // Recupera ~10 pontos por dia; mais com fôlego, menos se lesionado.
+      const recovery = p.injury ? 4 : 7 + p.attributes.stamina * 0.25;
+      p.condition = Math.min(100, Math.round(p.condition + recovery));
+    }
+
+    for (const fixture of todays) this.playFixture(fixture);
+    return todays;
+  }
+
+  private playFixture(fixture: Fixture): void {
+    const competition = this.world.competitions[fixture.competitionId];
+    const params = competition ? this.data.simParams[competition.simParamsId] : undefined;
+    const home = this.world.clubs[fixture.homeId];
+    const away = this.world.clubs[fixture.awayId];
+    if (!competition || !params || !home || !away) throw new Error(`fixture ${fixture.id} has missing references`);
+    const team = (club: Club) => ({
+      club,
+      coach: club.coachId ? (this.world.coaches[club.coachId] ?? null) : null,
+      squad: this.squads.get(club.id) ?? [],
+    });
+    const suspendedBefore = new Set(
+      [...(this.squads.get(home.id) ?? []), ...(this.squads.get(away.id) ?? [])].filter((p) => p.suspendedMatches > 0).map((p) => p.id),
+    );
+    const { report, effects } = simulateMatch({ fixtureId: fixture.id, date: fixture.date, home: team(home), away: team(away), params }, this.rng);
+
+    const score: [number, number] = [0, 0];
+    for (const g of report.goals) score[g.side === 'home' ? 0 : 1]++;
+    fixture.score = score;
+    this.world.reports[fixture.id] = report;
+    home.finances.balance = add(home.finances.balance, report.gate);
+
+    // Quem cumpriu suspensão neste jogo.
+    for (const id of suspendedBefore) {
+      const p = this.world.players[id];
+      if (p) p.suspendedMatches = Math.max(0, p.suspendedMatches - 1);
+    }
+    this.applyReport(report, score, effects.conditionAfter);
+  }
+
+  private applyReport(report: MatchReport, score: readonly [number, number], conditionAfter: Readonly<Record<string, number>>): void {
+    const subsOn = new Set(report.subs.map((s) => s.onId));
+    const sides = [
+      ['home', report.lineups.home, score[0] - score[1]],
+      ['away', report.lineups.away, score[1] - score[0]],
+    ] as const;
+    for (const [, lineup, margin] of sides) {
+      for (const line of lineup) {
+        const p = this.world.players[line.playerId];
+        if (!p) continue;
+        p.stats.apps++;
+        if (!subsOn.has(p.id)) p.stats.starts++;
+        p.stats.minutes += line.minutes;
+        p.stats.ratingSum += line.rating;
+        p.condition = conditionAfter[p.id] ?? p.condition;
+        const resultMood = margin > 0 ? 3 : margin < 0 ? -3 : 0;
+        p.morale = clamp(Math.round(p.morale + resultMood + (line.rating - 65) / 8), 0, 100);
+      }
+    }
+    for (const g of report.goals) {
+      const scorer = this.world.players[g.scorerId];
+      if (scorer) scorer.stats.goals++;
+      const assister = g.assistId ? this.world.players[g.assistId] : undefined;
+      if (assister) assister.stats.assists++;
+    }
+    const yellowsThisMatch = new Map<string, number>();
+    for (const c of report.cards) {
+      const p = this.world.players[c.playerId];
+      if (!p) continue;
+      if (!c.red) {
+        p.stats.yellows++;
+        yellowsThisMatch.set(p.id, (yellowsThisMatch.get(p.id) ?? 0) + 1);
+        p.yellowAccum++;
+        continue;
+      }
+      p.stats.reds++;
+      const secondYellow = (yellowsThisMatch.get(p.id) ?? 0) > 0;
+      if (secondYellow) p.yellowAccum = Math.max(0, p.yellowAccum - 1);
+      p.suspendedMatches += secondYellow ? 1 : 2;
+    }
+    for (const id of yellowsThisMatch.keys()) {
+      const p = this.world.players[id];
+      if (p && p.yellowAccum >= YELLOWS_FOR_SUSPENSION) {
+        p.yellowAccum -= YELLOWS_FOR_SUSPENSION;
+        p.suspendedMatches++;
+      }
+    }
+    for (const inj of report.injuries) {
+      const p = this.world.players[inj.playerId];
+      if (!p) continue;
+      const kind = inj.days >= 30 ? 'knee' : inj.days >= 14 ? 'hamstring' : inj.days >= 7 ? 'muscle' : 'bruise';
+      p.injury = { kind, until: addDays(this.world.date, inj.days) };
+    }
+  }
+
+  private takeJob(clubId: string): CommandResult {
+    if (this.world.career.clubId) return fail('alreadyEmployed');
+    if (!this.world.clubs[clubId]) return fail('unknownClub');
+    this.world.career.clubId = clubId;
+    return { ok: true, events: [{ type: 'jobTaken', clubId }] };
+  }
+
+  // -------------------------------------------------------------- consultas
+
+  private reindex(): void {
+    this.squads.clear();
+    for (const p of Object.values(this.world.players)) {
+      if (!p.clubId) continue;
+      const list = this.squads.get(p.clubId);
+      if (list) list.push(p);
+      else this.squads.set(p.clubId, [p]);
+    }
+  }
+
+  private clubRef(id: string): ClubRef {
+    const c = this.world.clubs[id];
+    if (!c) return { id, name: id, shortName: id.slice(0, 3).toUpperCase(), primaryColor: '#808080', secondaryColor: '#808080' };
+    return { id: c.id, name: c.name, shortName: c.shortName, primaryColor: c.colors.primary, secondaryColor: c.colors.secondary };
+  }
+
+  private fixtureView(f: Fixture): FixtureView {
+    return { id: f.id, round: f.round, date: f.date, home: this.clubRef(f.homeId), away: this.clubRef(f.awayId), score: f.score };
+  }
+
+  /** Próximo jogo ainda não disputado (do clube, ou de qualquer um se nulo). */
+  private nextFixture(clubId: string | null): Fixture | null {
+    for (const f of this.world.fixtures) {
+      if (f.score || f.date <= this.world.date) continue;
+      if (clubId === null || f.homeId === clubId || f.awayId === clubId) return f;
+    }
+    return null;
+  }
+
   private summary(): ShellSummary {
+    const clubId = this.world.career.clubId;
+    const next = this.nextFixture(clubId);
+    let nextMatch: NextMatch | null = null;
+    if (next) {
+      const comp = this.world.competitions[next.competitionId];
+      nextMatch = {
+        fixtureId: next.id,
+        date: next.date,
+        competitionShort: comp?.shortName ?? '',
+        round: next.round,
+        home: this.clubRef(next.homeId),
+        away: this.clubRef(next.awayId),
+      };
+    }
     return {
       date: this.world.date,
+      season: this.world.season,
       career: { startDate: this.world.startDate, daysPlayed: this.world.career.daysPlayed },
-      club: null,
-      nextCommitment: null,
+      club: clubId ? this.clubRef(clubId) : null,
+      nextCommitment: next ? { date: next.date, kind: 'match', labelKey: 'commitment.match' } : null,
+      nextMatch,
       pending: {},
+      relations: clubId ? { ...this.world.career.relations } : null,
+      seasonOver: next === null,
     };
   }
+
+  private wageBill(clubId: string): Cents {
+    let total: Cents = ZERO;
+    for (const p of this.squads.get(clubId) ?? []) if (p.contract) total = add(total, p.contract.wageWeekly);
+    return total;
+  }
+
+  private squadLevel(clubId: string): number {
+    const top = (this.squads.get(clubId) ?? []).map((p) => p.ability).sort((a, b) => b - a).slice(0, 11);
+    return top.length ? top.reduce((s, a) => s + a, 0) / top.length : 0;
+  }
+
+  private clubOptions(): ClubOption[] {
+    const clubs = Object.values(this.world.clubs);
+    const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation).map((c) => c.id);
+    const levels = new Map(clubs.map((c) => [c.id, this.squadLevel(c.id)]));
+    const byLevel = [...clubs].sort((a, b) => (levels.get(b.id) ?? 0) - (levels.get(a.id) ?? 0)).map((c) => c.id);
+    const n = clubs.length;
+    const bucket = <T>(rank: number, keys: readonly T[]): T => keys[Math.min(keys.length - 1, Math.floor((rank / n) * keys.length))] as T;
+    const expectations: readonly ExpectationKey[] = ['title', 'continental', 'topHalf', 'midTable', 'survival'];
+    const difficulties: readonly DifficultyKey[] = ['easy', 'normal', 'hard', 'veryHard'];
+    return byRep.map((id) => {
+      const c = this.world.clubs[id] as Club;
+      return {
+        ...this.clubRef(id),
+        city: c.city,
+        state: c.state,
+        reputation: c.reputation,
+        stadium: c.stadium.name,
+        capacity: c.stadium.capacity,
+        squadLevel: starsFor(levels.get(id) ?? 0),
+        expectation: bucket(byRep.indexOf(id), expectations),
+        difficulty: bucket(byLevel.indexOf(id), difficulties),
+        transferBudget: c.finances.transferBudget,
+        wageBudgetWeekly: c.finances.wageBudgetWeekly,
+        wageBillWeekly: this.wageBill(id),
+        balance: c.finances.balance,
+        debt: c.finances.debt,
+        model: c.model,
+      };
+    });
+  }
+
+  private squadRow(p: Player): SquadRow {
+    return {
+      id: p.id,
+      name: playerName(p),
+      positions: p.positions,
+      age: ageOn(p.birthDate, this.world.date),
+      nationality: p.nationality,
+      ability: p.ability,
+      stars: starsFor(p.ability),
+      potentialStars: starsFor(p.potential),
+      condition: p.condition,
+      morale: p.morale,
+      wageWeekly: p.contract?.wageWeekly ?? ZERO,
+      contractEnd: p.contract?.endDate ?? null,
+      value: p.value,
+      apps: p.stats.apps,
+      goals: p.stats.goals,
+      assists: p.stats.assists,
+      avgRating: p.stats.apps ? Math.round(p.stats.ratingSum / p.stats.apps) : null,
+      injury: p.injury,
+      suspended: p.suspendedMatches,
+    };
+  }
+
+  private squadView(clubId: string | null): SquadView | null {
+    if (!clubId || !this.world.clubs[clubId]) return null;
+    const club = this.world.clubs[clubId] as Club;
+    const coach = club.coachId ? this.world.coaches[club.coachId] : undefined;
+    const order = ['GK', 'RB', 'CB', 'LB', 'DM', 'CM', 'AM', 'RW', 'LW', 'ST'];
+    const rows = (this.squads.get(clubId) ?? [])
+      .map((p) => this.squadRow(p))
+      .sort((a, b) => order.indexOf(a.positions[0] ?? 'CM') - order.indexOf(b.positions[0] ?? 'CM') || b.ability - a.ability);
+    return {
+      club: this.clubRef(clubId),
+      coach: coach ? { name: `${coach.firstName} ${coach.lastName}`, formation: coach.formation } : null,
+      rows,
+      wageBillWeekly: this.wageBill(clubId),
+    };
+  }
+
+  private playerView(playerId: string): PlayerView | null {
+    const p = this.world.players[playerId];
+    if (!p) return null;
+    const recent: PlayerView['recent'][number][] = [];
+    for (let i = this.world.fixtures.length - 1; i >= 0 && recent.length < 5; i--) {
+      const f = this.world.fixtures[i] as Fixture;
+      if (!f.score || !p.clubId || (f.homeId !== p.clubId && f.awayId !== p.clubId)) continue;
+      const report = this.world.reports[f.id];
+      if (!report) continue;
+      const home = f.homeId === p.clubId;
+      const line = (home ? report.lineups.home : report.lineups.away).find((l) => l.playerId === p.id);
+      if (!line) continue;
+      recent.push({
+        fixtureId: f.id,
+        date: f.date,
+        opponent: this.clubRef(home ? f.awayId : f.homeId),
+        rating: line.rating,
+        minutes: line.minutes,
+        goals: report.goals.filter((g) => g.scorerId === p.id).length,
+      });
+    }
+    return {
+      id: p.id,
+      name: playerName(p),
+      fullName: `${p.firstName} ${p.lastName}`,
+      positions: p.positions,
+      birthDate: p.birthDate,
+      age: ageOn(p.birthDate, this.world.date),
+      nationality: p.nationality,
+      foot: p.foot,
+      club: p.clubId ? this.clubRef(p.clubId) : null,
+      attributes: p.attributes,
+      personality: p.personality,
+      stars: starsFor(p.ability),
+      potentialStars: starsFor(p.potential),
+      condition: p.condition,
+      morale: p.morale,
+      value: p.value,
+      contract: p.contract,
+      injury: p.injury,
+      suspended: p.suspendedMatches,
+      stats: p.stats,
+      recent,
+    };
+  }
+
+  private defaultCompetitionId(): string | undefined {
+    return Object.keys(this.world.competitions)[0];
+  }
+
+  private competitionView(competitionId: string | undefined): CompetitionView | null {
+    const comp = this.world.competitions[competitionId ?? this.defaultCompetitionId() ?? ''];
+    if (!comp) return null;
+    const fixtures = this.world.fixtures.filter((f) => f.competitionId === comp.id);
+    const rows = computeStandings(comp, fixtures);
+    const pending = fixtures.find((f) => !f.score);
+    return {
+      id: comp.id,
+      name: comp.name,
+      shortName: comp.shortName,
+      season: comp.season,
+      rounds: comp.rounds,
+      currentRound: pending?.round ?? comp.rounds,
+      standings: rows.map((r) => ({
+        position: r.position,
+        club: this.clubRef(r.clubId),
+        played: r.played,
+        won: r.won,
+        drawn: r.drawn,
+        lost: r.lost,
+        goalsFor: r.goalsFor,
+        goalsAgainst: r.goalsAgainst,
+        goalDifference: goalDifference(r),
+        points: r.points,
+        form: r.form,
+        zone: r.position === 1 ? 'title' : r.position > rows.length - comp.relegation ? 'relegation' : null,
+      })),
+    };
+  }
+
+  private fixtureList(competitionId: string | undefined, clubId: string | undefined): FixtureView[] {
+    const compId = competitionId ?? this.defaultCompetitionId();
+    return this.world.fixtures
+      .filter((f) => f.competitionId === compId && (!clubId || f.homeId === clubId || f.awayId === clubId))
+      .map((f) => this.fixtureView(f));
+  }
+
+  private matchView(fixtureId: string): MatchView | null {
+    const fixture = this.world.fixtures.find((f) => f.id === fixtureId);
+    const report = this.world.reports[fixtureId];
+    if (!fixture || !report) return null;
+    const people: Record<string, { id: string; name: string }> = {};
+    for (const line of [...report.lineups.home, ...report.lineups.away]) {
+      const p = this.world.players[line.playerId];
+      if (p) people[p.id] = { id: p.id, name: playerName(p) };
+    }
+    return {
+      fixture: this.fixtureView(fixture),
+      competitionShort: this.world.competitions[fixture.competitionId]?.shortName ?? '',
+      report,
+      people,
+      stadium: this.world.clubs[fixture.homeId]?.stadium.name ?? '',
+    };
+  }
+
+  private calendar(from: GameDate, to: GameDate): CalendarDay[] {
+    const clubId = this.world.career.clubId;
+    const days = new Map<number, FixtureView[]>();
+    for (const f of this.world.fixtures) {
+      if (f.date < from || f.date > to) continue;
+      if (clubId && f.homeId !== clubId && f.awayId !== clubId) continue;
+      const list = days.get(f.date) ?? [];
+      list.push(this.fixtureView(f));
+      days.set(f.date, list);
+    }
+    return [...days.entries()].sort((a, b) => a[0] - b[0]).map(([date, fixtures]) => ({ date: date as GameDate, fixtures }));
+  }
+
+  private search(text: string): SearchHit[] {
+    const q = normalize(text.trim());
+    if (q.length < 2) return [];
+    const hits: SearchHit[] = [];
+    for (const c of Object.values(this.world.clubs)) {
+      if (normalize(`${c.name} ${c.shortName} ${c.nickname ?? ''} ${c.city}`).includes(q)) {
+        hits.push({ kind: 'club', id: c.id, label: c.name, detail: c.city });
+      }
+    }
+    for (const p of Object.values(this.world.players)) {
+      if (hits.length >= SEARCH_LIMIT * 2) break;
+      if (normalize(`${p.firstName} ${p.lastName} ${p.knownAs ?? ''}`).includes(q)) {
+        hits.push({ kind: 'player', id: p.id, label: playerName(p), detail: p.clubId ? this.clubRef(p.clubId).shortName : '' });
+      }
+    }
+    return hits.slice(0, SEARCH_LIMIT);
+  }
+}
+
+function fail(code: EngineErrorCode): CommandResult {
+  return { ok: false, error: { code } };
 }

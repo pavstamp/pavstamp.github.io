@@ -1,0 +1,11 @@
+{
+  "id": "bra",
+  "baseXg": 1.13,
+  "homeAdvantage": 0.4,
+  "strengthSlope": 0.16,
+  "xgPerShot": 0.105,
+  "yellowsPerTeam": 2.4,
+  "redChancePerTeam": 0.07,
+  "injuryChancePerPlayer": 0.004,
+  "ticketPriceCents": 1200
+}
