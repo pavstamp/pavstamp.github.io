@@ -1,0 +1,170 @@
+{
+  "app": {
+    "name": "Bastidores",
+    "tagline": "O futebol visto da sala da diretoria.",
+    "version": "v{{version}}"
+  },
+  "nav": {
+    "groups": {
+      "club": "Clube",
+      "football": "Futebol",
+      "business": "Negócios",
+      "career": "Carreira"
+    },
+    "items": {
+      "home": "Mesa do diretor",
+      "inbox": "Mensagens",
+      "calendar": "Calendário",
+      "news": "Notícias e redes",
+      "squad": "Elenco",
+      "coach": "Técnico e comissão",
+      "matches": "Partidas",
+      "youth": "Base",
+      "market": "Mercado",
+      "contracts": "Contratos",
+      "scouting": "Scouting",
+      "finances": "Finanças",
+      "sponsors": "Patrocínios",
+      "facilities": "Estrutura",
+      "staff": "Funcionários",
+      "board": "Diretoria",
+      "fans": "Torcida",
+      "profile": "Meu perfil"
+    },
+    "pendingCount_one": "{{count}} pendência",
+    "pendingCount_other": "{{count}} pendências"
+  },
+  "screens": {
+    "home": {
+      "subtitleUnemployed": "Sem clube · temporada {{season}}",
+      "pendingTitle": "Pendências",
+      "pendingEmpty": "Nenhuma decisão esperando por você.",
+      "pendingEmptyAction": "Avançar um dia",
+      "fixturesTitle": "Próximos jogos",
+      "fixturesEmpty": "Sem clube, sem jogos marcados. A Série A fictícia chega na Fase 1.",
+      "relationsTitle": "Relações",
+      "relationsEmpty": "Presidente, técnico, vestiário e torcida aparecem quando você assumir um clube."
+    },
+    "placeholder": {
+      "comingIn": "Chega na Fase {{phase}} · {{phaseName}}",
+      "backHome": "Voltar para a Mesa do diretor"
+    },
+    "descriptions": {
+      "home": "Pendências, próximo jogo, resumo de finanças, humor de presidente, técnico e torcida, últimas notícias.",
+      "inbox": "Caixa de entrada com filtros por técnico, agentes, diretoria e staff, e respostas com opções.",
+      "calendar": "Mês em grade com janelas, jogos e eventos. Simular até uma data.",
+      "news": "Feed de imprensa e redes sociais.",
+      "squad": "Elenco com contrato, salário, valor, moral e minutos, por grupo: profissional, base e emprestados.",
+      "coach": "Perfil do técnico, confiança, pedidos abertos, reuniões e comissão.",
+      "matches": "Resultados, súmulas e tabela das competições.",
+      "youth": "Gerações, jovens em destaque e decisões de promoção.",
+      "market": "Busca, lista de observação, negociações em andamento e propostas recebidas.",
+      "contracts": "Linha do tempo de vencimentos, renovações e cláusulas.",
+      "scouting": "Missões, observadores e relatórios.",
+      "finances": "Caixa, receitas, despesas, dívidas, orçamento e fair play.",
+      "sponsors": "Contratos atuais, propostas e metas.",
+      "facilities": "Estádio, CT e obras.",
+      "staff": "Funcionários por área, vagas e contratação.",
+      "board": "Presidente, conselho, metas e eleições.",
+      "fans": "Perfis, humor, expectativas e rivais.",
+      "profile": "Atributos do diretor, histórico, reputação e propostas de emprego."
+    }
+  },
+  "phases": {
+    "0": "Fundação",
+    "1": "Mundo mínimo",
+    "2": "Mercado",
+    "3": "Técnico e pessoas",
+    "4": "Finanças",
+    "5": "Mundo real",
+    "6": "Clube vivo",
+    "7": "Carreira",
+    "8": "Polimento"
+  },
+  "shell": {
+    "back": "Voltar",
+    "forward": "Avançar",
+    "searchPlaceholder": "Jogador, clube, agente…",
+    "searchOpen": "Abrir busca",
+    "continue": "Continuar",
+    "next": "Próximo: {{label}} · {{date}}",
+    "nextNone": "Nenhum compromisso marcado",
+    "noClub": "Sem clube",
+    "unemployed": "Diretor desempregado",
+    "collapseSidebar": "Recolher barra lateral",
+    "expandSidebar": "Expandir barra lateral",
+    "saveCareer": "Salvar carreira",
+    "exitToMenu": "Sair para o menu",
+    "mainNav": "Navegação principal",
+    "skipToContent": "Pular para o conteúdo"
+  },
+  "keys": {
+    "space": "Espaço",
+    "ctrlK": "Ctrl K",
+    "ctrlS": "Ctrl S",
+    "esc": "Esc",
+    "altLeft": "Alt ←",
+    "altRight": "Alt →"
+  },
+  "palette": {
+    "label": "Busca global",
+    "inputLabel": "Buscar telas, jogadores, clubes e agentes",
+    "screensGroup": "Telas",
+    "empty": "Nada encontrado para “{{query}}”.",
+    "hint": "↑↓ para escolher · Enter para abrir · Esc para fechar"
+  },
+  "start": {
+    "newCareerTitle": "Nova carreira",
+    "saveNameLabel": "Nome do save",
+    "saveNameDefault": "Carreira {{n}}",
+    "saveNameRequired": "Dê um nome ao save para encontrá-lo depois.",
+    "seasonLabel": "Temporada inicial",
+    "seasonValue": "{{season}} · começa em 2 de janeiro",
+    "seasonHint": "Na Fase 0 o diretor começa desempregado.",
+    "startCareer": "Começar carreira",
+    "starting": "Preparando o mundo…",
+    "savesTitle": "Carreiras salvas",
+    "savesEmpty": "Nenhuma carreira salva ainda. Comece uma ao lado.",
+    "loading": "Abrindo saves…",
+    "col": {
+      "name": "Save",
+      "club": "Clube",
+      "gameDate": "Data no jogo",
+      "playTime": "Tempo jogado",
+      "updated": "Última gravação",
+      "actions": "Ações"
+    },
+    "loadCareer": "Carregar carreira",
+    "deleteCareer": "Excluir carreira",
+    "deleteCareerNamed": "Excluir carreira “{{name}}”",
+    "confirmDeleteTitle": "Excluir “{{name}}”?",
+    "confirmDeleteBody": "O save e todo o progresso dele somem deste navegador. Não dá para desfazer.",
+    "keepCareer": "Manter carreira"
+  },
+  "toast": {
+    "saved": "Carreira salva · {{date}}",
+    "deleted": "Carreira “{{name}}” excluída",
+    "dismiss": "Fechar aviso"
+  },
+  "errors": {
+    "invalidDays": "O calendário só avança de 1 a 366 dias por vez.",
+    "noCareer": "Nenhuma carreira aberta. Carregue um save ou comece uma nova.",
+    "saveNotFound": "Este save não existe mais neste navegador.",
+    "saveCorrupted": "O save está danificado e não pôde ser aberto. Os outros saves continuam intactos.",
+    "saveTooNew": "Este save foi criado por uma versão mais nova do jogo. Atualize o Bastidores para abri-lo.",
+    "workerFailed": "O motor do jogo parou de responder. Recarregue a página; o último save está guardado.",
+    "storageUnavailable": "O navegador bloqueou o armazenamento local. Saia do modo anônimo para salvar carreiras."
+  },
+  "format": {
+    "moneyMillions": "€ {{value}} mi",
+    "moneyThousands": "€ {{value}} mil",
+    "moneyUnits": "€ {{value}}",
+    "dateLong": "{{weekday}}, {{day}} {{month}} {{year}}",
+    "dateShort": "{{dd}}/{{mm}}",
+    "dateMedium": "{{day}} {{month}} {{year}}",
+    "weekdaysShort": ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    "monthsShort": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    "duration": "{{h}} h {{m}} min",
+    "durationMinutes": "{{m}} min"
+  }
+}

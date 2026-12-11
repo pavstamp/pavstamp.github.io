@@ -1,0 +1,87 @@
+/*
+ * Bastidores · tokens visuais (GDD seção 10).
+ * Única fonte de cores, tipografia, espaços, cantos e movimento.
+ * Nenhum outro arquivo pode declarar uma cor literal: use var(--…).
+ */
+:root {
+  /* 10.1 Cores */
+  --bg: #0d0f12;
+  --surface-1: #14171c;
+  --surface-2: #1a1e24;
+  --surface-3: #22272e;
+  --line: #262b33;
+  --text: #e7e9ec;
+  --text-2: #9ba3ae;
+  --text-3: #7d8592;
+  --accent: #f2b544;
+  --accent-ink: #1a1405;
+  --pos: #4fbf85;
+  --neg: #e5574f;
+  --warn: #e8853b;
+  --info: #6fa8e8;
+  /* Cor primária do clube: definida em tempo de execução pela moldura.
+     Uso restrito à faixa de 2 px do topo e a detalhes do escudo. */
+  --club: var(--text-3);
+  --club-2: var(--surface-3);
+
+  /* Hover do âmbar: mistura do próprio token, sem cor nova */
+  --accent-hover: color-mix(in srgb, var(--accent) 88%, var(--text));
+
+  /* Cores de posição (etiquetas de 18 px com texto escuro) */
+  --pos-gk: #d9a441;
+  --pos-df: #5b8fd9;
+  --pos-mf: #4fbf85;
+  --pos-fw: #d9645b;
+  --pos-ink: var(--accent-ink);
+
+  /* Sombra: só em painéis flutuantes (menus, painel lateral) */
+  --shadow-float: 0 12px 32px color-mix(in srgb, var(--bg) 70%, transparent);
+  --scrim: color-mix(in srgb, var(--bg) 60%, transparent);
+
+  /* 10.2 Tipografia */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-sans: 'Geist Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --fs-title: 28px; /* títulos de tela */
+  --fs-lg: 15px;
+  --fs-md: 14px;
+  --fs-sm: 13px;
+  --fs-label: 11px; /* rótulos de seção */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-strong: 600;
+  --tracking-label: 0.06em;
+
+  /* 10.3 Espaço, forma e profundidade (grade de 4 px) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-12: 48px;
+
+  --radius: 6px; /* cartões e campos */
+  --radius-tag: 4px; /* etiquetas */
+
+  --sidebar-w: 240px;
+  --sidebar-w-collapsed: 64px;
+  --topbar-h: 56px;
+  --club-stripe-h: 2px;
+  --panel-w: 480px;
+  --row-h: 36px;
+  --control-h: 36px;
+  --tag-h: 18px;
+
+  /* 10.4 Movimento */
+  --dur-fast: 120ms; /* hover, foco */
+  --dur-mid: 200ms; /* abrir menu, trocar aba */
+  --dur-slow: 280ms; /* painel lateral, troca de tela */
+  --dur-count: 400ms; /* números que mudam */
+  --ease-in: cubic-bezier(0.2, 0, 0, 1);
+  /* Saída 30% mais rápida */
+  --dur-fast-exit: 84ms;
+  --dur-mid-exit: 140ms;
+  --dur-slow-exit: 196ms;
+}

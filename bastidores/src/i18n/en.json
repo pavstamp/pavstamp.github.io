@@ -1,0 +1,170 @@
+{
+  "app": {
+    "name": "Bastidores",
+    "tagline": "Football, seen from the boardroom.",
+    "version": "v{{version}}"
+  },
+  "nav": {
+    "groups": {
+      "club": "Club",
+      "football": "Football",
+      "business": "Business",
+      "career": "Career"
+    },
+    "items": {
+      "home": "Director's desk",
+      "inbox": "Inbox",
+      "calendar": "Calendar",
+      "news": "News and social",
+      "squad": "Squad",
+      "coach": "Coach and staff",
+      "matches": "Matches",
+      "youth": "Academy",
+      "market": "Transfers",
+      "contracts": "Contracts",
+      "scouting": "Scouting",
+      "finances": "Finances",
+      "sponsors": "Sponsorship",
+      "facilities": "Facilities",
+      "staff": "Staff",
+      "board": "Board",
+      "fans": "Supporters",
+      "profile": "My profile"
+    },
+    "pendingCount_one": "{{count}} pending",
+    "pendingCount_other": "{{count}} pending"
+  },
+  "screens": {
+    "home": {
+      "subtitleUnemployed": "No club · {{season}} season",
+      "pendingTitle": "Pending",
+      "pendingEmpty": "No decisions waiting for you.",
+      "pendingEmptyAction": "Advance one day",
+      "fixturesTitle": "Upcoming fixtures",
+      "fixturesEmpty": "No club, no fixtures. The fictional top flight arrives in Phase 1.",
+      "relationsTitle": "Relationships",
+      "relationsEmpty": "Chairman, coach, dressing room and supporters appear once you take a club."
+    },
+    "placeholder": {
+      "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}",
+      "backHome": "Back to the director's desk"
+    },
+    "descriptions": {
+      "home": "Pending items, next match, finance summary, mood of chairman, coach and supporters, latest news.",
+      "inbox": "Inbox filtered by coach, agents, board and staff, with reply options.",
+      "calendar": "Month grid with windows, matches and events. Simulate to a date.",
+      "news": "Press and social media feed.",
+      "squad": "Squad with contract, wage, value, morale and minutes, by group: first team, academy and loans.",
+      "coach": "Coach profile, trust, open requests, meetings and backroom staff.",
+      "matches": "Results, match reports and competition tables.",
+      "youth": "Intakes, standout prospects and promotion decisions.",
+      "market": "Search, shortlist, ongoing negotiations and incoming offers.",
+      "contracts": "Expiry timeline, renewals and clauses.",
+      "scouting": "Assignments, scouts and reports.",
+      "finances": "Cash, income, expenses, debt, budget and financial fair play.",
+      "sponsors": "Current deals, offers and targets.",
+      "facilities": "Stadium, training ground and building works.",
+      "staff": "Staff by area, vacancies and hiring.",
+      "board": "Chairman, council, objectives and elections.",
+      "fans": "Profiles, mood, expectations and rivals.",
+      "profile": "Director attributes, history, reputation and job offers."
+    }
+  },
+  "phases": {
+    "0": "Foundation",
+    "1": "Minimal world",
+    "2": "Transfers",
+    "3": "Coach and people",
+    "4": "Finances",
+    "5": "Real world",
+    "6": "Living club",
+    "7": "Career",
+    "8": "Polish"
+  },
+  "shell": {
+    "back": "Back",
+    "forward": "Forward",
+    "searchPlaceholder": "Player, club, agent…",
+    "searchOpen": "Open search",
+    "continue": "Continue",
+    "next": "Next: {{label}} · {{date}}",
+    "nextNone": "Nothing scheduled",
+    "noClub": "No club",
+    "unemployed": "Director without a club",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar",
+    "saveCareer": "Save career",
+    "exitToMenu": "Exit to menu",
+    "mainNav": "Main navigation",
+    "skipToContent": "Skip to content"
+  },
+  "keys": {
+    "space": "Space",
+    "ctrlK": "Ctrl K",
+    "ctrlS": "Ctrl S",
+    "esc": "Esc",
+    "altLeft": "Alt ←",
+    "altRight": "Alt →"
+  },
+  "palette": {
+    "label": "Global search",
+    "inputLabel": "Search screens, players, clubs and agents",
+    "screensGroup": "Screens",
+    "empty": "Nothing found for “{{query}}”.",
+    "hint": "↑↓ to choose · Enter to open · Esc to close"
+  },
+  "start": {
+    "newCareerTitle": "New career",
+    "saveNameLabel": "Save name",
+    "saveNameDefault": "Career {{n}}",
+    "saveNameRequired": "Name the save so you can find it later.",
+    "seasonLabel": "Starting season",
+    "seasonValue": "{{season}} · starts on 2 January",
+    "seasonHint": "In Phase 0 the director starts without a club.",
+    "startCareer": "Start career",
+    "starting": "Building the world…",
+    "savesTitle": "Saved careers",
+    "savesEmpty": "No saved careers yet. Start one alongside.",
+    "loading": "Opening saves…",
+    "col": {
+      "name": "Save",
+      "club": "Club",
+      "gameDate": "In-game date",
+      "playTime": "Time played",
+      "updated": "Last saved",
+      "actions": "Actions"
+    },
+    "loadCareer": "Load career",
+    "deleteCareer": "Delete career",
+    "deleteCareerNamed": "Delete career “{{name}}”",
+    "confirmDeleteTitle": "Delete “{{name}}”?",
+    "confirmDeleteBody": "The save and all its progress disappear from this browser. This cannot be undone.",
+    "keepCareer": "Keep career"
+  },
+  "toast": {
+    "saved": "Career saved · {{date}}",
+    "deleted": "Career “{{name}}” deleted",
+    "dismiss": "Dismiss notice"
+  },
+  "errors": {
+    "invalidDays": "The calendar only advances 1 to 366 days at a time.",
+    "noCareer": "No career open. Load a save or start a new one.",
+    "saveNotFound": "This save no longer exists in this browser.",
+    "saveCorrupted": "The save is damaged and could not be opened. Your other saves are intact.",
+    "saveTooNew": "This save was made by a newer version of the game. Update Bastidores to open it.",
+    "workerFailed": "The game engine stopped responding. Reload the page; your last save is kept.",
+    "storageUnavailable": "The browser blocked local storage. Leave private mode to save careers."
+  },
+  "format": {
+    "moneyMillions": "€{{value}}m",
+    "moneyThousands": "€{{value}}k",
+    "moneyUnits": "€{{value}}",
+    "dateLong": "{{weekday}} {{day}} {{month}} {{year}}",
+    "dateShort": "{{dd}}/{{mm}}",
+    "dateMedium": "{{day}} {{month}} {{year}}",
+    "weekdaysShort": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "monthsShort": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "duration": "{{h}} h {{m}} min",
+    "durationMinutes": "{{m}} min"
+  }
+}

@@ -1,0 +1,25 @@
+/* Escudo genérico: iniciais e cores do clube sobre fundo neutro (GDD 11.1) */
+.crest {
+  flex: none;
+  display: block;
+}
+
+.outer {
+  fill: var(--crest-primary, var(--text-3));
+}
+
+.inner {
+  fill: var(--surface-1);
+}
+
+.initials {
+  fill: var(--crest-primary, var(--text-2));
+  font-family: var(--font-display);
+  font-weight: var(--fw-strong);
+}
+
+.empty .outer {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}

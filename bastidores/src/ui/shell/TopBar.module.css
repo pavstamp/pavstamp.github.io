@@ -1,0 +1,114 @@
+.bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  height: var(--topbar-h);
+  padding: 0 var(--sp-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.club {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  max-width: 220px;
+}
+
+.clubText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.clubName {
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clubRole {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history {
+  display: flex;
+  gap: var(--sp-1);
+}
+
+.search {
+  flex: 1 1 240px;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  color: var(--text-3);
+  font-size: var(--fs-sm);
+  text-align: left;
+  cursor: text;
+  transition: border-color var(--dur-fast) var(--ease-in);
+}
+
+.search:hover {
+  border-color: var(--surface-3);
+  color: var(--text-2);
+}
+
+.searchText {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kbd {
+  padding: 1px var(--sp-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-tag);
+  color: var(--text-3);
+  font-size: var(--fs-label);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-left: auto;
+}
+
+.when {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.date {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+}
+
+.next {
+  color: var(--text-2);
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .next {
+    display: none;
+  }
+}

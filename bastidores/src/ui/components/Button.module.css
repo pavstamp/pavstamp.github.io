@@ -1,0 +1,78 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  height: var(--control-h);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-in),
+    border-color var(--dur-fast) var(--ease-in),
+    color var(--dur-fast) var(--ease-in);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.button:disabled {
+  cursor: default;
+  color: var(--text-3);
+}
+
+/* Âmbar: no máximo um por tela (GDD 10.1) */
+.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.primary:disabled {
+  background: var(--surface-3);
+  border-color: var(--surface-3);
+  color: var(--text-3);
+}
+
+.ghost {
+  border-color: transparent;
+  color: var(--text-2);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.danger {
+  background: var(--neg);
+  border-color: var(--neg);
+  color: var(--accent-ink);
+}
+
+.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--neg) 88%, var(--text));
+}
+
+.icon {
+  width: var(--control-h);
+  padding: 0;
+}
+
+.kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  opacity: 0.7;
+}

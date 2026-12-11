@@ -1,0 +1,175 @@
+.page {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.stripe {
+  height: var(--club-stripe-h);
+  background: var(--text-3);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--sp-12) var(--sp-8);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: var(--fw-strong);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tagline {
+  color: var(--text-2);
+  font-size: var(--fs-lg);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.fieldLabel {
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+.input {
+  height: var(--control-h);
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-md);
+  transition: border-color var(--dur-fast) var(--ease-in);
+}
+
+.input:hover {
+  border-color: var(--surface-3);
+}
+
+.input:focus-visible {
+  outline: 0;
+  border-color: var(--accent);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--neg);
+}
+
+.static {
+  font-size: var(--fs-md);
+}
+
+.hint {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+.error {
+  color: var(--neg);
+  font-size: 12px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th {
+  height: var(--row-h);
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-strong);
+  letter-spacing: var(--tracking-label);
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.table td {
+  height: 48px;
+  padding: 0 var(--sp-3);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr {
+  transition: background-color var(--dur-fast) var(--ease-in);
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+.right {
+  text-align: right !important;
+}
+
+.saveName {
+  font-weight: var(--fw-medium);
+}
+
+.clubCell {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-2);
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-1);
+}
