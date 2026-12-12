@@ -11,7 +11,7 @@ import {
 } from '../data/schemas';
 
 /**
- * Estado completo do mundo, versão 3 do save. Os tipos saem dos esquemas
+ * Estado completo do mundo, versão 4 do save. Os tipos saem dos esquemas
  * Zod, então o que o save valida é exatamente o que o motor usa.
  */
 const date = z.number().int().transform((n) => n as GameDate);
@@ -69,8 +69,13 @@ export const playerSchema = z.object({
   loan: z.object({ parentClubId: z.string(), until: date, wageSharePct: z.number().int().min(0).max(100) }).nullable(),
   /** Percentual de uma venda futura que vai para o clube anterior. */
   sellOn: z.object({ clubId: z.string(), pct: z.number().int().min(0).max(50) }).nullable(),
+  /** Agente que representa o jogador (GDD 5.5), ou nenhum. */
+  agentId: z.string().nullable(),
 });
 export type Player = z.infer<typeof playerSchema>;
+
+export const COACH_STYLES = ['possession', 'counter', 'pressing', 'direct'] as const;
+export type CoachStyle = (typeof COACH_STYLES)[number];
 
 export const coachSchema = z.object({
   id: z.string(),
@@ -82,9 +87,14 @@ export const coachSchema = z.object({
   quality: z.number().int().min(1).max(20),
   youthFocus: z.number().int().min(1).max(20),
   temperament: z.number().int().min(1).max(20),
+  /** Quanto insiste no próprio jeito (pedidos, reuniões). */
+  rigidity: z.number().int().min(1).max(20),
+  style: z.enum(COACH_STYLES),
   reputation: z.number().int().min(1).max(100),
   clubId: z.string().nullable(),
   contract: contractSchema.nullable(),
+  /** Interino escolhido pelo diretor depois de uma demissão. */
+  interim: z.boolean(),
 });
 export type Coach = z.infer<typeof coachSchema>;
 
@@ -171,11 +181,23 @@ export type Side = z.infer<typeof side>;
 export const RELATION_KEYS = ['president', 'coach', 'dressingRoom', 'fans', 'board'] as const;
 export type RelationKey = (typeof RELATION_KEYS)[number];
 
+export const DIRECTOR_ATTRIBUTES = ['negotiation', 'talent', 'finance', 'relationships', 'communication', 'politics', 'network'] as const;
+export type DirectorAttribute = (typeof DIRECTOR_ATTRIBUTES)[number];
+
+export const EXPECTATIONS = ['title', 'continental', 'topHalf', 'midTable', 'survival'] as const;
+
 export const careerSchema = z.object({
   clubId: z.string().nullable(),
   daysPlayed: z.number().int().nonnegative(),
-  /** Relações de 0 a 100 (GDD 7.6). Valores neutros até a Fase 3. */
+  /** Relações de 0 a 100 (GDD 7.6). */
   relations: z.object(Object.fromEntries(RELATION_KEYS.map((k) => [k, pct])) as Record<RelationKey, typeof pct>),
+  /** Atributos do diretor (GDD 3.1), 1 a 20. A criação do diretor chega na Fase 7. */
+  director: z.object(
+    Object.fromEntries(DIRECTOR_ATTRIBUTES.map((k) => [k, z.number().int().min(1).max(20)])) as Record<DirectorAttribute, z.ZodNumber>,
+  ),
+  /** Meta da diretoria para a temporada: posição mínima na liga. */
+  goal: z.object({ expectation: z.enum(EXPECTATIONS), position: z.number().int().positive() }).nullable(),
+  hiredOn: date.nullable(),
 });
 export type CareerState = z.infer<typeof careerSchema>;
 
@@ -297,6 +319,143 @@ export const marketSchema = z.object({
 });
 export type MarketState = z.infer<typeof marketSchema>;
 
+// ------------------------------------------------------------------ pessoas
+
+export const STAFF_ROLES = ['assistant', 'fitnessCoach', 'goalkeeperCoach', 'doctor', 'physio', 'psychologist', 'analyst', 'headScout'] as const;
+export type StaffRole = (typeof STAFF_ROLES)[number];
+
+export const staffSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  birthDate: date,
+  nationality: nationCode,
+  role: z.enum(STAFF_ROLES),
+  /** Qualidade no cargo, 1 a 20. */
+  level: z.number().int().min(1).max(20),
+  reputation: z.number().int().min(1).max(100),
+  clubId: z.string().nullable(),
+  contract: contractSchema.nullable(),
+});
+export type Staff = z.infer<typeof staffSchema>;
+
+export const agentSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  nationality: nationCode,
+  size: z.enum(['small', 'medium', 'large']),
+  /** Quanto cobra e quanto aperta (1 a 20). */
+  greed: z.number().int().min(1).max(20),
+  reputation: z.number().int().min(1).max(100),
+});
+export type Agent = z.infer<typeof agentSchema>;
+
+/** Parâmetro de uma mensagem: texto de dados (nomes), número, data, dinheiro ou outra chave de idioma. */
+export const messageParamSchema = z.union([
+  z.string(),
+  z.number(),
+  z.object({ date }),
+  z.object({ money }),
+  z.object({ key: z.string() }),
+]);
+export type MessageParam = z.infer<typeof messageParamSchema>;
+export type MessageParams = Record<string, MessageParam>;
+
+export const MESSAGE_SENDERS = ['coach', 'president', 'board', 'agent', 'player', 'staff', 'market'] as const;
+export type MessageSender = (typeof MESSAGE_SENDERS)[number];
+export const MESSAGE_LINKS = ['meeting', 'request', 'offer', 'negotiation', 'player', 'agent', 'coach', 'screen'] as const;
+
+export const messageSchema = z.object({
+  id: z.string(),
+  date,
+  from: z.enum(MESSAGE_SENDERS),
+  /** Nome de quem escreve (dado do mundo), quando é uma pessoa. */
+  sender: z.string().nullable(),
+  /** Chave de idioma em `messages.<key>`: assunto e texto. */
+  key: z.string(),
+  params: z.record(z.string(), messageParamSchema),
+  important: z.boolean(),
+  read: z.boolean(),
+  link: z.object({ kind: z.enum(MESSAGE_LINKS), id: z.string() }).nullable(),
+});
+export type Message = z.infer<typeof messageSchema>;
+
+export const MEETING_TOPICS = ['coachCheckIn', 'coachPressure', 'presidentReview', 'playerMinutes', 'agentThreat', 'interview'] as const;
+export type MeetingTopic = (typeof MEETING_TOPICS)[number];
+export const EFFECT_TARGETS = [...RELATION_KEYS, 'morale', 'agent', 'interest'] as const;
+export type EffectTarget = (typeof EFFECT_TARGETS)[number];
+
+export const meetingSchema = z.object({
+  id: z.string(),
+  topic: z.enum(MEETING_TOPICS),
+  /** Técnico, jogador ou agente com quem se fala; nulo para o presidente. */
+  subjectId: z.string().nullable(),
+  /** Jogador em pauta (conversa com agente). */
+  playerId: z.string().nullable(),
+  createdOn: date,
+  expiresOn: date,
+  status: z.enum(['open', 'done', 'expired']),
+  step: z.number().int().nonnegative(),
+  answers: z.array(z.string()),
+  effects: z.array(z.object({ target: z.enum(EFFECT_TARGETS), delta: z.number().int() })),
+  /** Desfecho que a interface mostra depois da escolha (chave). */
+  outcome: z.string().nullable(),
+});
+export type Meeting = z.infer<typeof meetingSchema>;
+
+export const REQUEST_KINDS = ['signing', 'sale', 'staff'] as const;
+export type RequestKind = (typeof REQUEST_KINDS)[number];
+export const REQUEST_STATUSES = ['open', 'accepted', 'refused', 'fulfilled', 'failed', 'cancelled'] as const;
+export type RequestStatus = (typeof REQUEST_STATUSES)[number];
+
+export const coachRequestSchema = z.object({
+  id: z.string(),
+  kind: z.enum(REQUEST_KINDS),
+  coachId: z.string(),
+  createdOn: date,
+  deadline: date,
+  status: z.enum(REQUEST_STATUSES),
+  position: positionSchema.nullable(),
+  minAbility: z.number().int().nullable(),
+  playerId: z.string().nullable(),
+  staffRole: z.enum(STAFF_ROLES).nullable(),
+});
+export type CoachRequest = z.infer<typeof coachRequestSchema>;
+
+export const relationLogSchema = z.object({
+  date,
+  key: z.enum(RELATION_KEYS),
+  delta: z.number().int(),
+  reason: z.string(),
+  params: z.record(z.string(), messageParamSchema),
+});
+export type RelationLog = z.infer<typeof relationLogSchema>;
+
+export const peopleSchema = z.object({
+  seq: z.number().int().nonnegative(),
+  messages: z.array(messageSchema),
+  meetings: z.array(meetingSchema),
+  requests: z.array(coachRequestSchema),
+  relationLog: z.array(relationLogSchema),
+  /** Uma foto por semana das relações (as últimas 8), para a linha do tempo. */
+  weekly: z.array(z.object({ date, values: z.record(z.string(), z.number()) })),
+  agentRelations: z.record(z.string(), z.number().int().min(0).max(100)),
+  /** Promessas de minutos a jogadores: cobradas em `until`. */
+  promises: z.array(z.object({ playerId: z.string(), until: date, startsAt: z.number().int() })),
+  /** "Cobrar resultado em 3 jogos": pontos somados desde a cobrança. */
+  ultimatum: z.object({ coachId: z.string(), matches: z.number().int(), points: z.number().int() }).nullable(),
+  /** Entrevista com candidato a técnico: válida até `until`. */
+  interview: z
+    .object({ coachId: z.string(), meetingId: z.string(), fit: z.number().int(), accepted: z.boolean().nullable(), demand: money, until: date })
+    .nullable(),
+  /** Datas a partir das quais algo pode voltar a acontecer (reclamações, reuniões). */
+  cooldowns: z.record(z.string(), date),
+  /** Temporada já avaliada pela diretoria. */
+  reviewedSeason: z.number().int().nullable(),
+});
+export type PeopleState = z.infer<typeof peopleSchema>;
+
 export const worldStateSchema = z.object({
   seed: z.string().min(1),
   rng: z.tuple([z.number().int(), z.number().int(), z.number().int(), z.number().int()]),
@@ -311,5 +470,8 @@ export const worldStateSchema = z.object({
   fixtures: z.array(fixtureSchema),
   reports: z.record(z.string(), matchReportSchema),
   market: marketSchema,
+  staff: z.record(z.string(), staffSchema),
+  agents: z.record(z.string(), agentSchema),
+  people: peopleSchema,
 });
 export type WorldState = z.infer<typeof worldStateSchema>;

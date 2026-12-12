@@ -32,6 +32,9 @@ import { loadGameData, type GameData } from './world/data';
 import { MarketService, type MarketResult } from './market/service';
 import { MarketViews } from './market/views';
 import { PRECONTRACT_DAYS } from './market/contracts';
+import { PeopleService, type PeopleResult } from './people/service';
+import { PeopleViews } from './people/views';
+import { goalPosition } from './people/relations';
 
 export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
@@ -68,6 +71,8 @@ export class Engine {
   private squads = new Map<string, Player[]>();
   private readonly market: MarketService;
   private readonly marketViews: MarketViews;
+  private readonly people: PeopleService;
+  private readonly peopleViews: PeopleViews;
 
   constructor(world: WorldState, data: GameData = loadGameData()) {
     this.world = structuredClone(world);
@@ -87,6 +92,12 @@ export class Engine {
       },
       squadOf: (clubId) => this.squads.get(clubId) ?? [],
       reindex: () => this.reindex(),
+      people: {
+        agentInterest: (p) => this.people.agentInterest(p),
+        agentCommission: (p, fee, wage) => this.people.agentCommission(p, fee, wage),
+        missionDays: () => this.people.effects(this.world.career.clubId).missionDays,
+        matchKnowledge: () => this.people.effects(this.world.career.clubId).matchKnowledge,
+      },
     });
     this.marketViews = new MarketViews({
       get world() {
@@ -97,7 +108,36 @@ export class Engine {
       playerName,
       starsFor,
       squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      agentOf: (p) => this.peopleViews.agentOf(p),
+      missionDays: () => this.people.effects(this.world.career.clubId).missionDays,
     });
+    this.people = new PeopleService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      market: this.market,
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      playedFixtures: (clubId) => this.playedFixtures(clubId),
+      standing: (clubId) => this.standing(clubId),
+      goalFor: (clubId) => this.goalFor(clubId),
+      hasNextFixture: (clubId) => this.nextFixture(clubId) !== null,
+      playerName,
+    });
+    this.peopleViews = new PeopleViews({
+      get world() {
+        return engine.world;
+      },
+      people: this.people,
+      clubRef: (id) => this.clubRef(id),
+      playerName,
+      starsRange: (p) => this.marketViews.starsRange(p, this.market.knowledgeOf(p), 'ability'),
+      nextFixture: (clubId) => this.nextFixture(clubId),
+      wageBill: (clubId) => this.market.wageBill(clubId),
+    });
+    this.people.ensureGoal();
   }
 
   /** Modelo de calendário da liga do clube (ou da primeira liga). */
@@ -154,12 +194,45 @@ export class Engine {
         return this.careerOnly(() => this.market.releasePlayer(command));
       case 'scoutPlayer':
         return this.careerOnly(() => this.market.scoutPlayer(command));
+      case 'markRead':
+        return this.personal(() => this.people.markRead(command));
+      case 'requestMeeting':
+        return this.personal(() => this.people.requestMeeting(command));
+      case 'chooseOption':
+        return this.personal(() => this.people.chooseOption(command));
+      case 'respondRequest':
+        return this.personal(() => this.people.respondRequest(command));
+      case 'fireCoach':
+        return this.personal(() => this.people.fireCoach(command));
+      case 'startInterview':
+        return this.personal(() => this.people.startInterview(command));
+      case 'hireCoach':
+        return this.personal(() => this.people.hireCoach(command));
+      case 'hireStaff':
+        return this.personal(() => this.people.hireStaff(command));
+      case 'fireStaff':
+        return this.personal(() => this.people.fireStaff(command));
     }
   }
 
+  /** Comando de mercado: as pessoas reagem ao que aconteceu. */
   private careerOnly(run: () => MarketResult): CommandResult {
     if (!this.world.career.clubId) return fail('noCareer');
-    return marketResult(run());
+    const r = run();
+    if (!r.ok) return fail(r.code);
+    const events = [...r.events, ...this.people.onMarketEvents(r.events, false)];
+    events.push(...this.people.checkFired());
+    return { ok: true, events };
+  }
+
+  /** Comando de pessoas (reuniões, técnico, funcionários). */
+  private personal(run: () => PeopleResult): CommandResult {
+    if (!this.world.career.clubId) return fail('noCareer');
+    const r = run();
+    if (!r.ok) return fail(r.code);
+    const events = [...r.events, ...this.people.onMarketEvents(r.events, false)];
+    events.push(...this.people.checkFired());
+    return { ok: true, events };
   }
 
   query<K extends QueryType>(type: K, params?: QueryParams<K>): QueryMap[K]['result'] {
@@ -183,6 +256,14 @@ export class Engine {
       contracts: () => this.marketViews.contracts(),
       transfers: () => this.marketViews.transfers(p['clubId'] as string | undefined, p['limit'] as number | undefined),
       scouting: () => this.marketViews.scouting(),
+      inbox: () => this.peopleViews.inbox(),
+      meeting: () => this.peopleViews.meeting(String(p['meetingId'] ?? '')),
+      relations: () => this.peopleViews.relations(),
+      coachOverview: () => this.peopleViews.coachOverview(),
+      coachCandidates: () => this.peopleViews.coachCandidates(),
+      staff: () => this.peopleViews.staff(),
+      staffCandidates: () => this.peopleViews.staffCandidates(p['role'] as never),
+      agent: () => this.peopleViews.agent(String(p['agentId'] ?? '')),
     };
     const handler = handlers[type];
     if (!handler) throw new Error(`unknown query ${String(type)}`);
@@ -198,10 +279,13 @@ export class Engine {
     while (this.world.date < until) {
       this.world.date = addDays(this.world.date, 1);
       this.world.career.daysPlayed += 1;
-      const { played, market } = this.processDay();
-      events.push(...market);
-      // Continuar também para no que pede atenção no mercado.
-      let stop = stopOnMatch && careerClub !== null && market.some((e) => ATTENTION.has(e.type));
+      const { played, market, people } = this.processDay();
+      events.push(...market, ...people);
+      // Continuar também para no que pede atenção: mercado e mensagens importantes.
+      let stop =
+        stopOnMatch &&
+        careerClub !== null &&
+        (market.some((e) => ATTENTION.has(e.type)) || people.some((e) => (e.type === 'message' && e.important) || e.type === 'directorFired'));
       const win = this.market.window();
       if (careerClub !== null && win.open && win.closesOn === this.world.date) {
         events.push({ type: 'windowClosing', date: this.world.date });
@@ -219,10 +303,11 @@ export class Engine {
     return { ok: true, events };
   }
 
-  /** Um dia de jogo: mercado, recuperação, lesões que terminam e partidas do dia. */
-  private processDay(): { played: Fixture[]; market: DomainEvent[] } {
+  /** Um dia de jogo: mercado, pessoas, recuperação, lesões que terminam e partidas do dia. */
+  private processDay(): { played: Fixture[]; market: DomainEvent[]; people: DomainEvent[] } {
     const today = this.world.date;
     const market = this.market.onDay();
+    const people = [...this.people.onMarketEvents(market, true), ...this.people.onDay()];
     const playing = new Set<string>();
     const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
     for (const f of todays) {
@@ -230,15 +315,22 @@ export class Engine {
       playing.add(f.awayId);
     }
 
+    const bonus = new Map<string, number>();
+    for (const club of Object.values(this.world.clubs)) bonus.set(club.id, this.people.effects(club.id).recoveryBonus);
     for (const p of Object.values(this.world.players)) {
       if (p.injury && p.injury.until <= today) p.injury = null;
-      // Recupera ~10 pontos por dia; mais com fôlego, menos se lesionado.
-      const recovery = p.injury ? 4 : 7 + p.attributes.stamina * 0.25;
+      // Recupera ~10 pontos por dia; mais com fôlego e com bom preparador físico.
+      const recovery = p.injury ? 4 : 7 + p.attributes.stamina * 0.25 + (p.clubId ? (bonus.get(p.clubId) ?? 0) : 0);
       p.condition = Math.min(100, Math.round(p.condition + recovery));
     }
 
-    for (const fixture of todays) this.playFixture(fixture);
-    return { played: todays, market };
+    const careerClub = this.world.career.clubId;
+    for (const fixture of todays) {
+      this.playFixture(fixture);
+      if (careerClub && (fixture.homeId === careerClub || fixture.awayId === careerClub)) people.push(...this.people.afterCareerMatch(fixture));
+    }
+    people.push(...this.people.checkFired());
+    return { played: todays, market, people };
   }
 
   private playFixture(fixture: Fixture): void {
@@ -249,8 +341,9 @@ export class Engine {
     if (!competition || !params || !home || !away) throw new Error(`fixture ${fixture.id} has missing references`);
     const team = (club: Club) => ({
       club,
-      coach: club.coachId ? (this.world.coaches[club.coachId] ?? null) : null,
+      coach: this.people.coachForMatch(club),
       squad: this.squads.get(club.id) ?? [],
+      favored: this.people.favoredFor(club.id),
     });
     const suspendedBefore = new Set(
       [...(this.squads.get(home.id) ?? []), ...(this.squads.get(away.id) ?? [])].filter((p) => p.suspendedMatches > 0).map((p) => p.id),
@@ -323,7 +416,9 @@ export class Engine {
       const p = this.world.players[inj.playerId];
       if (!p) continue;
       const kind = inj.days >= 30 ? 'knee' : inj.days >= 14 ? 'hamstring' : inj.days >= 7 ? 'muscle' : 'bruise';
-      p.injury = { kind, until: addDays(this.world.date, inj.days) };
+      // Médico e fisioterapeuta encurtam (ou alongam) a recuperação.
+      const days = Math.max(1, Math.round(inj.days * this.people.effects(p.clubId).injuryMultiplier));
+      p.injury = { kind, until: addDays(this.world.date, days) };
     }
   }
 
@@ -331,7 +426,40 @@ export class Engine {
     if (this.world.career.clubId) return fail('alreadyEmployed');
     if (!this.world.clubs[clubId]) return fail('unknownClub');
     this.world.career.clubId = clubId;
-    return { ok: true, events: [{ type: 'jobTaken', clubId }] };
+    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...this.people.onTakeJob(clubId)] };
+  }
+
+  // ----------------------------------------------------------- apoio a pessoas
+
+  private leagueOf(clubId: string) {
+    return Object.values(this.world.competitions).find((c) => c.type === 'league' && c.clubIds.includes(clubId));
+  }
+
+  private playedFixtures(clubId: string): Fixture[] {
+    const comp = this.leagueOf(clubId);
+    return this.world.fixtures.filter((f) => f.score && f.competitionId === comp?.id && (f.homeId === clubId || f.awayId === clubId));
+  }
+
+  private standing(clubId: string): { position: number; played: number; teams: number } | null {
+    const comp = this.leagueOf(clubId);
+    if (!comp) return null;
+    const row = computeStandings(comp, this.world.fixtures.filter((f) => f.competitionId === comp.id)).find((r) => r.clubId === clubId);
+    return row ? { position: row.position, played: row.played, teams: comp.clubIds.length } : null;
+  }
+
+  /** Expectativa da diretoria pela reputação do clube na liga (GDD 3.3). */
+  private expectationOf(clubId: string): ExpectationKey {
+    const clubs = Object.values(this.world.clubs);
+    const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation || (a.id < b.id ? -1 : 1)).map((c) => c.id);
+    const keys: readonly ExpectationKey[] = ['title', 'continental', 'topHalf', 'midTable', 'survival'];
+    const rank = Math.max(0, byRep.indexOf(clubId));
+    return keys[Math.min(keys.length - 1, Math.floor((rank / clubs.length) * keys.length))] as ExpectationKey;
+  }
+
+  private goalFor(clubId: string): { expectation: ExpectationKey; position: number } {
+    const expectation = this.expectationOf(clubId);
+    const comp = this.leagueOf(clubId);
+    return { expectation, position: goalPosition(expectation, comp?.clubIds.length ?? 20, comp?.relegation ?? 4) };
   }
 
   // -------------------------------------------------------------- consultas
@@ -406,6 +534,12 @@ export class Engine {
       (p) => !p.loan && p.contract && p.contract.endDate - this.world.date <= PRECONTRACT_DAYS && !this.market.openNegotiationFor(p.id),
     ).length;
     if (expiring) out['contracts'] = expiring;
+    const inbox = this.world.people.messages.filter((x) => x.important && !x.read).length;
+    if (inbox) out['inbox'] = inbox;
+    const coachId = this.world.clubs[clubId]?.coachId;
+    const coach = coachId ? this.world.coaches[coachId] : undefined;
+    const requests = this.world.people.requests.filter((r) => r.status === 'open').length + (coach?.interim ? 1 : 0);
+    if (requests) out['coach'] = requests;
     return out;
   }
 
@@ -425,7 +559,6 @@ export class Engine {
     const byLevel = [...clubs].sort((a, b) => (levels.get(b.id) ?? 0) - (levels.get(a.id) ?? 0)).map((c) => c.id);
     const n = clubs.length;
     const bucket = <T>(rank: number, keys: readonly T[]): T => keys[Math.min(keys.length - 1, Math.floor((rank / n) * keys.length))] as T;
-    const expectations: readonly ExpectationKey[] = ['title', 'continental', 'topHalf', 'midTable', 'survival'];
     const difficulties: readonly DifficultyKey[] = ['easy', 'normal', 'hard', 'veryHard'];
     return byRep.map((id) => {
       const c = this.world.clubs[id] as Club;
@@ -437,7 +570,7 @@ export class Engine {
         stadium: c.stadium.name,
         capacity: c.stadium.capacity,
         squadLevel: starsFor(levels.get(id) ?? 0),
-        expectation: bucket(byRep.indexOf(id), expectations),
+        expectation: this.expectationOf(id),
         difficulty: bucket(byLevel.indexOf(id), difficulties),
         transferBudget: c.finances.transferBudget,
         wageBudgetWeekly: c.finances.wageBudgetWeekly,
@@ -537,6 +670,10 @@ export class Engine {
       recent,
       loan: p.loan ? { parent: this.clubRef(p.loan.parentClubId), until: p.loan.until } : null,
       market: this.marketViews.playerMarket(p),
+      agent: (() => {
+        const a = this.peopleViews.agentOf(p);
+        return a ? { id: a.id, name: a.name } : null;
+      })(),
     };
   }
 

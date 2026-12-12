@@ -4,9 +4,18 @@ import type { AttributeKey, Formation, Position, Personality } from '../data/sch
 import type { ContractHorizon } from '../market/contracts';
 import type { ScoutGrade } from '../market/scouting';
 import type { WindowStatus } from '../market/windows';
+import type { StaffArea } from '../people/staff';
 import type {
   Bid,
+  CoachStyle,
   DealKind,
+  EffectTarget,
+  MeetingTopic,
+  Message,
+  MessageParams,
+  RequestKind,
+  RequestStatus,
+  StaffRole,
   Fixture,
   Injury,
   MatchReport,
@@ -19,7 +28,7 @@ import type {
   TransferRecord,
 } from '../state/world';
 
-export type { Bid, DealKind, Terms, NegotiationOutcome, OfferStatus, ContractHorizon, ScoutGrade, WindowStatus };
+export type { Bid, DealKind, Terms, NegotiationOutcome, OfferStatus, ContractHorizon, ScoutGrade, WindowStatus, StaffArea };
 
 /**
  * Comandos e consultas tipados: a única forma de a interface falar com o
@@ -54,6 +63,22 @@ export interface CommandMap {
   releasePlayer: { readonly playerId: string };
   /** Manda um olheiro observar um jogador. */
   scoutPlayer: { readonly playerId: string };
+  /** Marca uma mensagem como lida; sem id, todas. */
+  markRead: { readonly messageId?: string };
+  /** Marca reunião com o técnico (cobrar, apoiar, ouvir). */
+  requestMeeting: { readonly topic: 'coachCheckIn' };
+  /** Escolhe uma resposta numa reunião ou entrevista. */
+  chooseOption: { readonly meetingId: string; readonly option: string };
+  /** Responde a um pedido do técnico. */
+  respondRequest: { readonly requestId: string; readonly action: 'accept' | 'refuse' };
+  /** Demite o técnico pagando a multa; o interino é o auxiliar ou o técnico da base. */
+  fireCoach: { readonly interim: 'assistant' | 'youth' };
+  /** Entrevista um candidato a técnico (só com interino no cargo). */
+  startInterview: { readonly coachId: string };
+  /** Contrata o técnico entrevistado. */
+  hireCoach: { readonly coachId: string; readonly wageWeekly: Cents; readonly years: number };
+  hireStaff: { readonly staffId: string; readonly years: number };
+  fireStaff: { readonly staffId: string };
 }
 
 export type CommandType = keyof CommandMap;
@@ -90,7 +115,25 @@ export type EngineErrorCode =
   | 'scoutsBusy'
   | 'alreadyKnown'
   | 'alreadyScouting'
-  | 'offerClosed';
+  | 'offerClosed'
+  | 'unknownMessage'
+  | 'unknownMeeting'
+  | 'meetingClosed'
+  | 'meetingOpen'
+  | 'invalidOption'
+  | 'noCoach'
+  | 'coachIsInterim'
+  | 'noAssistant'
+  | 'coachInPlace'
+  | 'unknownCoach'
+  | 'interviewRequired'
+  | 'wageTooLow'
+  | 'unknownRequest'
+  | 'requestClosed'
+  | 'unknownStaff'
+  | 'roleFilled'
+  | 'staffRefused'
+  | 'notOwnStaff';
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -120,7 +163,14 @@ export type DomainEvent =
   | { readonly type: 'offerUpdated'; readonly offerId: string; readonly status: OfferStatus }
   | { readonly type: 'scoutReport'; readonly playerId: string }
   | { readonly type: 'scoutSent'; readonly playerId: string }
-  | { readonly type: 'windowClosing'; readonly date: GameDate };
+  | { readonly type: 'windowClosing'; readonly date: GameDate }
+  | { readonly type: 'message'; readonly messageId: string; readonly important: boolean }
+  | { readonly type: 'meetingOpened'; readonly meetingId: string }
+  | { readonly type: 'meetingResolved'; readonly meetingId: string }
+  | { readonly type: 'requestUpdated'; readonly requestId: string }
+  | { readonly type: 'coachChanged'; readonly clubId: string; readonly coachId: string }
+  | { readonly type: 'staffChanged'; readonly staffId: string }
+  | { readonly type: 'directorFired'; readonly clubId: string };
 
 export type CommandResult =
   | { readonly ok: true; readonly events: readonly DomainEvent[] }
@@ -241,6 +291,7 @@ export interface PlayerView {
   readonly recent: readonly { readonly fixtureId: string; readonly date: GameDate; readonly opponent: ClubRef; readonly rating: number; readonly minutes: number; readonly goals: number }[];
   readonly loan: { readonly parent: ClubRef; readonly until: GameDate } | null;
   readonly market: PlayerMarketInfo;
+  readonly agent: { readonly id: string; readonly name: string } | null;
 }
 
 export type Range = readonly [number, number];
@@ -417,6 +468,8 @@ export interface NegotiationView extends NegotiationSummary {
     readonly loanUntil: GameDate | null;
   };
   readonly budget: { readonly transfer: Cents; readonly wageRoom: Cents };
+  /** Agente do jogador e comissão (pontos percentuais sobre taxa e 1º ano de salário). */
+  readonly agent: { readonly id: string; readonly name: string; readonly commissionPct: number } | null;
 }
 
 export interface OfferView {
@@ -469,6 +522,148 @@ export interface ScoutingView {
   readonly missionDays: number;
 }
 
+// ------------------------------------------------------------------ pessoas
+
+export interface RelationView {
+  readonly key: RelationKey;
+  readonly value: number;
+  /** 0 = hostil, 1 = frio, 2 = neutro, 3 = cordial, 4 = aliado. */
+  readonly band: 0 | 1 | 2 | 3 | 4;
+  /** Variação desde `since` (primeira foto semanal guardada). */
+  readonly delta: number;
+  readonly since: GameDate | null;
+  /** Valores semanais (até 8) e o atual por último. */
+  readonly history: readonly number[];
+  /** O que quer agora (chave em `relations.want.<key>`). */
+  readonly want: { readonly key: string; readonly params: MessageParams } | null;
+  /** Por que mudou por último (chave em `relations.reasons.<reason>`). */
+  readonly why: { readonly reason: string; readonly params: MessageParams; readonly delta: number; readonly date: GameDate } | null;
+}
+
+export interface MessageView extends Message {
+  /** Reunião ou pedido ligado ainda espera resposta. */
+  readonly open: boolean;
+}
+
+export interface CoachCard {
+  readonly id: string;
+  readonly name: string;
+  readonly age: number;
+  readonly nationality: string;
+  readonly club: ClubRef | null;
+  readonly reputation: number;
+  readonly quality: number;
+  readonly youthFocus: number;
+  readonly temperament: number;
+  readonly rigidity: number;
+  readonly style: CoachStyle;
+  readonly formation: Formation;
+  readonly contract: { readonly wageWeekly: Cents; readonly endDate: GameDate } | null;
+  readonly interim: boolean;
+  /** Salário que pede para assinar. */
+  readonly demand: Cents;
+  /** Multa para tirá-lo do clube atual. */
+  readonly buyout: Cents;
+}
+
+export interface MeetingView {
+  readonly id: string;
+  readonly topic: MeetingTopic;
+  readonly speaker: 'coach' | 'president' | 'player' | 'agent';
+  readonly speakerName: string | null;
+  readonly playerName: string | null;
+  readonly step: number;
+  readonly steps: number;
+  /** Respostas possíveis na etapa atual. */
+  readonly options: readonly string[];
+  readonly status: 'open' | 'done' | 'expired';
+  readonly answers: readonly string[];
+  readonly effects: readonly { readonly target: EffectTarget; readonly delta: number }[];
+  readonly outcome: string | null;
+  readonly expiresOn: GameDate;
+  readonly interview: { readonly coach: CoachCard; readonly accepted: boolean | null; readonly demand: Cents } | null;
+}
+
+export interface RequestView {
+  readonly id: string;
+  readonly kind: RequestKind;
+  readonly status: RequestStatus;
+  readonly createdOn: GameDate;
+  readonly deadline: GameDate;
+  readonly params: MessageParams;
+  readonly playerId: string | null;
+}
+
+export interface StaffView {
+  readonly id: string;
+  readonly name: string;
+  readonly age: number;
+  readonly nationality: string;
+  readonly role: StaffRole;
+  readonly level: number;
+  readonly reputation: number;
+  readonly wageWeekly: Cents | null;
+  readonly contractEnd: GameDate | null;
+  readonly demand: Cents;
+  readonly wouldJoin: boolean;
+  /** Custo para dispensar agora. */
+  readonly releaseCost: Cents;
+}
+
+export interface StaffSlot {
+  readonly role: StaffRole;
+  readonly area: StaffArea;
+  readonly holder: StaffView | null;
+  /** Efeito no jogo, na unidade do cargo (ver `staff.impact.<role>`). */
+  readonly impact: number;
+}
+
+export interface StaffOverview {
+  readonly areas: readonly { readonly area: StaffArea; readonly slots: readonly StaffSlot[] }[];
+  readonly wageBillWeekly: Cents;
+}
+
+export interface CoachOverview {
+  readonly coach: CoachCard | null;
+  readonly trust: RelationView | null;
+  readonly requests: readonly RequestView[];
+  readonly technical: readonly StaffSlot[];
+  readonly canMeet: boolean;
+  readonly nextMeetingOn: GameDate | null;
+  readonly openMeetingId: string | null;
+  readonly releaseCost: Cents;
+  readonly hasAssistant: boolean;
+  readonly interview: {
+    readonly coach: CoachCard;
+    readonly meetingId: string;
+    readonly meetingOpen: boolean;
+    readonly accepted: boolean | null;
+    readonly demand: Cents;
+    readonly until: GameDate;
+  } | null;
+  readonly ultimatum: { readonly matches: number; readonly points: number; readonly ofMatches: number; readonly needed: number } | null;
+}
+
+export interface AgentView {
+  readonly id: string;
+  readonly name: string;
+  readonly nationality: string;
+  readonly size: 'small' | 'medium' | 'large';
+  readonly reputation: number;
+  readonly relation: number;
+  readonly band: 0 | 1 | 2 | 3 | 4;
+  readonly commissionPct: number;
+  readonly clients: readonly {
+    readonly id: string;
+    readonly name: string;
+    readonly positions: readonly Position[];
+    readonly age: number;
+    readonly club: ClubRef | null;
+    readonly stars: Range;
+  }[];
+  readonly clientCount: number;
+}
+
 export interface QueryMap {
   summary: { readonly params: object; readonly result: ShellSummary };
   clubOptions: { readonly params: object; readonly result: readonly ClubOption[] };
@@ -488,6 +683,14 @@ export interface QueryMap {
   contracts: { readonly params: object; readonly result: readonly ContractRow[] };
   transfers: { readonly params: { readonly clubId?: string; readonly limit?: number }; readonly result: readonly TransferView[] };
   scouting: { readonly params: object; readonly result: ScoutingView };
+  inbox: { readonly params: object; readonly result: readonly MessageView[] };
+  meeting: { readonly params: { readonly meetingId: string }; readonly result: MeetingView | null };
+  relations: { readonly params: object; readonly result: readonly RelationView[] };
+  coachOverview: { readonly params: object; readonly result: CoachOverview | null };
+  coachCandidates: { readonly params: object; readonly result: readonly CoachCard[] };
+  staff: { readonly params: object; readonly result: StaffOverview | null };
+  staffCandidates: { readonly params: { readonly role: StaffRole }; readonly result: readonly StaffView[] };
+  agent: { readonly params: { readonly agentId: string }; readonly result: AgentView | null };
 }
 
 export type QueryType = keyof QueryMap;

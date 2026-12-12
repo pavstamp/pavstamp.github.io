@@ -5,6 +5,7 @@ import { BRA_SQUAD_NATIONALITIES, NAME_POOLS } from '../data/names';
 import type { Coach, Player } from '../state/world';
 import { ROLE_WEIGHTS, ageOn, computeAbility, roleRating } from './ability';
 import { expectedWeeklyWage, marketValue } from '../market/valuation';
+import { coachTraits } from './coaches';
 
 /** Composição de um elenco gerado: 26 jogadores. */
 export const SQUAD_TEMPLATE: readonly (readonly [Position, number])[] = [
@@ -138,6 +139,7 @@ export function generatePlayer(ctx: PlayerGenContext, role: Position): Player {
     stats: { apps: 0, starts: 0, minutes: 0, goals: 0, assists: 0, yellows: 0, reds: 0, ratingSum: 0 },
     loan: null,
     sellOn: null,
+    agentId: null,
   };
 }
 
@@ -173,6 +175,9 @@ export function generateCoach(
     reputation: clamp(Math.round(clubReputation + rng.normal(0, 8)), 20, 95),
     clubId,
     contract: { wageWeekly: expectedWeeklyWage(90 + clubReputation * 0.6, clubReputation), endDate: gameDate(toYmd(today).year + rng.int(0, 1), 12, 31), releaseClause: null },
+    // Sorteados por último: não mudam o resto do fluxo do clube.
+    ...coachTraits(rng),
+    interim: false,
   };
 }
 

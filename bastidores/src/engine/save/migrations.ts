@@ -3,6 +3,7 @@ import { toYmd } from '../core/gameDate';
 import { Engine, createWorld } from '../engine';
 import { migrateSave, type MigrateResult, type Migration } from './saveFormat';
 import { initMarket } from '../world/marketInit';
+import { initPeople } from '../world/peopleInit';
 import type { WorldState } from '../state/world';
 
 /**
@@ -37,10 +38,22 @@ export const migrateV2toV3: Migration = (raw) => {
   return world;
 };
 
+/**
+ * v3 → v4 (Fase 3): entram técnicos livres, funcionários, agentes,
+ * atributos do diretor e o estado das pessoas (mensagens, pedidos,
+ * reuniões). A meta da temporada é calculada pelo motor ao abrir.
+ */
+export const migrateV3toV4: Migration = (raw) => {
+  const world = raw as WorldState;
+  initPeople(world);
+  return world;
+};
+
 /** Registro de migrações: a chave N transforma um mundo da versão N na N+1. */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: migrateV1toV2,
   2: migrateV2toV3,
+  3: migrateV3toV4,
 };
 
 /** Abre um save cru: valida, aplica as migrações e devolve o envelope atual. */

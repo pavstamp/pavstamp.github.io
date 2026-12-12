@@ -26,6 +26,8 @@ export interface TeamInput {
   readonly squad: readonly Player[];
   /** Escalação já definida; se ausente, o técnico escolhe. */
   readonly lineup?: Lineup;
+  /** Jogadores a quem o diretor prometeu minutos e o técnico aceitou olhar com carinho. */
+  readonly favored?: ReadonlySet<string> | undefined;
 }
 
 export interface MatchInput {
@@ -149,7 +151,7 @@ export function simulateMatch(input: MatchInput, rng: Rng): MatchResult {
   const { params } = input;
   const teams = (['home', 'away'] as const).map((side): TeamState => {
     const team = input[side];
-    const lineup = team.lineup ?? pickLineup(team.squad, team.coach, input.date);
+    const lineup = team.lineup ?? pickLineup(team.squad, team.coach, input.date, team.favored);
     const byId = new Map(team.squad.map((p) => [p.id, p]));
     const everyone = lineup.starters.flatMap(({ playerId, slot }) => {
       const player = byId.get(playerId);

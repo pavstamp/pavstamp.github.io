@@ -21,7 +21,7 @@ import { ageOn } from '../people/ability';
 import type { Negotiation, Player, WorldState } from '../state/world';
 import { MAX_SQUAD, MIN_SQUAD, horizonOf, releaseCost } from './contracts';
 import { MAX_ROUNDS } from './negotiation';
-import { FULL_KNOWLEDGE, MAX_MISSIONS, MISSION_COST_CENTS, MISSION_DAYS, estimateRange, rangeWidth, scoutGrade, type ScoutGrade } from './scouting';
+import { FULL_KNOWLEDGE, MAX_MISSIONS, MISSION_COST_CENTS, estimateRange, rangeWidth, scoutGrade, type ScoutGrade } from './scouting';
 import type { MarketService } from './service';
 import { expectedWeeklyWage } from './valuation';
 
@@ -36,6 +36,8 @@ export interface ViewContext {
   playerName(p: Player): string;
   starsFor(ability: number): number;
   squadOf(clubId: string): readonly Player[];
+  agentOf(p: Player): { readonly id: string; readonly name: string; readonly commissionPct: number } | null;
+  missionDays(): number;
 }
 
 export const SEARCH_ROW_LIMIT = 300;
@@ -222,6 +224,7 @@ export class MarketViews {
         joinsOn: move?.on ?? null,
         loanUntil: p.loan && p.clubId === career ? p.loan.until : null,
       },
+      agent: n.kind === 'loan' ? null : this.ctx.agentOf(p),
       budget: {
         transfer: club.finances.transferBudget,
         wageRoom: cents(Math.max(0, club.finances.wageBudgetWeekly - this.ctx.market.wageBill(career))),
@@ -352,6 +355,6 @@ export class MarketViews {
         if (!p || p.clubId === career) return [];
         return [{ ...this.row(p), grade: this.grade(p, FULL_KNOWLEDGE) }];
       });
-    return { missions, reports, maxMissions: MAX_MISSIONS, missionCost: cents(MISSION_COST_CENTS), missionDays: MISSION_DAYS };
+    return { missions, reports, maxMissions: MAX_MISSIONS, missionCost: cents(MISSION_COST_CENTS), missionDays: this.ctx.missionDays() };
   }
 }

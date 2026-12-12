@@ -32,8 +32,11 @@ export function isAvailable(player: Player, date: GameDate): boolean {
   return player.suspendedMatches === 0 && (!player.injury || player.injury.until <= date);
 }
 
+/** Peso extra para quem tem promessa de minutos do diretor. */
+export const FAVORED_BONUS = 1.12;
+
 /** Quanto o técnico valoriza o jogador numa função hoje. */
-export function selectionScore(player: Player, slot: Position, coach: Coach | null, date: GameDate): number {
+export function selectionScore(player: Player, slot: Position, coach: Coach | null, date: GameDate, favored = false): number {
   let score = positionalRating(player, slot);
   if (player.condition < UNFIT_THRESHOLD) score *= 0.5;
   else if (player.condition < ROTATION_THRESHOLD) score *= 0.75 + (player.condition / ROTATION_THRESHOLD) * 0.2;
@@ -41,6 +44,7 @@ export function selectionScore(player: Player, slot: Position, coach: Coach | nu
   score *= 0.97 + (player.morale / 100) * 0.06;
   // Técnico que gosta de base dá minutos a jovens (GDD 8.2).
   if (coach && coach.youthFocus >= 14 && ageOn(player.birthDate, date) <= 21) score *= 1.04;
+  if (favored) score *= FAVORED_BONUS;
   return score;
 }
 
@@ -48,7 +52,7 @@ export function selectionScore(player: Player, slot: Position, coach: Coach | nu
  * Escolha gulosa: preenche primeiro as funções mais exigentes (goleiro,
  * depois defesa, meio e ataque) com o melhor disponível para cada uma.
  */
-export function pickLineup(squad: readonly Player[], coach: Coach | null, date: GameDate): Lineup {
+export function pickLineup(squad: readonly Player[], coach: Coach | null, date: GameDate, favored?: ReadonlySet<string>): Lineup {
   const formation: Formation = coach?.formation ?? '4-3-3';
   const available = squad.filter((p) => isAvailable(p, date));
   const used = new Set<string>();
@@ -58,7 +62,7 @@ export function pickLineup(squad: readonly Player[], coach: Coach | null, date: 
     let bestScore = -Infinity;
     for (const p of available) {
       if (used.has(p.id)) continue;
-      const s = selectionScore(p, slot, coach, date);
+      const s = selectionScore(p, slot, coach, date, favored?.has(p.id) ?? false);
       if (s > bestScore) {
         bestScore = s;
         best = p;

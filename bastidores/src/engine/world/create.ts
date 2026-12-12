@@ -8,6 +8,7 @@ import { generateCoach, generateSquad } from '../people/generate';
 import type { Club, Coach, Competition, Fixture, Player, WorldState } from '../state/world';
 import { loadGameData, type GameData } from './data';
 import { emptyMarket, initMarket } from './marketInit';
+import { initPeople } from './peopleInit';
 
 /** Início padrão para carreiras no Brasil (GDD 3.2): 2 de janeiro. */
 export const DEFAULT_START = { month: 1, day: 2 } as const;
@@ -131,7 +132,8 @@ export function createWorld({ seed, startYear }: NewWorldOptions, data: GameData
     fixtures.push(...buildFixtures(rng, data, file, competition));
   }
 
-  const world: WorldState = {
+  // Funcionários, agentes e pessoas entram em `initPeople`.
+  const world = {
     seed,
     rng: [...rng.state] as [number, number, number, number],
     date: start,
@@ -149,7 +151,8 @@ export function createWorld({ seed, startYear }: NewWorldOptions, data: GameData
     fixtures: fixtures.sort((a, b) => a.date - b.date),
     reports: {},
     market: emptyMarket(),
-  };
+  } as WorldState;
   initMarket(world);
+  initPeople(world);
   return world;
 }

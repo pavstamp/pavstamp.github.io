@@ -17,7 +17,7 @@ import {
   sellerStance,
   yearsRange,
 } from './negotiation';
-import { FULL_KNOWLEDGE, MATCH_KNOWLEDGE, MATCH_KNOWLEDGE_CAP, MAX_MISSIONS, MISSION_COST_CENTS, MISSION_DAYS } from './scouting';
+import { FULL_KNOWLEDGE, MATCH_KNOWLEDGE, MATCH_KNOWLEDGE_CAP, MAX_MISSIONS, MISSION_COST_CENTS } from './scouting';
 import { expectedWeeklyWage, marketValue } from './valuation';
 import { windowStatus, type WindowStatus } from './windows';
 
@@ -44,6 +44,13 @@ export interface MarketHost {
   readonly calendar: CalendarTemplate | undefined;
   squadOf(clubId: string): readonly Player[];
   reindex(): void;
+  /** Agentes e funcionários (Fase 3): interesse, comissão e scouting. */
+  readonly people: {
+    agentInterest(p: Player): number;
+    agentCommission(p: Player, fee: Cents, wageWeekly: Cents | null): Cents;
+    missionDays(): number;
+    matchKnowledge(): number;
+  };
 }
 
 const fail = (code: EngineErrorCode): MarketResult => ({ ok: false, code });
@@ -228,7 +235,7 @@ export class MarketService {
         minWage: ps.minWage,
         minYears: ps.minYears,
         maxYears: ps.maxYears,
-        interest: ps.interest,
+        interest: clamp(ps.interest + this.host.people.agentInterest(p), 0, 100),
       },
       bid: null,
       clubCounter: null,
@@ -399,6 +406,11 @@ export class MarketService {
     const p = this.world.players[n.playerId] as Player;
     const events: DomainEvent[] = [];
     if (terms && terms.signingBonus > 0) club.finances.balance = sub(club.finances.balance, terms.signingBonus);
+    // Comissão do agente (GDD 5.5): sobre a taxa e o primeiro ano de salário.
+    if (n.kind !== 'loan') {
+      const commission = this.host.people.agentCommission(p, n.agreed?.fee ?? ZERO, terms?.wageWeekly ?? null);
+      if (commission > 0) club.finances.balance = sub(club.finances.balance, commission);
+    }
     const contract = (t: Terms, from: GameDate = this.today): Contract => ({
       wageWeekly: t.wageWeekly,
       endDate: contractEndFor(from, t.years),
@@ -526,7 +538,7 @@ export class MarketService {
     if (this.m.missions.length >= MAX_MISSIONS) return fail('scoutsBusy');
     const cost = cents(MISSION_COST_CENTS);
     club.finances.balance = sub(club.finances.balance, cost);
-    this.m.missions.push({ playerId, startedOn: this.today, until: addDays(this.today, MISSION_DAYS), cost });
+    this.m.missions.push({ playerId, startedOn: this.today, until: addDays(this.today, this.host.people.missionDays()), cost });
     return done([{ type: 'scoutSent', playerId }]);
   }
 
@@ -664,7 +676,7 @@ export class MarketService {
     const opponents = homeId === career ? report.lineups.away : report.lineups.home;
     for (const line of opponents) {
       const k = this.m.knowledge[line.playerId] ?? 0;
-      if (k < MATCH_KNOWLEDGE_CAP) this.m.knowledge[line.playerId] = Math.min(MATCH_KNOWLEDGE_CAP, k + MATCH_KNOWLEDGE);
+      if (k < MATCH_KNOWLEDGE_CAP) this.m.knowledge[line.playerId] = Math.min(MATCH_KNOWLEDGE_CAP, k + Math.round(MATCH_KNOWLEDGE * this.host.people.matchKnowledge()));
     }
   }
 

@@ -7,6 +7,7 @@ import { SAVE_FORMAT_ID } from '../save/saveFormat';
 import type { CommandResult } from '../commands/types';
 import type { Player, WorldState } from '../state/world';
 import { MAX_SQUAD, MIN_SQUAD } from './contracts';
+import { agentFee } from '../people/agents';
 
 const CAREER = 'riacho-grande';
 
@@ -55,6 +56,8 @@ describe('mercado: compra completa', () => {
     if (view.outcome === 'refused') return; // o jogador pode não querer vir: regra coberta em outro teste
     expect(view.stage).toBe('player');
     const fee = view.agreed!.fee;
+    // Comissão do agente (Fase 3): percentual sobre a taxa e o primeiro ano de salário.
+    const commission = view.agent ? agentFee(view.agent.commissionPct, fee, n.hidden.askWage) : 0;
 
     const signed = ok(
       engine.execute({ type: 'submitTerms', negotiationId: n.id, terms: { wageWeekly: n.hidden.askWage, signingBonus: cents(0), years: n.hidden.minYears, releaseClause: null } }),
@@ -68,7 +71,7 @@ describe('mercado: compra completa', () => {
     expect(p.clubId).toBe(CAREER);
     expect(p.contract!.wageWeekly).toBe(n.hidden.askWage);
     const first = Math.ceil(fee / 2);
-    expect(before.clubs[CAREER]!.finances.balance - after.clubs[CAREER]!.finances.balance).toBe(first);
+    expect(before.clubs[CAREER]!.finances.balance - after.clubs[CAREER]!.finances.balance).toBe(first + commission);
     expect(after.clubs[sellerId]!.finances.balance - before.clubs[sellerId]!.finances.balance).toBe(first);
     expect(before.clubs[CAREER]!.finances.transferBudget - after.clubs[CAREER]!.finances.transferBudget).toBe(fee);
     expect(after.market.installments).toEqual([{ dueDate: gameDate(2027, 7, 2), fromClubId: CAREER, toClubId: sellerId, amount: fee - first }]);
