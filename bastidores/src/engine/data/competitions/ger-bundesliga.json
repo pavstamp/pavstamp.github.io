@@ -1,0 +1,25 @@
+{
+  "id": "ger-bundesliga",
+  "name": "Bundesliga",
+  "shortName": "Bundesliga",
+  "nation": "GER",
+  "type": "league",
+  "tier": 1,
+  "teams": 18,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "goalDifference",
+    "goalsFor",
+    "headToHead",
+    "wins"
+  ],
+  "promotion": 0,
+  "relegation": 2,
+  "calendarId": "ger-bundesliga",
+  "simParamsId": "eur"
+}

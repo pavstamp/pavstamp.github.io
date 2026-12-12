@@ -1,0 +1,61 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+flamengo,Clube de Regatas do Flamengo,Flamengo,FLA,Mengão,Rio de Janeiro,RJ,#C8102E,#000000,Maracanã,78838,82,association,46000,bra-serie-a,fluminense;vasco;botafogo
+palmeiras,Sociedade Esportiva Palmeiras,Palmeiras,PAL,Verdão,São Paulo,SP,#006437,#FFFFFF,Allianz Parque,43713,81,association,17000,bra-serie-a,corinthians;sao-paulo;santos
+botafogo,Botafogo de Futebol e Regatas,Botafogo,BOT,Glorioso,Rio de Janeiro,RJ,#000000,#FFFFFF,Estádio Nilton Santos,46931,76,saf,4000,bra-serie-a,flamengo;fluminense;vasco
+sao-paulo,São Paulo Futebol Clube,São Paulo,SAO,Tricolor,São Paulo,SP,#E4002B,#000000,MorumBIS,66795,75,association,17000,bra-serie-a,corinthians;palmeiras;santos
+corinthians,Sport Club Corinthians Paulista,Corinthians,COR,Timão,São Paulo,SP,#000000,#FFFFFF,Neo Química Arena,49205,75,association,30000,bra-serie-a,palmeiras;sao-paulo;santos
+atletico-mg,Clube Atlético Mineiro,Atlético-MG,CAM,Galo,Belo Horizonte,MG,#000000,#FFFFFF,Arena MRV,46000,75,saf,8000,bra-serie-a,cruzeiro;america-mg
+fluminense,Fluminense Football Club,Fluminense,FLU,Tricolor,Rio de Janeiro,RJ,#7A0026,#00613C,Maracanã,78838,74,association,4000,bra-serie-a,flamengo;vasco;botafogo
+internacional,Sport Club Internacional,Internacional,INT,Colorado,Porto Alegre,RS,#E30613,#FFFFFF,Beira-Rio,50128,74,association,7000,bra-serie-a,gremio
+cruzeiro,Cruzeiro Esporte Clube,Cruzeiro,CRU,Raposa,Belo Horizonte,MG,#0033A0,#FFFFFF,Mineirão,61846,74,saf,9000,bra-serie-a,atletico-mg;america-mg
+gremio,Grêmio Foot-Ball Porto Alegrense,Grêmio,GRE,Tricolor,Porto Alegre,RS,#0D80BF,#000000,Arena do Grêmio,55662,73,association,9000,bra-serie-a,internacional
+santos,Santos Futebol Clube,Santos,SAN,Peixe,Santos,SP,#FFFFFF,#000000,Vila Belmiro,16068,71,association,5000,bra-serie-a,corinthians;palmeiras;sao-paulo
+vasco,Club de Regatas Vasco da Gama,Vasco,VAS,Gigante da Colina,Rio de Janeiro,RJ,#000000,#FFFFFF,São Januário,21880,71,saf,9000,bra-serie-a,flamengo;fluminense;botafogo
+bahia,Esporte Clube Bahia,Bahia,BAH,Tricolor de Aço,Salvador,BA,#0055A4,#E30613,Arena Fonte Nova,47907,70,saf,4000,bra-serie-a,vitoria
+athletico-pr,Club Athletico Paranaense,Athletico-PR,CAP,Furacão,Curitiba,PR,#C8102E,#000000,Ligga Arena,42372,70,saf,3000,bra-serie-a,coritiba
+bragantino,Red Bull Bragantino,Bragantino,RBB,Massa Bruta,Bragança Paulista,SP,#FFFFFF,#D0021B,Nabi Abi Chedid,17022,68,saf,600,bra-serie-a,
+vitoria,Esporte Clube Vitória,Vitória,VIT,Leão da Barra,Salvador,BA,#E30613,#000000,Barradão,30793,64,association,2000,bra-serie-a,bahia
+coritiba,Coritiba Foot Ball Club,Coritiba,CFC,Coxa,Curitiba,PR,#00703C,#FFFFFF,Couto Pereira,40502,64,saf,1800,bra-serie-a,athletico-pr
+mirassol,Mirassol Futebol Clube,Mirassol,MIR,Leão,Mirassol,SP,#FFD100,#00843D,Maião,15000,62,association,200,bra-serie-a,
+chapecoense,Associação Chapecoense de Futebol,Chapecoense,CHA,Chape,Chapecó,SC,#00843D,#FFFFFF,Arena Condá,20089,60,association,900,bra-serie-a,
+remo,Clube do Remo,Remo,REM,Leão Azul,Belém,PA,#002D72,#FFFFFF,Baenão,13792,60,association,2500,bra-serie-a,paysandu
+fortaleza,Fortaleza Esporte Clube,Fortaleza,FOR,Leão do Pici,Fortaleza,CE,#0033A0,#E30613,Castelão,63903,66,saf,3000,bra-serie-b,ceara
+ceara,Ceará Sporting Club,Ceará,CEA,Vozão,Fortaleza,CE,#000000,#FFFFFF,Castelão,63903,62,association,3000,bra-serie-b,fortaleza
+sport,Sport Club do Recife,Sport,SPT,Leão,Recife,PE,#E30613,#000000,Ilha do Retiro,32983,62,association,3000,bra-serie-b,nautico;santa-cruz
+juventude,Esporte Clube Juventude,Juventude,JUV,Papo,Caxias do Sul,RS,#00843D,#FFFFFF,Alfredo Jaconi,19924,58,association,500,bra-serie-b,caxias
+goias,Goiás Esporte Clube,Goiás,GOI,Verdão,Goiânia,GO,#00843D,#FFFFFF,Estádio da Serrinha,14450,58,association,1500,bra-serie-b,atletico-go;vila-nova
+america-mg,América Futebol Clube,América-MG,AME,Coelho,Belo Horizonte,MG,#00843D,#000000,Independência,23018,57,saf,800,bra-serie-b,atletico-mg;cruzeiro
+cuiaba,Cuiabá Esporte Clube,Cuiabá,CUI,Dourado,Cuiabá,MT,#00843D,#FFD100,Arena Pantanal,44097,56,saf,300,bra-serie-b,
+criciuma,Criciúma Esporte Clube,Criciúma,CRI,Tigre,Criciúma,SC,#FFD100,#000000,Heriberto Hülse,19225,55,association,500,bra-serie-b,avai;figueirense
+atletico-go,Atlético Clube Goianiense,Atlético-GO,ACG,Dragão,Goiânia,GO,#E30613,#000000,Antônio Accioly,12500,55,association,600,bra-serie-b,goias;vila-nova
+avai,Avaí Futebol Clube,Avaí,AVA,Leão da Ilha,Florianópolis,SC,#0055A4,#FFFFFF,Ressacada,17800,54,association,600,bra-serie-b,figueirense;criciuma
+novorizontino,Grêmio Novorizontino,Novorizontino,NOV,Tigre do Vale,Novo Horizonte,SP,#FFD100,#000000,Jorge Ismael de Biasi,16000,52,association,100,bra-serie-b,
+crb,Clube de Regatas Brasil,CRB,CRB,Galo da Praia,Maceió,AL,#E30613,#FFFFFF,Rei Pelé,17126,52,association,700,bra-serie-b,
+vila-nova,Vila Nova Futebol Clube,Vila Nova,VIL,Tigre,Goiânia,GO,#E30613,#FFFFFF,Estádio OBA,11788,52,association,700,bra-serie-b,goias;atletico-go
+ponte-preta,Associação Atlética Ponte Preta,Ponte Preta,PON,Macaca,Campinas,SP,#000000,#FFFFFF,Moisés Lucarelli,17728,52,association,900,bra-serie-b,guarani
+nautico,Clube Náutico Capibaribe,Náutico,NAU,Timbu,Recife,PE,#E30613,#FFFFFF,Aflitos,22856,52,association,900,bra-serie-b,sport;santa-cruz
+operario-pr,Operário Ferroviário Esporte Clube,Operário-PR,OPE,Fantasma,Ponta Grossa,PR,#000000,#FFFFFF,Germano Krüger,10632,50,association,200,bra-serie-b,
+londrina,Londrina Esporte Clube,Londrina,LON,Tubarão,Londrina,PR,#5BC2E7,#FFFFFF,Estádio do Café,31000,49,saf,400,bra-serie-b,
+botafogo-sp,Botafogo Futebol Clube,Botafogo-SP,BFC,Pantera,Ribeirão Preto,SP,#E30613,#FFFFFF,Santa Cruz,29292,48,saf,300,bra-serie-b,
+sao-bernardo,São Bernardo Futebol Clube,São Bernardo,SBF,Tigre do ABC,São Bernardo do Campo,SP,#FFD100,#000000,Primeiro de Maio,15159,46,association,100,bra-serie-b,
+athletic-club,Athletic Club,Athletic-MG,ATH,Esquadrão de Aço,São João del-Rei,MG,#000000,#FFFFFF,Joaquim Portugal,6000,45,saf,100,bra-serie-b,
+paysandu,Paysandu Sport Club,Paysandu,PAY,Papão,Belém,PA,#5BC2E7,#FFFFFF,Curuzu,16200,50,association,2500,bra-serie-c,remo
+santa-cruz,Santa Cruz Futebol Clube,Santa Cruz,STC,Cobra Coral,Recife,PE,#E30613,#000000,Arruda,60044,48,association,1500,bra-serie-c,sport;nautico
+guarani,Guarani Futebol Clube,Guarani,GUA,Bugre,Campinas,SP,#00843D,#FFFFFF,Brinco de Ouro,29130,47,association,800,bra-serie-c,ponte-preta
+figueirense,Figueirense Futebol Clube,Figueirense,FIG,Figueira,Florianópolis,SC,#000000,#FFFFFF,Orlando Scarpelli,19584,46,association,500,bra-serie-c,avai;criciuma
+amazonas,Amazonas Futebol Clube,Amazonas,AMZ,Onça-Pintada,Manaus,AM,#FFD100,#000000,Carlos Zamith,6000,44,association,200,bra-serie-c,
+volta-redonda,Volta Redonda Futebol Clube,Volta Redonda,VRD,Voltaço,Volta Redonda,RJ,#FFD100,#000000,Raulino de Oliveira,18230,44,association,100,bra-serie-c,
+ferroviaria,Associação Ferroviária de Esportes,Ferroviária,FER,Locomotiva,Araraquara,SP,#7A0026,#FFFFFF,Fonte Luminosa,20000,44,saf,150,bra-serie-c,
+caxias,Sociedade Esportiva e Recreativa Caxias do Sul,Caxias,CAX,Grená,Caxias do Sul,RS,#7A0026,#FFFFFF,Centenário,22132,44,association,300,bra-serie-c,juventude
+abc,ABC Futebol Clube,ABC,ABC,Elefante,Natal,RN,#000000,#FFFFFF,Frasqueirão,18000,43,association,700,bra-serie-c,
+botafogo-pb,Botafogo Futebol Clube,Botafogo-PB,BPB,Belo,João Pessoa,PB,#000000,#FFFFFF,Almeidão,19000,42,association,400,bra-serie-c,
+confianca,Associação Desportiva Confiança,Confiança,CON,Dragão,Aracaju,SE,#0055A4,#FFFFFF,Batistão,15575,41,association,300,bra-serie-c,itabaiana
+maranhao,Maranhão Atlético Clube,Maranhão,MAC,Bode Gregório,São Luís,MA,#0055A4,#E30613,Castelão São Luís,40149,40,association,200,bra-serie-c,
+brusque,Brusque Futebol Clube,Brusque,BRU,Quadricolor,Brusque,SC,#E30613,#FFD100,Augusto Bauer,5000,41,association,100,bra-serie-c,
+floresta,Floresta Esporte Clube,Floresta,FLO,Lobo,Fortaleza,CE,#00843D,#FFFFFF,Presidente Vargas,20600,39,association,50,bra-serie-c,
+ypiranga,Ypiranga Futebol Clube,Ypiranga-RS,YPI,Canarinho,Erechim,RS,#FFD100,#00843D,Colosso da Lagoa,22000,40,association,80,bra-serie-c,
+itabaiana,Associação Olímpica de Itabaiana,Itabaiana,ITA,Tremendão,Itabaiana,SE,#0055A4,#FFFFFF,Etelvino Mendonça,9000,38,association,100,bra-serie-c,confianca
+maringa,Maringá Futebol Clube,Maringá,MAR,Dogão,Maringá,PR,#000000,#FFFFFF,Willie Davids,21600,39,association,100,bra-serie-c,
+inter-limeira,Associação Atlética Internacional,Inter de Limeira,IDL,Leão da Paulista,Limeira,SP,#000000,#FFFFFF,Limeirão,18000,39,association,100,bra-serie-c,
+anapolis,Anápolis Futebol Clube,Anápolis,ANA,Galo da Comarca,Anápolis,GO,#E30613,#FFFFFF,Jonas Duarte,9500,37,association,50,bra-serie-c,
+barra-sc,Barra Futebol Clube,Barra-SC,BAR,Barrinha,Balneário Camboriú,SC,#0055A4,#FFFFFF,Camilo Mussi,5000,37,saf,30,bra-serie-c,

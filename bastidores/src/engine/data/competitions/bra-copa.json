@@ -1,0 +1,25 @@
+{
+  "id": "bra-copa",
+  "name": "Copa do Brasil",
+  "shortName": "Copa BR",
+  "nation": "BRA",
+  "type": "cup",
+  "tier": 1,
+  "teams": 60,
+  "legs": 1,
+  "calendarId": "bra-copa",
+  "simParamsId": "bra",
+  "entrants": [
+    "bra-serie-a",
+    "bra-serie-b",
+    "bra-serie-c"
+  ],
+  "prizeByRoundCents": [
+    30000000,
+    60000000,
+    120000000,
+    250000000,
+    500000000,
+    1000000000
+  ]
+}

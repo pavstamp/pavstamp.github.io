@@ -1,0 +1,23 @@
+{
+  "id": "ger-pokal",
+  "firstRoundOnOrAfter": "08-08",
+  "midweekRoundWeeks": [],
+  "roundWeeks": [
+    1,
+    11,
+    18,
+    27,
+    34,
+    40
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

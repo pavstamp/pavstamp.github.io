@@ -1,7 +1,7 @@
 import { addDays, gameDate, toYmd, type GameDate } from '../core/gameDate';
 import type { Rng } from '../core/rng';
 import { ATTRIBUTE_KEYS, FORMATIONS, type Attributes, type Formation, type Position } from '../data/schemas';
-import { BRA_SQUAD_NATIONALITIES, NAME_POOLS } from '../data/names';
+import { BRA_SQUAD_NATIONALITIES, NAME_POOLS, SQUAD_NATIONALITIES, personOrigin } from '../data/names';
 import type { Coach, Player } from '../state/world';
 import { ROLE_WEIGHTS, ageOn, computeAbility, roleRating } from './ability';
 import { expectedWeeklyWage, marketValue } from '../market/valuation';
@@ -68,12 +68,17 @@ export interface PlayerGenContext {
   readonly clubId: string | null;
   readonly clubReputation: number;
   readonly nextId: () => string;
+  /** País da liga do clube (nacionalidades e nomes); sem ele, o Brasil. */
+  readonly nation?: string | undefined;
 }
 
 /** Fim de contrato: 31/12 de um ano entre o atual e +4. */
-function contractEnd(rng: Rng, today: GameDate, age: number): GameDate {
+function contractEnd(rng: Rng, today: GameDate, age: number, nation?: string): GameDate {
   const maxYears = age >= 32 ? 1 : age >= 29 ? 3 : 4;
-  return gameDate(toYmd(today).year + rng.int(0, maxYears), 12, 31);
+  const years = rng.int(0, maxYears);
+  // Na Europa os contratos vencem em 30 de junho, no fim da temporada.
+  if (nation && nation !== 'BRA') return gameDate(toYmd(today).year + years + 1, 6, 30);
+  return gameDate(toYmd(today).year + years, 12, 31);
 }
 
 function pickAge(rng: Rng): number {
@@ -89,7 +94,7 @@ function pickAge(rng: Rng): number {
 
 export function generatePlayer(ctx: PlayerGenContext, role: Position): Player {
   const { rng, today } = ctx;
-  const nationality = rng.weighted(BRA_SQUAD_NATIONALITIES);
+  const nationality = rng.weighted(SQUAD_NATIONALITIES[ctx.nation ?? 'BRA'] ?? BRA_SQUAD_NATIONALITIES);
   const pool = NAME_POOLS[nationality] ?? NAME_POOLS['BRA']!;
   const age = pickAge(rng);
   const birthDate = addDays(today, -(age * 365 + rng.int(0, 364)));
@@ -106,7 +111,7 @@ export function generatePlayer(ctx: PlayerGenContext, role: Position): Player {
   const growth = age <= 23 ? (24 - age) * rng.range(3, 7) : age <= 26 ? rng.range(0, 8) : 0;
   const potential = clamp(Math.round(ability + growth), ability, 200);
 
-  const endDate = contractEnd(rng, today, age);
+  const endDate = contractEnd(rng, today, age, ctx.nation);
   const yearsLeft = (endDate - today) / 365;
   const wage = expectedWeeklyWage(ability, ctx.clubReputation);
 
@@ -157,9 +162,9 @@ export function generateCoach(
   clubId: string,
   clubReputation: number,
   today: GameDate,
+  nation?: string,
 ): Coach {
-  const nationality = rng.chance(0.85) ? 'BRA' : rng.pick(['ARG', 'URU', 'POR'] as const);
-  const pool = NAME_POOLS[nationality === 'POR' ? 'BRA' : nationality] ?? NAME_POOLS['BRA']!;
+  const { nationality, pool } = personOrigin(rng, nation, 0.85);
   const age = rng.int(38, 66);
   const formation: Formation = rng.weighted(FORMATIONS.map((f, i) => [f, [4, 3, 4, 1][i] ?? 1] as const));
   return {
@@ -174,7 +179,7 @@ export function generateCoach(
     temperament: rng.int(3, 18),
     reputation: clamp(Math.round(clubReputation + rng.normal(0, 8)), 20, 95),
     clubId,
-    contract: { wageWeekly: expectedWeeklyWage(90 + clubReputation * 0.6, clubReputation), endDate: gameDate(toYmd(today).year + rng.int(0, 1), 12, 31), releaseClause: null },
+    contract: { wageWeekly: expectedWeeklyWage(90 + clubReputation * 0.6, clubReputation), endDate: nation && nation !== 'BRA' ? gameDate(toYmd(today).year + rng.int(1, 2), 6, 30) : gameDate(toYmd(today).year + rng.int(0, 1), 12, 31), releaseClause: null },
     // Sorteados por último: não mudam o resto do fluxo do clube.
     ...coachTraits(rng),
     interim: false,
@@ -186,11 +191,11 @@ export function generateCoach(
  * Jogadores livres no início do mundo (GDD 5.1): gente sem clube, em geral
  * abaixo do nível da Série A, contratável fora da janela.
  */
-export function generateFreeAgents(rng: Rng, today: GameDate, nextId: () => string, count: number): Player[] {
+export function generateFreeAgents(rng: Rng, today: GameDate, nextId: () => string, count: number, nations?: readonly string[]): Player[] {
   const out: Player[] = [];
   for (let i = 0; i < count; i++) {
     const role = rng.weighted(SQUAD_TEMPLATE);
-    const p = generatePlayer({ rng, today, clubId: null, clubReputation: rng.int(15, 45), nextId }, role);
+    const p = generatePlayer({ rng, today, clubId: null, clubReputation: rng.int(15, 45), nextId, nation: nations ? nations[i % nations.length] : undefined }, role);
     p.contract = null;
     p.value = marketValue({ ability: p.ability, potential: p.potential, age: ageOn(p.birthDate, today), contractYearsLeft: 0 });
     out.push(p);

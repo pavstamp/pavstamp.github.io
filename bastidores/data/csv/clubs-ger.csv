@@ -1,0 +1,37 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+bayern,FC Bayern München,Bayern,FCB,Die Roten,München,,#DC052D,#FFFFFF,Allianz Arena,75024,94,association,8000,ger-bundesliga,borussia-dortmund
+borussia-dortmund,Borussia Dortmund,Dortmund,BVB,Die Schwarzgelben,Dortmund,,#FDE100,#000000,Signal Iduna Park,81365,87,association,4000,ger-bundesliga,schalke;bayern
+bayer-leverkusen,Bayer 04 Leverkusen,Leverkusen,LEV,Werkself,Leverkusen,,#E32221,#000000,BayArena,30210,86,saf,500,ger-bundesliga,koln
+rb-leipzig,RasenBallsport Leipzig,Leipzig,RBL,Die Roten Bullen,Leipzig,,#FFFFFF,#DD0741,Red Bull Arena,47069,84,saf,500,ger-bundesliga,
+eintracht-frankfurt,Eintracht Frankfurt,Frankfurt,SGE,Die Adler,Frankfurt am Main,,#E1000F,#000000,Deutsche Bank Park,58000,82,association,1200,ger-bundesliga,mainz
+vfb-stuttgart,VfB Stuttgart,Stuttgart,VFB,Die Schwaben,Stuttgart,,#FFFFFF,#E32219,MHPArena,60449,81,association,1200,ger-bundesliga,karlsruher
+freiburg,Sport-Club Freiburg,Freiburg,SCF,Breisgau-Brasilianer,Freiburg,,#000000,#E30613,Europa-Park Stadion,34700,78,association,300,ger-bundesliga,
+wolfsburg,VfL Wolfsburg,Wolfsburg,WOB,Die Wölfe,Wolfsburg,,#65B32E,#FFFFFF,Volkswagen Arena,28917,77,saf,200,ger-bundesliga,eintracht-braunschweig
+borussia-monchengladbach,Borussia Mönchengladbach,Gladbach,BMG,Die Fohlen,Mönchengladbach,,#000000,#FFFFFF,Borussia-Park,54042,77,association,1200,ger-bundesliga,koln
+hoffenheim,TSG 1899 Hoffenheim,Hoffenheim,TSG,Kraichgauer,Sinsheim,,#1961B5,#FFFFFF,PreZero Arena,30150,77,saf,150,ger-bundesliga,
+mainz,1. FSV Mainz 05,Mainz,MAI,Nullfünfer,Mainz,,#ED1C24,#FFFFFF,Mewa Arena,33305,75,association,250,ger-bundesliga,eintracht-frankfurt
+werder-bremen,SV Werder Bremen,Werder Bremen,SVW,Die Werderaner,Bremen,,#1D9053,#FFFFFF,Weserstadion,42100,75,association,1000,ger-bundesliga,hamburger-sv
+union-berlin,1. FC Union Berlin,Union Berlin,FCU,Die Eisernen,Berlin,,#EB1923,#FFFFFF,Stadion An der Alten Försterei,22012,75,association,400,ger-bundesliga,hertha
+augsburg,FC Augsburg,Augsburg,FCA,Fuggerstädter,Augsburg,,#BA3733,#46714D,WWK Arena,30660,73,saf,200,ger-bundesliga,
+hamburger-sv,Hamburger SV,Hamburg,HSV,Die Rothosen,Hamburg,,#FFFFFF,#0A3F86,Volksparkstadion,57000,73,association,1500,ger-bundesliga,werder-bremen;st-pauli
+koln,1. FC Köln,Köln,KOE,Die Geißböcke,Köln,,#FFFFFF,#ED1C24,RheinEnergieStadion,50000,73,association,1200,ger-bundesliga,borussia-monchengladbach;bayer-leverkusen;fortuna-dusseldorf
+st-pauli,FC St. Pauli,St. Pauli,STP,Kiezkicker,Hamburg,,#624839,#FFFFFF,Millerntor-Stadion,29546,72,association,500,ger-bundesliga,hamburger-sv
+heidenheim,1. FC Heidenheim 1846,Heidenheim,FCH,Die Heidenheimer,Heidenheim,,#E2001A,#003B79,Voith-Arena,15000,71,association,60,ger-bundesliga,
+schalke,FC Schalke 04,Schalke,SCH,Die Knappen,Gelsenkirchen,,#004D9D,#FFFFFF,Veltins-Arena,62271,70,association,2000,ger-bundesliga2,borussia-dortmund
+hertha,Hertha BSC,Hertha,BSC,Die Alte Dame,Berlin,,#005CA9,#FFFFFF,Olympiastadion,74475,68,association,700,ger-bundesliga2,union-berlin
+holstein-kiel,Holstein Kiel,Holstein Kiel,KSV,Die Störche,Kiel,,#004B9D,#FFFFFF,Holstein-Stadion,15034,66,association,80,ger-bundesliga2,
+bochum,VfL Bochum 1848,Bochum,BOC,Die Unabsteigbaren,Bochum,,#005BA4,#FFFFFF,Vonovia Ruhrstadion,26000,66,association,300,ger-bundesliga2,schalke
+fortuna-dusseldorf,Fortuna Düsseldorf,Düsseldorf,DUS,Flingeraner,Düsseldorf,,#DA251D,#FFFFFF,Merkur Spiel-Arena,54600,65,association,400,ger-bundesliga2,koln
+hannover,Hannover 96,Hannover,HAN,Die Roten,Hannover,,#C3092D,#000000,Heinz von Heiden Arena,49000,65,association,400,ger-bundesliga2,eintracht-braunschweig
+kaiserslautern,1. FC Kaiserslautern,Kaiserslautern,FCK,Die Roten Teufel,Kaiserslautern,,#E3001B,#FFFFFF,Fritz-Walter-Stadion,49327,65,association,500,ger-bundesliga2,
+nurnberg,1. FC Nürnberg,Nürnberg,FCN,Der Club,Nürnberg,,#AA1124,#FFFFFF,Max-Morlock-Stadion,50000,64,association,500,ger-bundesliga2,greuther-furth
+karlsruher,Karlsruher SC,Karlsruhe,KSC,Die Badener,Karlsruhe,,#0047AB,#FFFFFF,BBBank Wildpark,34302,63,association,200,ger-bundesliga2,vfb-stuttgart
+darmstadt,SV Darmstadt 98,Darmstadt,SVD,Die Lilien,Darmstadt,,#004E9E,#FFFFFF,Merck-Stadion am Böllenfalltor,17810,63,association,100,ger-bundesliga2,
+paderborn,SC Paderborn 07,Paderborn,SCP,Die Ostwestfalen,Paderborn,,#0047AB,#000000,Home Deluxe Arena,15000,62,association,60,ger-bundesliga2,arminia-bielefeld
+magdeburg,1. FC Magdeburg,Magdeburg,FCM,Der Club,Magdeburg,,#0047AB,#FFFFFF,Avnet Arena,30098,62,association,200,ger-bundesliga2,dynamo-dresden
+greuther-furth,SpVgg Greuther Fürth,Greuther Fürth,SGF,Kleeblatt,Fürth,,#00843D,#FFFFFF,Sportpark Ronhof,16626,62,association,60,ger-bundesliga2,nurnberg
+elversberg,SV 07 Elversberg,Elversberg,SVE,Die Elv,Spiesen-Elversberg,,#000000,#FFFFFF,Ursapharm-Arena,10000,62,association,20,ger-bundesliga2,
+arminia-bielefeld,DSC Arminia Bielefeld,Arminia,DSC,Die Arminen,Bielefeld,,#004E95,#FFFFFF,SchücoArena,26515,62,association,200,ger-bundesliga2,paderborn
+dynamo-dresden,SG Dynamo Dresden,Dynamo Dresden,SGD,Die Schwarz-Gelben,Dresden,,#FDE100,#000000,Rudolf-Harbig-Stadion,32066,61,association,400,ger-bundesliga2,magdeburg
+eintracht-braunschweig,Eintracht Braunschweig,Braunschweig,EBS,Die Löwen,Braunschweig,,#FDE100,#004A94,Eintracht-Stadion,23325,60,association,150,ger-bundesliga2,hannover;wolfsburg
+preussen-munster,SC Preußen Münster,Preußen Münster,SCM,Die Adlerträger,Münster,,#00843D,#000000,Preußenstadion,14300,59,association,60,ger-bundesliga2,

@@ -1,0 +1,834 @@
+[
+ {
+  "id": "psg",
+  "name": "Paris Saint-Germain Football Club",
+  "popularName": "PSG",
+  "shortName": "PSG",
+  "city": "Paris",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#004170",
+   "secondary": "#DA291C"
+  },
+  "stadium": {
+   "name": "Parc des Princes",
+   "capacity": 47929
+  },
+  "reputation": 92,
+  "model": "saf",
+  "fanBaseThousands": 5000,
+  "rivals": [
+   "marseille",
+   "paris-fc"
+  ],
+  "nickname": "Les Parisiens",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "marseille",
+  "name": "Olympique de Marseille",
+  "popularName": "Marseille",
+  "shortName": "OM",
+  "city": "Marseille",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#2FAEE0",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Orange Vélodrome",
+   "capacity": 67394
+  },
+  "reputation": 83,
+  "model": "saf",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "psg",
+   "nice"
+  ],
+  "nickname": "Les Phocéens",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "monaco",
+  "name": "Association Sportive de Monaco Football Club",
+  "popularName": "Monaco",
+  "shortName": "ASM",
+  "city": "Monaco",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E51B22",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Louis-II",
+   "capacity": 16360
+  },
+  "reputation": 82,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "nice"
+  ],
+  "nickname": "Les Monégasques",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "lille",
+  "name": "Lille Olympique Sporting Club",
+  "popularName": "Lille",
+  "shortName": "LOSC",
+  "city": "Lille",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E01E13",
+   "secondary": "#20325F"
+  },
+  "stadium": {
+   "name": "Stade Pierre-Mauroy",
+   "capacity": 50186
+  },
+  "reputation": 81,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "lens"
+  ],
+  "nickname": "Les Dogues",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "lyon",
+  "name": "Olympique Lyonnais",
+  "popularName": "Lyon",
+  "shortName": "OL",
+  "city": "Lyon",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#14387F"
+  },
+  "stadium": {
+   "name": "Groupama Stadium",
+   "capacity": 59186
+  },
+  "reputation": 81,
+  "model": "saf",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "saint-etienne",
+   "marseille"
+  ],
+  "nickname": "Les Gones",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "nice",
+  "name": "Olympique Gymnaste Club de Nice",
+  "popularName": "Nice",
+  "shortName": "NIC",
+  "city": "Nice",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Allianz Riviera",
+   "capacity": 36178
+  },
+  "reputation": 78,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "monaco",
+   "marseille"
+  ],
+  "nickname": "Les Aiglons",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "lens",
+  "name": "Racing Club de Lens",
+  "popularName": "Lens",
+  "shortName": "RCL",
+  "city": "Lens",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stade Bollaert-Delelis",
+   "capacity": 38223
+  },
+  "reputation": 78,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "lille"
+  ],
+  "nickname": "Sang et Or",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "rennes",
+  "name": "Stade Rennais Football Club",
+  "popularName": "Rennes",
+  "shortName": "SRFC",
+  "city": "Rennes",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Roazhon Park",
+   "capacity": 29778
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "nantes"
+  ],
+  "nickname": "Les Rouge et Noir",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "strasbourg",
+  "name": "Racing Club de Strasbourg Alsace",
+  "popularName": "Strasbourg",
+  "shortName": "RCS",
+  "city": "Strasbourg",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#009FE3",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade de la Meinau",
+   "capacity": 26109
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "metz"
+  ],
+  "nickname": "Le Racing",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "brest",
+  "name": "Stade Brestois 29",
+  "popularName": "Brest",
+  "shortName": "SB",
+  "city": "Brest",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Francis-Le Blé",
+   "capacity": 15931
+  },
+  "reputation": 73,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [
+   "lorient"
+  ],
+  "nickname": "Les Pirates",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "toulouse",
+  "name": "Toulouse Football Club",
+  "popularName": "Toulouse",
+  "shortName": "TFC",
+  "city": "Toulouse",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#5B2E91",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadium de Toulouse",
+   "capacity": 33150
+  },
+  "reputation": 73,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Les Violets",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "nantes",
+  "name": "Football Club de Nantes",
+  "popularName": "Nantes",
+  "shortName": "FCN",
+  "city": "Nantes",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#FCD405",
+   "secondary": "#00843D"
+  },
+  "stadium": {
+   "name": "Stade de la Beaujoire",
+   "capacity": 35322
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "rennes"
+  ],
+  "nickname": "Les Canaris",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "lorient",
+  "name": "Football Club Lorient",
+  "popularName": "Lorient",
+  "shortName": "FCL",
+  "city": "Lorient",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#F58220",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stade du Moustoir",
+   "capacity": 18110
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [
+   "brest"
+  ],
+  "nickname": "Les Merlus",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "auxerre",
+  "name": "Association de la Jeunesse Auxerroise",
+  "popularName": "Auxerre",
+  "shortName": "AJA",
+  "city": "Auxerre",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stade de l'Abbé-Deschamps",
+   "capacity": 18541
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Les Ajaïstes",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "angers",
+  "name": "Angers Sporting Club de l'Ouest",
+  "popularName": "Angers",
+  "shortName": "SCO",
+  "city": "Angers",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Raymond-Kopa",
+   "capacity": 19350
+  },
+  "reputation": 69,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Les Scoïstes",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "le-havre",
+  "name": "Havre Athletic Club",
+  "popularName": "Le Havre",
+  "shortName": "HAC",
+  "city": "Le Havre",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#5BC2E7",
+   "secondary": "#002855"
+  },
+  "stadium": {
+   "name": "Stade Océane",
+   "capacity": 25178
+  },
+  "reputation": 69,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Les Ciel et Marine",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "metz",
+  "name": "Football Club de Metz",
+  "popularName": "Metz",
+  "shortName": "FCM",
+  "city": "Metz",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#7A0026",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Saint-Symphorien",
+   "capacity": 30000
+  },
+  "reputation": 69,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [
+   "strasbourg",
+   "nancy"
+  ],
+  "nickname": "Les Grenats",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "paris-fc",
+  "name": "Paris Football Club",
+  "popularName": "Paris FC",
+  "shortName": "PFC",
+  "city": "Paris",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#002855",
+   "secondary": "#5BC2E7"
+  },
+  "stadium": {
+   "name": "Stade Jean-Bouin",
+   "capacity": 19904
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [
+   "psg",
+   "red-star"
+  ],
+  "nickname": "Les Parisiens",
+  "league": "fra-ligue1"
+ },
+ {
+  "id": "saint-etienne",
+  "name": "Association Sportive de Saint-Étienne",
+  "popularName": "Saint-Étienne",
+  "shortName": "ASSE",
+  "city": "Saint-Étienne",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Geoffroy-Guichard",
+   "capacity": 41965
+  },
+  "reputation": 69,
+  "model": "saf",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "lyon"
+  ],
+  "nickname": "Les Verts",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "montpellier",
+  "name": "Montpellier Hérault Sport Club",
+  "popularName": "Montpellier",
+  "shortName": "MHSC",
+  "city": "Montpellier",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#F58220",
+   "secondary": "#002855"
+  },
+  "stadium": {
+   "name": "Stade de la Mosson",
+   "capacity": 32900
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "La Paillade",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "reims",
+  "name": "Stade de Reims",
+  "popularName": "Reims",
+  "shortName": "SDR",
+  "city": "Reims",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Auguste-Delaune",
+   "capacity": 21684
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Les Rouge et Blanc",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "bastia",
+  "name": "Sporting Club de Bastia",
+  "popularName": "Bastia",
+  "shortName": "SCB",
+  "city": "Bastia",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Armand-Cesari",
+   "capacity": 16078
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Les Lions de Furiani",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "guingamp",
+  "name": "En Avant Guingamp",
+  "popularName": "Guingamp",
+  "shortName": "EAG",
+  "city": "Guingamp",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stade de Roudourou",
+   "capacity": 18378
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Les Costarmoricains",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "amiens",
+  "name": "Amiens Sporting Club",
+  "popularName": "Amiens",
+  "shortName": "ASC",
+  "city": "Amiens",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade de la Licorne",
+   "capacity": 12097
+  },
+  "reputation": 60,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Les Licornes",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "clermont",
+  "name": "Clermont Foot 63",
+  "popularName": "Clermont",
+  "shortName": "CLE",
+  "city": "Clermont-Ferrand",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#7A0026",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stade Gabriel-Montpied",
+   "capacity": 11980
+  },
+  "reputation": 60,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Les Lanciers",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "troyes",
+  "name": "Espérance Sportive Troyes Aube Champagne",
+  "popularName": "Troyes",
+  "shortName": "TRO",
+  "city": "Troyes",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade de l'Aube",
+   "capacity": 20400
+  },
+  "reputation": 60,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Les Aubois",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "laval",
+  "name": "Stade Lavallois Mayenne Football Club",
+  "popularName": "Laval",
+  "shortName": "SLMF",
+  "city": "Laval",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#F58220",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stade Francis-Le Basser",
+   "capacity": 18467
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 40,
+  "rivals": [],
+  "nickname": "Les Tango",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "grenoble",
+  "name": "Grenoble Foot 38",
+  "popularName": "Grenoble",
+  "shortName": "GF",
+  "city": "Grenoble",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade des Alpes",
+   "capacity": 20068
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Les Isérois",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "pau",
+  "name": "Pau Football Club",
+  "popularName": "Pau",
+  "shortName": "PAU",
+  "city": "Pau",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Nouste Camp",
+   "capacity": 4031
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Les Maynats",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "rodez",
+  "name": "Rodez Aveyron Football",
+  "popularName": "Rodez",
+  "shortName": "RAF",
+  "city": "Rodez",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "Stade Paul-Lignon",
+   "capacity": 5955
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Les Sang et Or",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "annecy",
+  "name": "Football Club d'Annecy",
+  "popularName": "Annecy",
+  "shortName": "FCA",
+  "city": "Annecy",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Parc des Sports",
+   "capacity": 15660
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 30,
+  "rivals": [],
+  "nickname": "Les Annéciens",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "dunkerque",
+  "name": "Union Sportive du Littoral de Dunkerque",
+  "popularName": "Dunkerque",
+  "shortName": "USLD",
+  "city": "Dunkerque",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Marcel-Tribut",
+   "capacity": 4933
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Les Maritimes",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "red-star",
+  "name": "Red Star Football Club",
+  "popularName": "Red Star",
+  "shortName": "RSFC",
+  "city": "Saint-Ouen",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Bauer",
+   "capacity": 10000
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 30,
+  "rivals": [
+   "paris-fc"
+  ],
+  "nickname": "Les Audoniens",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "le-mans",
+  "name": "Le Mans Football Club",
+  "popularName": "Le Mans",
+  "shortName": "LMFC",
+  "city": "Le Mans",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "MMArena",
+   "capacity": 25064
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 40,
+  "rivals": [],
+  "nickname": "Les Manceaux",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "nancy",
+  "name": "Association Sportive Nancy-Lorraine",
+  "popularName": "Nancy",
+  "shortName": "ASNL",
+  "city": "Nancy",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stade Marcel-Picot",
+   "capacity": 20087
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [
+   "metz"
+  ],
+  "nickname": "Les Chardons",
+  "league": "fra-ligue2"
+ },
+ {
+  "id": "boulogne",
+  "name": "Union Sportive Boulogne Côte d'Opale",
+  "popularName": "Boulogne",
+  "shortName": "USBC",
+  "city": "Boulogne-sur-Mer",
+  "nation": "FRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stade de la Libération",
+   "capacity": 9534
+  },
+  "reputation": 55,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Les Boulonnais",
+  "league": "fra-ligue2"
+ }
+]

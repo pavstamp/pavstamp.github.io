@@ -257,6 +257,11 @@ export interface ClubOption extends ClubRef {
   readonly balance: Cents;
   readonly debt: Cents;
   readonly model: 'association' | 'saf';
+  readonly nation: string;
+  /** Liga em que o clube joga. */
+  readonly leagueId: string;
+  readonly leagueName: string;
+  readonly tier: number;
 }
 
 export interface SquadRow {
@@ -349,17 +354,47 @@ export interface StandingView {
   readonly goalDifference: number;
   readonly points: number;
   readonly form: readonly ('W' | 'D' | 'L')[];
-  readonly zone: 'title' | 'relegation' | null;
+  readonly zone: 'title' | 'promotion' | 'relegation' | null;
+}
+
+export interface CupRoundView {
+  readonly round: number;
+  /** Chave i18n em `cup.round.*` (final, semi, quarter, last16…). */
+  readonly key: string;
+  /** Data marcada da fase (os jogos só existem depois do sorteio). */
+  readonly date: GameDate;
+  readonly fixtures: readonly FixtureView[];
 }
 
 export interface CompetitionView {
   readonly id: string;
   readonly name: string;
   readonly shortName: string;
+  readonly type: 'league' | 'cup';
   readonly season: number;
+  /** Temporada europeia (2027/28). */
+  readonly crossesYear: boolean;
   readonly rounds: number;
   readonly currentRound: number;
   readonly standings: readonly StandingView[];
+  /** Copas: fases com jogos, folgas e campeão. */
+  readonly cupRounds: readonly CupRoundView[];
+  readonly byes: readonly ClubRef[];
+  readonly champion: ClubRef | null;
+}
+
+/** Item do seletor de competições. */
+export interface CompetitionRef {
+  readonly id: string;
+  readonly name: string;
+  readonly shortName: string;
+  readonly nation: string;
+  readonly type: 'league' | 'cup';
+  readonly tier: number;
+  readonly season: number;
+  readonly crossesYear: boolean;
+  /** O clube do diretor disputa esta competição. */
+  readonly mine: boolean;
 }
 
 export interface FixtureView {
@@ -369,6 +404,9 @@ export interface FixtureView {
   readonly home: ClubRef;
   readonly away: ClubRef;
   readonly score: Fixture['score'];
+  readonly penalties: readonly [number, number] | null;
+  /** Súmula guardada (só nas competições do clube do diretor). */
+  readonly hasReport: boolean;
 }
 
 export interface MatchPlayerRef {
@@ -808,6 +846,7 @@ export interface QueryMap {
   squad: { readonly params: { readonly clubId?: string }; readonly result: SquadView | null };
   player: { readonly params: { readonly playerId: string }; readonly result: PlayerView | null };
   competition: { readonly params: { readonly competitionId?: string }; readonly result: CompetitionView | null };
+  competitions: { readonly params: object; readonly result: readonly CompetitionRef[] };
   fixtures: { readonly params: { readonly competitionId?: string; readonly clubId?: string }; readonly result: readonly FixtureView[] };
   match: { readonly params: { readonly fixtureId: string }; readonly result: MatchView | null };
   calendar: { readonly params: { readonly from: GameDate; readonly to: GameDate }; readonly result: readonly CalendarDay[] };

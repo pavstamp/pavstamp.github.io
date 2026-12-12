@@ -10,6 +10,8 @@ import {
   type QueryResult,
   type QueryType,
   type ShellSummary,
+  type Dataset,
+  type Region,
 } from '../engine';
 import type { SaveMeta } from '../persistence/db';
 import type { SaveRepository } from '../persistence/saveRepository';
@@ -23,6 +25,10 @@ export interface NewCareerInput {
   readonly startYear: number;
   /** Opcional: semente fixa (testes e depuração). */
   readonly seed?: string;
+  /** Onde a carreira começa (padrão: Brasil). */
+  readonly region?: Region;
+  /** Banco de dados (padrão: o mundo real; os testes usam o fictício). */
+  readonly dataset?: Dataset;
 }
 
 export type HostResult<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: EngineErrorCode };
@@ -74,7 +80,7 @@ export function createEngineHost({ repo, clock = () => Date.now(), newId, newSee
     listSaves: () => repo.list(),
 
     async newCareer(input) {
-      const world = createWorld({ seed: input.seed ?? makeSeed(), startYear: input.startYear });
+      const world = createWorld({ seed: input.seed ?? makeSeed(), startYear: input.startYear, dataset: input.dataset ?? 'real', region: input.region ?? 'bra' });
       session = {
         engine: new Engine(world),
         saveId: makeId(),

@@ -1,7 +1,7 @@
 import { addDays, gameDate, toYmd, type GameDate } from '../core/gameDate';
 import { cents, type Cents } from '../core/money';
 import type { Rng } from '../core/rng';
-import { NAME_POOLS } from '../data/names';
+import { personOrigin } from '../data/names';
 import { STAFF_ROLES, type Staff, type StaffRole } from '../state/world';
 
 /**
@@ -76,12 +76,12 @@ export interface StaffGenContext {
   readonly clubId: string | null;
   readonly clubReputation: number;
   readonly nextId: () => string;
+  readonly nation?: string | undefined;
 }
 
 export function generateStaff(ctx: StaffGenContext, role: StaffRole): Staff {
   const { rng, today } = ctx;
-  const nationality = rng.chance(0.9) ? 'BRA' : rng.pick(['ARG', 'URU', 'POR'] as const);
-  const pool = NAME_POOLS[nationality === 'POR' ? 'BRA' : nationality] ?? NAME_POOLS['BRA']!;
+  const { nationality, pool } = personOrigin(rng, ctx.nation, 0.9);
   const age = rng.int(28, 64);
   const level = clamp(Math.round(rng.normal(5 + ctx.clubReputation / 11, 2.5)), 3, 19);
   const reputation = clamp(Math.round(ctx.clubReputation * 0.7 + level * 1.5 + rng.normal(0, 6)), 5, 95);
@@ -108,11 +108,11 @@ export function generateClubStaff(ctx: StaffGenContext): Staff[] {
 }
 
 /** Profissionais sem clube, por cargo, para contratar. */
-export function generateFreeStaff(rng: Rng, today: GameDate, nextId: () => string): Staff[] {
+export function generateFreeStaff(rng: Rng, today: GameDate, nextId: () => string, nations?: readonly string[]): Staff[] {
   const out: Staff[] = [];
   for (const role of STAFF_ROLES) {
     for (let i = 0; i < FREE_STAFF_PER_ROLE; i++) {
-      out.push(generateStaff({ rng, today, clubId: null, clubReputation: rng.int(20, 75), nextId }, role));
+      out.push(generateStaff({ rng, today, clubId: null, clubReputation: rng.int(20, 75), nextId, nation: nations ? nations[i % nations.length] : undefined }, role));
     }
   }
   return out;

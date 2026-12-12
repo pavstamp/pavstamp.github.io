@@ -138,6 +138,12 @@ export const competitionSchema = z.object({
   relegation: z.number().int(),
   simParamsId: z.string(),
   rounds: z.number().int().positive(),
+  /** Copas: data de cada fase (a próxima é sorteada quando a anterior acaba). */
+  roundDates: z.array(date).optional(),
+  /** Copas: clubes com folga na primeira fase. */
+  byes: z.array(z.string()).optional(),
+  /** Temporada que atravessa o ano (Europa: 2027/28). */
+  crossesYear: z.boolean().optional(),
 });
 export type Competition = z.infer<typeof competitionSchema>;
 
@@ -149,6 +155,8 @@ export const fixtureSchema = z.object({
   homeId: z.string(),
   awayId: z.string(),
   score: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).nullable(),
+  /** Copas: disputa de pênaltis depois do empate. */
+  penalties: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).nullable().optional(),
 });
 export type Fixture = z.infer<typeof fixtureSchema>;
 
@@ -560,8 +568,17 @@ export const financeSchema = z.object({
 });
 export type FinanceState = z.infer<typeof financeSchema>;
 
+export const DATASETS = ['real', 'fictional'] as const;
+export type Dataset = (typeof DATASETS)[number];
+export const REGIONS = ['bra', 'eur'] as const;
+export type Region = (typeof REGIONS)[number];
+
 export const worldStateSchema = z.object({
   seed: z.string().min(1),
+  /** Banco de dados do mundo: clubes reais (Fase 5) ou o mundo fictício de teste. */
+  dataset: z.enum(DATASETS),
+  /** Onde a carreira começa: define a data inicial (GDD 3.2). */
+  region: z.enum(REGIONS),
   rng: z.tuple([z.number().int(), z.number().int(), z.number().int(), z.number().int()]),
   date,
   startDate: date,

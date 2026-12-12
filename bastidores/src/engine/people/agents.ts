@@ -1,6 +1,6 @@
 import { scale, type Cents, ZERO, add } from '../core/money';
 import type { Rng } from '../core/rng';
-import { NAME_POOLS } from '../data/names';
+import { personOrigin } from '../data/names';
 import type { Agent, Player } from '../state/world';
 
 /**
@@ -14,13 +14,12 @@ export const NO_AGENT_SHARE = 0.12;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
-export function generateAgents(rng: Rng, count: number = AGENT_COUNT): Agent[] {
+export function generateAgents(rng: Rng, count: number = AGENT_COUNT, nations?: readonly string[]): Agent[] {
   const out: Agent[] = [];
   for (let i = 0; i < count; i++) {
-    const nationality = rng.chance(0.85) ? 'BRA' : rng.pick(['ARG', 'URU', 'POR'] as const);
-    const pool = NAME_POOLS[nationality === 'POR' ? 'BRA' : nationality] ?? NAME_POOLS['BRA']!;
+    const { nationality, pool } = personOrigin(rng, nations ? nations[i % nations.length] : undefined, 0.85);
     // Poucos grandes, muitos pequenos.
-    const size = i < 5 ? 'large' : i < 15 ? 'medium' : 'small';
+    const size = i < count * 0.125 ? 'large' : i < count * 0.375 ? 'medium' : 'small';
     out.push({
       id: `a${i + 1}`,
       firstName: rng.pick(pool.first),

@@ -1,0 +1,25 @@
+{
+  "id": "esp-laliga",
+  "firstRoundOnOrAfter": "08-15",
+  "midweekRoundWeeks": [
+    16,
+    20,
+    24
+  ],
+  "breakWeeks": [
+    3,
+    8,
+    13,
+    31
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

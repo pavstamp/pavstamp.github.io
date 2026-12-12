@@ -1,0 +1,23 @@
+{
+  "id": "esp-copa",
+  "firstRoundOnOrAfter": "08-15",
+  "midweekRoundWeeks": [],
+  "roundWeeks": [
+    10,
+    17,
+    21,
+    25,
+    29,
+    36
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

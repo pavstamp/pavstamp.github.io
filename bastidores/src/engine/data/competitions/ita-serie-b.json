@@ -1,0 +1,25 @@
+{
+  "id": "ita-serie-b",
+  "name": "Serie B",
+  "shortName": "Serie B",
+  "nation": "ITA",
+  "type": "league",
+  "tier": 2,
+  "teams": 20,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "headToHead",
+    "goalDifference",
+    "goalsFor",
+    "wins"
+  ],
+  "promotion": 3,
+  "relegation": 4,
+  "calendarId": "ita-serie-b",
+  "simParamsId": "eur"
+}

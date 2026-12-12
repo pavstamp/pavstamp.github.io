@@ -79,13 +79,18 @@ export const clubFileSchema = z.object({
   model: z.enum(['association', 'saf']),
   /** Torcedores estimados (milhares). */
   fanBaseThousands: z.number().int().nonnegative(),
-  finances: z.object({
-    balanceCents: cents,
-    transferBudgetCents: cents.nonnegative(),
-    wageBudgetWeeklyCents: cents.nonnegative(),
-    debtCents: cents.nonnegative(),
-  }),
+  /** Finanças iniciais; sem elas, o jogo deriva da reputação e da divisão. */
+  finances: z
+    .object({
+      balanceCents: cents,
+      transferBudgetCents: cents.nonnegative(),
+      wageBudgetWeeklyCents: cents.nonnegative(),
+      debtCents: cents.nonnegative(),
+    })
+    .optional(),
   rivals: z.array(id).default([]),
+  /** Liga em que o clube começa; sem ela, entra na liga do país pela ordem do arquivo. */
+  league: id.optional(),
 });
 export type ClubFile = z.infer<typeof clubFileSchema>;
 
@@ -145,12 +150,16 @@ export const competitionFileSchema = z.object({
   teams: z.number().int().min(2).max(64),
   /** Turnos: 2 = ida e volta. */
   legs: z.number().int().min(1).max(4),
-  points: z.object({ win: z.number().int(), draw: z.number().int(), loss: z.number().int() }),
-  tiebreakers: z.array(z.enum(['wins', 'goalDifference', 'goalsFor', 'headToHead'])).min(1),
-  promotion: z.number().int().nonnegative(),
-  relegation: z.number().int().nonnegative(),
+  points: z.object({ win: z.number().int(), draw: z.number().int(), loss: z.number().int() }).default({ win: 3, draw: 1, loss: 0 }),
+  tiebreakers: z.array(z.enum(['wins', 'goalDifference', 'goalsFor', 'headToHead'])).min(1).default(['wins', 'goalDifference', 'goalsFor']),
+  promotion: z.number().int().nonnegative().default(0),
+  relegation: z.number().int().nonnegative().default(0),
   calendarId: id,
   simParamsId: id,
+  /** Copas: ligas cujos clubes entram (todos os clubes delas). */
+  entrants: z.array(id).optional(),
+  /** Copas: prêmio ao vencedor de cada fase, da primeira à final. */
+  prizeByRoundCents: z.array(z.number().int().nonnegative()).optional(),
 });
 export type CompetitionFile = z.infer<typeof competitionFileSchema>;
 
@@ -221,6 +230,8 @@ export const financeRulesSchema = z.object({
   advance: z.object({ discountBp: z.number().int().nonnegative(), financeAttributeBp: z.number().int().nonnegative() }),
   arrears: z.object({ garnishAfterDays: z.number().int().positive(), garnishPct: z.number().int().min(0).max(100) }),
   budget: z.object({ reallocationWeeks: z.number().int().positive() }),
+  /** Multiplicador de TV e premiação por divisão (1ª, 2ª, 3ª…). */
+  tierScale: z.array(z.number().positive()).min(1).default([1]),
 });
 export type FinanceRules = z.infer<typeof financeRulesSchema>;
 
@@ -243,6 +254,8 @@ export const calendarTemplateSchema = z.object({
   breakWeeks: z.array(z.number().int().nonnegative()).default([]),
   /** Janelas de transferência (MM-DD a MM-DD, inclusivas), GDD 4.3. */
   transferWindows: z.array(z.object({ from: z.string().regex(/^\d{2}-\d{2}$/), to: z.string().regex(/^\d{2}-\d{2}$/) })).default([]),
+  /** Copas: semana (contada de 0) de cada fase, jogada na quarta-feira. */
+  roundWeeks: z.array(z.number().int().nonnegative()).default([]),
 });
 export type CalendarTemplate = z.infer<typeof calendarTemplateSchema>;
 

@@ -38,7 +38,7 @@ describe('turno e returno', () => {
 });
 
 describe('calendário da temporada', () => {
-  const template = { id: 'x', firstRoundOnOrAfter: '04-10', midweekRoundWeeks: [1, 3], breakWeeks: [2], transferWindows: [] };
+  const template = { id: 'x', firstRoundOnOrAfter: '04-10', midweekRoundWeeks: [1, 3], breakWeeks: [2], transferWindows: [], roundWeeks: [] };
 
   it('primeiro sábado a partir de uma data', () => {
     expect(toIso(firstSaturdayOnOrAfter(gameDate(2027, 4, 10)))).toBe('2027-04-10');

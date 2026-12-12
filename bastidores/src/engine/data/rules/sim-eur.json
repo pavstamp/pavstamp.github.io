@@ -1,0 +1,11 @@
+{
+  "id": "eur",
+  "baseXg": 1.36,
+  "homeAdvantage": 0.3,
+  "strengthSlope": 0.16,
+  "xgPerShot": 0.11,
+  "yellowsPerTeam": 2.0,
+  "redChancePerTeam": 0.06,
+  "injuryChancePerPlayer": 0.004,
+  "ticketPriceCents": 4500
+}

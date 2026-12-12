@@ -77,6 +77,8 @@ export interface FinanceHost {
   positionOf(clubId: string): number;
   teamsIn(clubId: string): number;
   hasNextFixture(clubId: string): boolean;
+  /** Divisão da liga do clube (1 = elite): escala TV e premiação. */
+  tierOf(clubId: string): number;
   hasPlayed(clubId: string): boolean;
   /** Fase recente de −1 (só derrotas) a 1 (só vitórias). */
   form(clubId: string): number;
@@ -132,10 +134,18 @@ export class FinanceService {
   // ------------------------------------------------------------ indicadores
 
   /** Salários semanais de tudo: elenco, comissão e técnico. */
-  weeklyWages(clubId: string): { players: Cents; staff: Cents } {
+  weeklyWages(clubId: string, staffBills?: ReadonlyMap<string, number>): { players: Cents; staff: Cents } {
     const club = this.club(clubId);
     const coach = club?.coachId ? this.world.coaches[club.coachId] : undefined;
-    return { players: this.host.playerWageBill(clubId), staff: add(this.host.staffWageBill(clubId), coach?.contract?.wageWeekly ?? ZERO) };
+    const staff = staffBills ? cents(staffBills.get(clubId) ?? 0) : this.host.staffWageBill(clubId);
+    return { players: this.host.playerWageBill(clubId), staff: add(staff, coach?.contract?.wageWeekly ?? ZERO) };
+  }
+
+  /** Folha da comissão de todos os clubes numa passada só (dia de pagamento). */
+  private staffBills(): Map<string, number> {
+    const out = new Map<string, number>();
+    for (const s of Object.values(this.world.staff)) if (s.clubId && s.contract) out.set(s.clubId, (out.get(s.clubId) ?? 0) + s.contract.wageWeekly);
+    return out;
   }
 
   activeSponsors(clubId: string, on: GameDate = this.today) {
@@ -158,7 +168,7 @@ export class FinanceService {
   monthlyTv(clubId: string): Cents {
     const club = this.club(clubId);
     if (!club) return ZERO;
-    return cents(Math.round(tvAnnual(this.rules(club), this.host.positionOf(clubId), this.host.teamsIn(clubId)) / 12));
+    return cents(Math.round(tvAnnual(this.rules(club), this.host.positionOf(clubId), this.host.teamsIn(clubId), this.host.tierOf(clubId)) / 12));
   }
 
   monthlyShirts(clubId: string): number {
@@ -201,8 +211,8 @@ export class FinanceService {
     const sponsors = this.activeSponsors(clubId).reduce((a, s) => a + s.annualValue, 0);
     const homeGames = Math.max(1, teams - 1);
     const total =
-      tvAnnual(rules, position, teams) +
-      prizeFor(rules, position) +
+      tvAnnual(rules, position, teams, this.host.tierOf(clubId)) +
+      prizeFor(rules, position, this.host.tierOf(clubId)) +
       sponsors +
       f.members * f.prices.membership * 12 +
       merchIncome(this.monthlyShirts(clubId) * 12, f.prices.shirt, this.royaltyPct(clubId)) +
@@ -292,7 +302,10 @@ export class FinanceService {
   onDay(): DomainEvent[] {
     const events: DomainEvent[] = [];
     this.retryOverdue();
-    if (weekday(this.today) === 1) for (const id of Object.keys(this.world.clubs)) events.push(...this.payWages(id));
+    if (weekday(this.today) === 1) {
+      const bills = this.staffBills();
+      for (const id of Object.keys(this.world.clubs)) events.push(...this.payWages(id, bills));
+    }
     if (toYmd(this.today).day === 1) {
       for (const id of Object.keys(this.world.clubs)) events.push(...this.monthly(id));
       this.world.finance.advances = this.world.finance.advances.filter((a) => a.until >= this.today);
@@ -302,11 +315,11 @@ export class FinanceService {
     return events;
   }
 
-  private payWages(clubId: string): DomainEvent[] {
+  private payWages(clubId: string, staffBills?: ReadonlyMap<string, number>): DomainEvent[] {
     const f = this.state(clubId);
     const club = this.club(clubId);
     if (!f || !club) return [];
-    const { players, staff } = this.weeklyWages(clubId);
+    const { players, staff } = this.weeklyWages(clubId, staffBills);
     const due = players + staff;
     const room = Math.max(0, club.finances.balance + this.overdraft(clubId));
     const events: DomainEvent[] = [];
@@ -504,6 +517,16 @@ export class FinanceService {
     if (away) this.t.debit(away.id, 'travel', cents(this.rules(away).operations.travelPerAwayCents));
   }
 
+  /** Prêmio por passar de fase numa copa. */
+  cupPrize(clubId: string, amount: Cents): void {
+    this.t.credit(clubId, 'prize', amount);
+    this.garnished(clubId, amount);
+  }
+
+  tierOf(clubId: string): number {
+    return this.host.tierOf(clubId);
+  }
+
   private seasonEnd(clubId: string): DomainEvent[] {
     const f = this.state(clubId);
     const club = this.club(clubId);
@@ -511,7 +534,7 @@ export class FinanceService {
     if (!this.host.hasPlayed(clubId) || this.host.hasNextFixture(clubId)) return [];
     f.prizeSeason = this.world.season;
     const position = this.host.positionOf(clubId);
-    const prize = prizeFor(this.rules(club), position);
+    const prize = prizeFor(this.rules(club), position, this.host.tierOf(clubId));
     this.t.credit(clubId, 'prize', prize);
     let bonus = 0;
     for (const s of f.sponsors) {

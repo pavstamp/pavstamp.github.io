@@ -209,7 +209,7 @@ export class FinanceViews {
         else flow -= rules.operations.travelPerAwayCents;
       }
       for (const inst of installments) if (inst.dueDate >= from && inst.dueDate <= last) flow -= inst.amount;
-      if (prizePending && lastFixture && lastFixture.date >= from && lastFixture.date <= last) flow += prizeFor(rules, fin.positionOf(clubId));
+      if (prizePending && lastFixture && lastFixture.date >= from && lastFixture.date <= last) flow += prizeFor(rules, fin.positionOf(clubId), fin.tierOf(clubId));
       balance += flow;
       out.push({ month: monthKey(first), balance: cents(Math.round(balance)) });
     }

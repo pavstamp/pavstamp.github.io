@@ -1,0 +1,851 @@
+[
+ {
+  "id": "bayern",
+  "name": "FC Bayern München",
+  "popularName": "Bayern",
+  "shortName": "FCB",
+  "city": "München",
+  "nation": "GER",
+  "colors": {
+   "primary": "#DC052D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Allianz Arena",
+   "capacity": 75024
+  },
+  "reputation": 94,
+  "model": "association",
+  "fanBaseThousands": 8000,
+  "rivals": [
+   "borussia-dortmund"
+  ],
+  "nickname": "Die Roten",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "borussia-dortmund",
+  "name": "Borussia Dortmund",
+  "popularName": "Dortmund",
+  "shortName": "BVB",
+  "city": "Dortmund",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FDE100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Signal Iduna Park",
+   "capacity": 81365
+  },
+  "reputation": 87,
+  "model": "association",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "schalke",
+   "bayern"
+  ],
+  "nickname": "Die Schwarzgelben",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "bayer-leverkusen",
+  "name": "Bayer 04 Leverkusen",
+  "popularName": "Leverkusen",
+  "shortName": "LEV",
+  "city": "Leverkusen",
+  "nation": "GER",
+  "colors": {
+   "primary": "#E32221",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "BayArena",
+   "capacity": 30210
+  },
+  "reputation": 86,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "koln"
+  ],
+  "nickname": "Werkself",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "rb-leipzig",
+  "name": "RasenBallsport Leipzig",
+  "popularName": "Leipzig",
+  "shortName": "RBL",
+  "city": "Leipzig",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#DD0741"
+  },
+  "stadium": {
+   "name": "Red Bull Arena",
+   "capacity": 47069
+  },
+  "reputation": 84,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Die Roten Bullen",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "eintracht-frankfurt",
+  "name": "Eintracht Frankfurt",
+  "popularName": "Frankfurt",
+  "shortName": "SGE",
+  "city": "Frankfurt am Main",
+  "nation": "GER",
+  "colors": {
+   "primary": "#E1000F",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Deutsche Bank Park",
+   "capacity": 58000
+  },
+  "reputation": 82,
+  "model": "association",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "mainz"
+  ],
+  "nickname": "Die Adler",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "vfb-stuttgart",
+  "name": "VfB Stuttgart",
+  "popularName": "Stuttgart",
+  "shortName": "VFB",
+  "city": "Stuttgart",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E32219"
+  },
+  "stadium": {
+   "name": "MHPArena",
+   "capacity": 60449
+  },
+  "reputation": 81,
+  "model": "association",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "karlsruher"
+  ],
+  "nickname": "Die Schwaben",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "freiburg",
+  "name": "Sport-Club Freiburg",
+  "popularName": "Freiburg",
+  "shortName": "SCF",
+  "city": "Freiburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Europa-Park Stadion",
+   "capacity": 34700
+  },
+  "reputation": 78,
+  "model": "association",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Breisgau-Brasilianer",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "wolfsburg",
+  "name": "VfL Wolfsburg",
+  "popularName": "Wolfsburg",
+  "shortName": "WOB",
+  "city": "Wolfsburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#65B32E",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Volkswagen Arena",
+   "capacity": 28917
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "eintracht-braunschweig"
+  ],
+  "nickname": "Die Wölfe",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "borussia-monchengladbach",
+  "name": "Borussia Mönchengladbach",
+  "popularName": "Gladbach",
+  "shortName": "BMG",
+  "city": "Mönchengladbach",
+  "nation": "GER",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Borussia-Park",
+   "capacity": 54042
+  },
+  "reputation": 77,
+  "model": "association",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "koln"
+  ],
+  "nickname": "Die Fohlen",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "hoffenheim",
+  "name": "TSG 1899 Hoffenheim",
+  "popularName": "Hoffenheim",
+  "shortName": "TSG",
+  "city": "Sinsheim",
+  "nation": "GER",
+  "colors": {
+   "primary": "#1961B5",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "PreZero Arena",
+   "capacity": 30150
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Kraichgauer",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "mainz",
+  "name": "1. FSV Mainz 05",
+  "popularName": "Mainz",
+  "shortName": "MAI",
+  "city": "Mainz",
+  "nation": "GER",
+  "colors": {
+   "primary": "#ED1C24",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Mewa Arena",
+   "capacity": 33305
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 250,
+  "rivals": [
+   "eintracht-frankfurt"
+  ],
+  "nickname": "Nullfünfer",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "werder-bremen",
+  "name": "SV Werder Bremen",
+  "popularName": "Werder Bremen",
+  "shortName": "SVW",
+  "city": "Bremen",
+  "nation": "GER",
+  "colors": {
+   "primary": "#1D9053",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Weserstadion",
+   "capacity": 42100
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 1000,
+  "rivals": [
+   "hamburger-sv"
+  ],
+  "nickname": "Die Werderaner",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "union-berlin",
+  "name": "1. FC Union Berlin",
+  "popularName": "Union Berlin",
+  "shortName": "FCU",
+  "city": "Berlin",
+  "nation": "GER",
+  "colors": {
+   "primary": "#EB1923",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadion An der Alten Försterei",
+   "capacity": 22012
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "hertha"
+  ],
+  "nickname": "Die Eisernen",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "augsburg",
+  "name": "FC Augsburg",
+  "popularName": "Augsburg",
+  "shortName": "FCA",
+  "city": "Augsburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#BA3733",
+   "secondary": "#46714D"
+  },
+  "stadium": {
+   "name": "WWK Arena",
+   "capacity": 30660
+  },
+  "reputation": 73,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Fuggerstädter",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "hamburger-sv",
+  "name": "Hamburger SV",
+  "popularName": "Hamburg",
+  "shortName": "HSV",
+  "city": "Hamburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#0A3F86"
+  },
+  "stadium": {
+   "name": "Volksparkstadion",
+   "capacity": 57000
+  },
+  "reputation": 73,
+  "model": "association",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "werder-bremen",
+   "st-pauli"
+  ],
+  "nickname": "Die Rothosen",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "koln",
+  "name": "1. FC Köln",
+  "popularName": "Köln",
+  "shortName": "KOE",
+  "city": "Köln",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#ED1C24"
+  },
+  "stadium": {
+   "name": "RheinEnergieStadion",
+   "capacity": 50000
+  },
+  "reputation": 73,
+  "model": "association",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "borussia-monchengladbach",
+   "bayer-leverkusen",
+   "fortuna-dusseldorf"
+  ],
+  "nickname": "Die Geißböcke",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "st-pauli",
+  "name": "FC St. Pauli",
+  "popularName": "St. Pauli",
+  "shortName": "STP",
+  "city": "Hamburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#624839",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Millerntor-Stadion",
+   "capacity": 29546
+  },
+  "reputation": 72,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "hamburger-sv"
+  ],
+  "nickname": "Kiezkicker",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "heidenheim",
+  "name": "1. FC Heidenheim 1846",
+  "popularName": "Heidenheim",
+  "shortName": "FCH",
+  "city": "Heidenheim",
+  "nation": "GER",
+  "colors": {
+   "primary": "#E2001A",
+   "secondary": "#003B79"
+  },
+  "stadium": {
+   "name": "Voith-Arena",
+   "capacity": 15000
+  },
+  "reputation": 71,
+  "model": "association",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Die Heidenheimer",
+  "league": "ger-bundesliga"
+ },
+ {
+  "id": "schalke",
+  "name": "FC Schalke 04",
+  "popularName": "Schalke",
+  "shortName": "SCH",
+  "city": "Gelsenkirchen",
+  "nation": "GER",
+  "colors": {
+   "primary": "#004D9D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Veltins-Arena",
+   "capacity": 62271
+  },
+  "reputation": 70,
+  "model": "association",
+  "fanBaseThousands": 2000,
+  "rivals": [
+   "borussia-dortmund"
+  ],
+  "nickname": "Die Knappen",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "hertha",
+  "name": "Hertha BSC",
+  "popularName": "Hertha",
+  "shortName": "BSC",
+  "city": "Berlin",
+  "nation": "GER",
+  "colors": {
+   "primary": "#005CA9",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Olympiastadion",
+   "capacity": 74475
+  },
+  "reputation": 68,
+  "model": "association",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "union-berlin"
+  ],
+  "nickname": "Die Alte Dame",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "holstein-kiel",
+  "name": "Holstein Kiel",
+  "popularName": "Holstein Kiel",
+  "shortName": "KSV",
+  "city": "Kiel",
+  "nation": "GER",
+  "colors": {
+   "primary": "#004B9D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Holstein-Stadion",
+   "capacity": 15034
+  },
+  "reputation": 66,
+  "model": "association",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Die Störche",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "bochum",
+  "name": "VfL Bochum 1848",
+  "popularName": "Bochum",
+  "shortName": "BOC",
+  "city": "Bochum",
+  "nation": "GER",
+  "colors": {
+   "primary": "#005BA4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Vonovia Ruhrstadion",
+   "capacity": 26000
+  },
+  "reputation": 66,
+  "model": "association",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "schalke"
+  ],
+  "nickname": "Die Unabsteigbaren",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "fortuna-dusseldorf",
+  "name": "Fortuna Düsseldorf",
+  "popularName": "Düsseldorf",
+  "shortName": "DUS",
+  "city": "Düsseldorf",
+  "nation": "GER",
+  "colors": {
+   "primary": "#DA251D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Merkur Spiel-Arena",
+   "capacity": 54600
+  },
+  "reputation": 65,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "koln"
+  ],
+  "nickname": "Flingeraner",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "hannover",
+  "name": "Hannover 96",
+  "popularName": "Hannover",
+  "shortName": "HAN",
+  "city": "Hannover",
+  "nation": "GER",
+  "colors": {
+   "primary": "#C3092D",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Heinz von Heiden Arena",
+   "capacity": 49000
+  },
+  "reputation": 65,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "eintracht-braunschweig"
+  ],
+  "nickname": "Die Roten",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "kaiserslautern",
+  "name": "1. FC Kaiserslautern",
+  "popularName": "Kaiserslautern",
+  "shortName": "FCK",
+  "city": "Kaiserslautern",
+  "nation": "GER",
+  "colors": {
+   "primary": "#E3001B",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Fritz-Walter-Stadion",
+   "capacity": 49327
+  },
+  "reputation": 65,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Die Roten Teufel",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "nurnberg",
+  "name": "1. FC Nürnberg",
+  "popularName": "Nürnberg",
+  "shortName": "FCN",
+  "city": "Nürnberg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#AA1124",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Max-Morlock-Stadion",
+   "capacity": 50000
+  },
+  "reputation": 64,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "greuther-furth"
+  ],
+  "nickname": "Der Club",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "karlsruher",
+  "name": "Karlsruher SC",
+  "popularName": "Karlsruhe",
+  "shortName": "KSC",
+  "city": "Karlsruhe",
+  "nation": "GER",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "BBBank Wildpark",
+   "capacity": 34302
+  },
+  "reputation": 63,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "vfb-stuttgart"
+  ],
+  "nickname": "Die Badener",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "darmstadt",
+  "name": "SV Darmstadt 98",
+  "popularName": "Darmstadt",
+  "shortName": "SVD",
+  "city": "Darmstadt",
+  "nation": "GER",
+  "colors": {
+   "primary": "#004E9E",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Merck-Stadion am Böllenfalltor",
+   "capacity": 17810
+  },
+  "reputation": 63,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Die Lilien",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "paderborn",
+  "name": "SC Paderborn 07",
+  "popularName": "Paderborn",
+  "shortName": "SCP",
+  "city": "Paderborn",
+  "nation": "GER",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Home Deluxe Arena",
+   "capacity": 15000
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 60,
+  "rivals": [
+   "arminia-bielefeld"
+  ],
+  "nickname": "Die Ostwestfalen",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "magdeburg",
+  "name": "1. FC Magdeburg",
+  "popularName": "Magdeburg",
+  "shortName": "FCM",
+  "city": "Magdeburg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Avnet Arena",
+   "capacity": 30098
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "dynamo-dresden"
+  ],
+  "nickname": "Der Club",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "greuther-furth",
+  "name": "SpVgg Greuther Fürth",
+  "popularName": "Greuther Fürth",
+  "shortName": "SGF",
+  "city": "Fürth",
+  "nation": "GER",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Sportpark Ronhof",
+   "capacity": 16626
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 60,
+  "rivals": [
+   "nurnberg"
+  ],
+  "nickname": "Kleeblatt",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "elversberg",
+  "name": "SV 07 Elversberg",
+  "popularName": "Elversberg",
+  "shortName": "SVE",
+  "city": "Spiesen-Elversberg",
+  "nation": "GER",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Ursapharm-Arena",
+   "capacity": 10000
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Die Elv",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "arminia-bielefeld",
+  "name": "DSC Arminia Bielefeld",
+  "popularName": "Arminia",
+  "shortName": "DSC",
+  "city": "Bielefeld",
+  "nation": "GER",
+  "colors": {
+   "primary": "#004E95",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "SchücoArena",
+   "capacity": 26515
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "paderborn"
+  ],
+  "nickname": "Die Arminen",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "dynamo-dresden",
+  "name": "SG Dynamo Dresden",
+  "popularName": "Dynamo Dresden",
+  "shortName": "SGD",
+  "city": "Dresden",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FDE100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Rudolf-Harbig-Stadion",
+   "capacity": 32066
+  },
+  "reputation": 61,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "magdeburg"
+  ],
+  "nickname": "Die Schwarz-Gelben",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "eintracht-braunschweig",
+  "name": "Eintracht Braunschweig",
+  "popularName": "Braunschweig",
+  "shortName": "EBS",
+  "city": "Braunschweig",
+  "nation": "GER",
+  "colors": {
+   "primary": "#FDE100",
+   "secondary": "#004A94"
+  },
+  "stadium": {
+   "name": "Eintracht-Stadion",
+   "capacity": 23325
+  },
+  "reputation": 60,
+  "model": "association",
+  "fanBaseThousands": 150,
+  "rivals": [
+   "hannover",
+   "wolfsburg"
+  ],
+  "nickname": "Die Löwen",
+  "league": "ger-bundesliga2"
+ },
+ {
+  "id": "preussen-munster",
+  "name": "SC Preußen Münster",
+  "popularName": "Preußen Münster",
+  "shortName": "SCM",
+  "city": "Münster",
+  "nation": "GER",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Preußenstadion",
+   "capacity": 14300
+  },
+  "reputation": 59,
+  "model": "association",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Die Adlerträger",
+  "league": "ger-bundesliga2"
+ }
+]

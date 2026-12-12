@@ -1,0 +1,25 @@
+{
+  "id": "bra-serie-b",
+  "name": "Série B",
+  "shortName": "Série B",
+  "nation": "BRA",
+  "type": "league",
+  "tier": 2,
+  "teams": 20,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "wins",
+    "goalDifference",
+    "goalsFor",
+    "headToHead"
+  ],
+  "promotion": 4,
+  "relegation": 4,
+  "calendarId": "bra-serie-b",
+  "simParamsId": "bra"
+}

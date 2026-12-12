@@ -11,3 +11,4 @@ export { sectorOf } from './people/ability';
 export { Engine, createWorld, MAX_ADVANCE_DAYS, starsFor, type NewWorldOptions } from './engine';
 export * from './save/saveFormat';
 export { MIGRATIONS, openSave } from './save/migrations';
+export { DATASETS, REGIONS, type Dataset, type Region } from './state/world';

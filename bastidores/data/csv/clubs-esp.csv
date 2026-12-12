@@ -1,0 +1,43 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+real-madrid,Real Madrid Club de Fútbol,Real Madrid,RMA,Merengues,Madrid,,#FFFFFF,#FEBE10,Santiago Bernabéu,83186,95,association,9000,esp-laliga,barcelona;atletico-madrid
+barcelona,Futbol Club Barcelona,Barcelona,BAR,Blaugrana,Barcelona,,#A50044,#004D98,Spotify Camp Nou,99354,93,association,8000,esp-laliga,real-madrid;espanyol
+atletico-madrid,Club Atlético de Madrid,Atlético de Madrid,ATM,Colchoneros,Madrid,,#CB3524,#FFFFFF,Riyadh Air Metropolitano,70460,88,saf,3500,esp-laliga,real-madrid
+athletic-bilbao,Athletic Club,Athletic,ATH,Leones,Bilbao,,#EE2523,#FFFFFF,San Mamés,53289,82,association,1500,esp-laliga,real-sociedad
+villarreal,Villarreal Club de Fútbol,Villarreal,VIL,Submarino Amarillo,Vila-real,,#FFE667,#005187,Estadio de la Cerámica,23008,81,saf,300,esp-laliga,valencia
+real-sociedad,Real Sociedad de Fútbol,Real Sociedad,RSO,Txuri-urdin,San Sebastián,,#0067B1,#FFFFFF,Reale Arena,39313,80,saf,800,esp-laliga,athletic-bilbao
+real-betis,Real Betis Balompié,Betis,BET,Verdiblancos,Sevilla,,#0BB363,#FFFFFF,Estadio La Cartuja,70000,80,saf,1500,esp-laliga,sevilla
+sevilla,Sevilla Fútbol Club,Sevilla,SEV,Nervionenses,Sevilla,,#FFFFFF,#D81E05,Ramón Sánchez-Pizjuán,43883,79,saf,1500,esp-laliga,real-betis
+valencia,Valencia Club de Fútbol,Valencia,VAL,Ches,Valencia,,#FFFFFF,#000000,Mestalla,49430,78,saf,2000,esp-laliga,levante;villarreal
+girona,Girona Futbol Club,Girona,GIR,Blanquivermells,Girona,,#E30613,#FFFFFF,Montilivi,14624,76,saf,200,esp-laliga,
+celta,Real Club Celta de Vigo,Celta,CEL,Celestes,Vigo,,#8AC3EE,#FFFFFF,Abanca-Balaídos,24870,76,saf,600,esp-laliga,deportivo
+osasuna,Club Atlético Osasuna,Osasuna,OSA,Rojillos,Pamplona,,#D91A21,#0A346F,El Sadar,23576,75,association,400,esp-laliga,
+mallorca,Real Club Deportivo Mallorca,Mallorca,MLL,Bermellones,Palma,,#E20613,#000000,Son Moix,23142,74,saf,300,esp-laliga,
+getafe,Getafe Club de Fútbol,Getafe,GET,Azulones,Getafe,,#005999,#FFFFFF,Coliseum,16500,74,saf,200,esp-laliga,rayo-vallecano
+rayo-vallecano,Rayo Vallecano de Madrid,Rayo Vallecano,RAY,Franjirrojos,Madrid,,#FFFFFF,#E53027,Estadio de Vallecas,14708,74,saf,300,esp-laliga,getafe
+espanyol,Reial Club Deportiu Espanyol,Espanyol,ESP,Periquitos,Cornellà de Llobregat,,#007FC8,#FFFFFF,RCDE Stadium,40000,73,saf,600,esp-laliga,barcelona
+alaves,Deportivo Alavés,Alavés,ALA,Babazorros,Vitoria-Gasteiz,,#0761AF,#FFFFFF,Mendizorrotza,19840,72,saf,200,esp-laliga,
+levante,Levante Unión Deportiva,Levante,LEV,Granotas,Valencia,,#B4053F,#004F9F,Ciutat de València,26354,71,association,300,esp-laliga,valencia
+elche,Elche Club de Fútbol,Elche,ELC,Franjiverdes,Elche,,#FFFFFF,#05642C,Martínez Valero,31388,71,saf,250,esp-laliga,
+real-oviedo,Real Oviedo,Real Oviedo,OVI,Carbayones,Oviedo,,#0047AB,#FFFFFF,Carlos Tartiere,30500,70,saf,400,esp-laliga,sporting-gijon
+las-palmas,Unión Deportiva Las Palmas,Las Palmas,LPA,Pío Pío,Las Palmas,,#FFE400,#0057A8,Estadio Gran Canaria,44346,69,saf,400,esp-laliga2,
+leganes,Club Deportivo Leganés,Leganés,LEG,Pepineros,Leganés,,#FFFFFF,#0055A4,Butarque,12454,68,saf,150,esp-laliga2,
+real-valladolid,Real Valladolid Club de Fútbol,Valladolid,VLL,Pucela,Valladolid,,#5B2E91,#FFFFFF,José Zorrilla,27618,68,saf,300,esp-laliga2,
+deportivo,Real Club Deportivo de La Coruña,Deportivo,DEP,Turcos,A Coruña,,#0053A0,#FFFFFF,Riazor,32490,68,saf,700,esp-laliga2,celta
+malaga,Málaga Club de Fútbol,Málaga,MAL,Boquerones,Málaga,,#5BB2E3,#FFFFFF,La Rosaleda,30044,67,saf,500,esp-laliga2,granada
+granada,Granada Club de Fútbol,Granada,GRA,Nazaríes,Granada,,#E30613,#FFFFFF,Nuevo Los Cármenes,19336,67,saf,300,esp-laliga2,malaga
+almeria,Unión Deportiva Almería,Almería,ALM,Rojiblancos,Almería,,#E30613,#FFFFFF,Estadio de los Juegos Mediterráneos,15274,67,saf,150,esp-laliga2,
+cadiz,Cádiz Club de Fútbol,Cádiz,CAD,Submarino Amarillo,Cádiz,,#FFE400,#0047AB,Nuevo Mirandilla,20724,66,saf,300,esp-laliga2,
+sporting-gijon,Real Sporting de Gijón,Sporting Gijón,SPO,Rojiblancos,Gijón,,#E30613,#FFFFFF,El Molinón,29029,65,saf,400,esp-laliga2,real-oviedo
+real-zaragoza,Real Zaragoza,Zaragoza,ZAR,Maños,Zaragoza,,#FFFFFF,#0047AB,Ibercaja Estadio,20000,65,saf,500,esp-laliga2,huesca
+racing-santander,Real Racing Club de Santander,Racing,RAC,Verdiblancos,Santander,,#FFFFFF,#00843D,El Sardinero,22222,64,saf,300,esp-laliga2,
+eibar,Sociedad Deportiva Eibar,Eibar,EIB,Armeros,Eibar,,#0047AB,#A50044,Ipurua,8164,63,saf,100,esp-laliga2,
+huesca,Sociedad Deportiva Huesca,Huesca,HUE,Oscenses,Huesca,,#0047AB,#A50044,El Alcoraz,9100,61,saf,80,esp-laliga2,real-zaragoza
+albacete,Albacete Balompié,Albacete,ALB,Queso Mecánico,Albacete,,#FFFFFF,#000000,Carlos Belmonte,17524,61,saf,100,esp-laliga2,
+burgos,Burgos Club de Fútbol,Burgos,BUR,Blanquinegros,Burgos,,#FFFFFF,#000000,El Plantío,12200,61,saf,100,esp-laliga2,
+castellon,Club Deportivo Castellón,Castellón,CAS,Orelluts,Castellón de la Plana,,#000000,#FFFFFF,Nou Castalia,15500,61,saf,150,esp-laliga2,
+cordoba,Córdoba Club de Fútbol,Córdoba,COR,Califas,Córdoba,,#FFFFFF,#00843D,Nuevo Arcángel,21822,61,saf,200,esp-laliga2,
+mirandes,Club Deportivo Mirandés,Mirandés,MIR,Jabatos,Miranda de Ebro,,#E30613,#000000,Anduva,5759,60,saf,40,esp-laliga2,
+andorra,Futbol Club Andorra,Andorra,AND,Tricolors,Andorra la Vella,,#0047AB,#FFD100,Estadi Nacional,3306,59,saf,20,esp-laliga2,
+cultural-leonesa,Cultural y Deportiva Leonesa,Cultural Leonesa,CUL,Culturalistas,León,,#FFFFFF,#000000,Reino de León,13451,58,saf,80,esp-laliga2,
+ceuta,Agrupación Deportiva Ceuta,Ceuta,CEU,Caballas,Ceuta,,#FFFFFF,#000000,Alfonso Murube,6500,57,saf,30,esp-laliga2,
+real-sociedad-b,Real Sociedad de Fútbol B,Real Sociedad B,RSB,Sanse,San Sebastián,,#0067B1,#FFFFFF,Zubieta,2500,56,saf,20,esp-laliga2,

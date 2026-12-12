@@ -1,0 +1,25 @@
+{
+  "id": "ger-bundesliga2",
+  "name": "2. Bundesliga",
+  "shortName": "2. Liga",
+  "nation": "GER",
+  "type": "league",
+  "tier": 2,
+  "teams": 18,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "goalDifference",
+    "goalsFor",
+    "headToHead",
+    "wins"
+  ],
+  "promotion": 2,
+  "relegation": 2,
+  "calendarId": "ger-bundesliga2",
+  "simParamsId": "eur"
+}

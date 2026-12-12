@@ -1,0 +1,41 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+inter,Football Club Internazionale Milano,Inter,INT,Nerazzurri,Milano,,#0068A8,#000000,San Siro,75817,89,saf,4000,ita-serie-a,milan;juventus
+milan,Associazione Calcio Milan,Milan,MIL,Rossoneri,Milano,,#FB090B,#000000,San Siro,75817,87,saf,4000,ita-serie-a,inter
+juventus,Juventus Football Club,Juventus,JUV,Bianconeri,Torino,,#000000,#FFFFFF,Allianz Stadium,41507,87,saf,8000,ita-serie-a,torino;inter
+napoli,Società Sportiva Calcio Napoli,Napoli,NAP,Partenopei,Napoli,,#12A0D7,#FFFFFF,Stadio Diego Armando Maradona,54726,86,saf,3500,ita-serie-a,roma;juventus
+atalanta,Atalanta Bergamasca Calcio,Atalanta,ATA,Dea,Bergamo,,#1E71B8,#000000,Gewiss Stadium,24950,83,saf,500,ita-serie-a,
+roma,Associazione Sportiva Roma,Roma,ROM,Giallorossi,Roma,,#8E1F2F,#F0BC42,Stadio Olimpico,70634,83,saf,2500,ita-serie-a,lazio;napoli
+lazio,Società Sportiva Lazio,Lazio,LAZ,Biancocelesti,Roma,,#87D8F7,#FFFFFF,Stadio Olimpico,70634,81,saf,1200,ita-serie-a,roma
+fiorentina,ACF Fiorentina,Fiorentina,FIO,Viola,Firenze,,#482E92,#FFFFFF,Stadio Artemio Franchi,43147,80,saf,900,ita-serie-a,juventus
+bologna,Bologna Football Club 1909,Bologna,BOL,Rossoblù,Bologna,,#1A2F48,#A21C26,Stadio Renato Dall'Ara,36462,79,saf,500,ita-serie-a,
+como,Como 1907,Como,COM,Lariani,Como,,#0047AB,#FFFFFF,Stadio Giuseppe Sinigaglia,13602,77,saf,100,ita-serie-a,
+torino,Torino Football Club,Torino,TOR,Granata,Torino,,#8B1A1A,#FFFFFF,Stadio Olimpico Grande Torino,27958,76,saf,600,ita-serie-a,juventus
+udinese,Udinese Calcio,Udinese,UDI,Friulani,Udine,,#000000,#FFFFFF,Bluenergy Stadium,25144,74,saf,200,ita-serie-a,
+genoa,Genoa Cricket and Football Club,Genoa,GEN,Grifone,Genova,,#A8172A,#002855,Stadio Luigi Ferraris,33205,73,saf,400,ita-serie-a,sampdoria
+cagliari,Cagliari Calcio,Cagliari,CAG,Rossoblù,Cagliari,,#A8172A,#002855,Unipol Domus,16416,72,saf,300,ita-serie-a,
+hellas-verona,Hellas Verona Football Club,Verona,VER,Gialloblù,Verona,,#002F6C,#FFD100,Stadio Marcantonio Bentegodi,39211,72,saf,200,ita-serie-a,
+parma,Parma Calcio 1913,Parma,PAR,Crociati,Parma,,#FFFFFF,#0047AB,Stadio Ennio Tardini,22352,72,saf,250,ita-serie-a,
+lecce,Unione Sportiva Lecce,Lecce,LEC,Giallorossi,Lecce,,#FFD100,#E30613,Stadio Via del Mare,31533,71,saf,250,ita-serie-a,
+sassuolo,Unione Sportiva Sassuolo Calcio,Sassuolo,SAS,Neroverdi,Sassuolo,,#00A651,#000000,Mapei Stadium,21584,71,saf,80,ita-serie-a,
+pisa,Pisa Sporting Club,Pisa,PIS,Nerazzurri,Pisa,,#0047AB,#000000,Arena Garibaldi,10000,70,saf,100,ita-serie-a,
+cremonese,Unione Sportiva Cremonese,Cremonese,CRE,Grigiorossi,Cremona,,#9C9C9C,#E30613,Stadio Giovanni Zini,16003,70,saf,80,ita-serie-a,
+monza,Associazione Calcio Monza,Monza,MON,Biancorossi,Monza,,#E30613,#FFFFFF,U-Power Stadium,16917,68,saf,80,ita-serie-b,
+venezia,Venezia Football Club,Venezia,VEN,Arancioneroverdi,Venezia,,#000000,#F28C28,Stadio Pier Luigi Penzo,11150,67,saf,80,ita-serie-b,
+empoli,Empoli Football Club,Empoli,EMP,Azzurri,Empoli,,#0047AB,#FFFFFF,Stadio Carlo Castellani,16284,66,saf,60,ita-serie-b,
+sampdoria,Unione Calcio Sampdoria,Sampdoria,SAM,Blucerchiati,Genova,,#0047AB,#FFFFFF,Stadio Luigi Ferraris,33205,66,saf,500,ita-serie-b,genoa
+palermo,Palermo Football Club,Palermo,PAL,Rosanero,Palermo,,#F5A0C0,#000000,Stadio Renzo Barbera,36365,66,saf,500,ita-serie-b,
+frosinone,Frosinone Calcio,Frosinone,FRO,Canarini,Frosinone,,#FFD100,#0047AB,Stadio Benito Stirpe,16227,63,saf,60,ita-serie-b,
+spezia,Spezia Calcio,Spezia,SPE,Aquilotti,La Spezia,,#FFFFFF,#000000,Stadio Alberto Picco,10336,63,saf,60,ita-serie-b,
+bari,Società Sportiva Calcio Bari,Bari,BAR,Galletti,Bari,,#FFFFFF,#E30613,Stadio San Nicola,58270,62,saf,300,ita-serie-b,
+modena,Modena Football Club 2018,Modena,MOD,Canarini,Modena,,#FFD100,#0047AB,Stadio Alberto Braglia,21151,61,saf,60,ita-serie-b,
+cesena,Cesena Football Club,Cesena,CES,Cavallucci,Cesena,,#FFFFFF,#000000,Orogel Stadium Dino Manuzzi,23860,61,saf,80,ita-serie-b,
+catanzaro,Unione Sportiva Catanzaro 1929,Catanzaro,CTZ,Aquile,Catanzaro,,#FFD100,#E30613,Stadio Nicola Ceravolo,14650,61,saf,80,ita-serie-b,
+padova,Calcio Padova,Padova,PAD,Biancoscudati,Padova,,#FFFFFF,#E30613,Stadio Euganeo,32420,60,saf,80,ita-serie-b,
+reggiana,Associazione Calcio Reggiana 1919,Reggiana,REG,Granata,Reggio Emilia,,#8B1A1A,#FFFFFF,Mapei Stadium,21584,59,saf,60,ita-serie-b,
+mantova,Mantova 1911,Mantova,MAN,Virgiliani,Mantova,,#FFFFFF,#E30613,Stadio Danilo Martelli,14884,59,saf,40,ita-serie-b,
+avellino,Unione Sportiva Avellino 1912,Avellino,AVE,Lupi,Avellino,,#00843D,#FFFFFF,Stadio Partenio-Lombardi,26308,59,saf,100,ita-serie-b,
+pescara,Delfino Pescara 1936,Pescara,PES,Delfini,Pescara,,#5BC2E7,#FFFFFF,Stadio Adriatico,20515,58,saf,80,ita-serie-b,
+juve-stabia,Società Sportiva Juve Stabia,Juve Stabia,JST,Vespe,Castellammare di Stabia,,#FFD100,#0047AB,Stadio Romeo Menti,12800,58,saf,40,ita-serie-b,
+carrarese,Carrarese Calcio 1908,Carrarese,CAR,Marmiferi,Carrara,,#FFD100,#0047AB,Stadio dei Marmi,9500,57,saf,20,ita-serie-b,
+sudtirol,Fußball Club Südtirol,Südtirol,SUD,Biancorossi,Bolzano,,#FFFFFF,#E30613,Stadio Druso,5539,57,saf,20,ita-serie-b,
+virtus-entella,Virtus Entella,Entella,ENT,Diavoli Neri,Chiavari,,#5BC2E7,#FFFFFF,Stadio Comunale di Chiavari,5535,56,saf,10,ita-serie-b,

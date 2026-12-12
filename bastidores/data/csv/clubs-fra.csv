@@ -1,0 +1,37 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+psg,Paris Saint-Germain Football Club,PSG,PSG,Les Parisiens,Paris,,#004170,#DA291C,Parc des Princes,47929,92,saf,5000,fra-ligue1,marseille;paris-fc
+marseille,Olympique de Marseille,Marseille,OM,Les Phocéens,Marseille,,#2FAEE0,#FFFFFF,Orange Vélodrome,67394,83,saf,4000,fra-ligue1,psg;nice
+monaco,Association Sportive de Monaco Football Club,Monaco,ASM,Les Monégasques,Monaco,,#E51B22,#FFFFFF,Stade Louis-II,16360,82,saf,200,fra-ligue1,nice
+lille,Lille Olympique Sporting Club,Lille,LOSC,Les Dogues,Lille,,#E01E13,#20325F,Stade Pierre-Mauroy,50186,81,saf,700,fra-ligue1,lens
+lyon,Olympique Lyonnais,Lyon,OL,Les Gones,Lyon,,#FFFFFF,#14387F,Groupama Stadium,59186,81,saf,1500,fra-ligue1,saint-etienne;marseille
+nice,Olympique Gymnaste Club de Nice,Nice,NIC,Les Aiglons,Nice,,#E30613,#000000,Allianz Riviera,36178,78,saf,400,fra-ligue1,monaco;marseille
+lens,Racing Club de Lens,Lens,RCL,Sang et Or,Lens,,#FFD100,#E30613,Stade Bollaert-Delelis,38223,78,saf,600,fra-ligue1,lille
+rennes,Stade Rennais Football Club,Rennes,SRFC,Les Rouge et Noir,Rennes,,#E30613,#000000,Roazhon Park,29778,77,saf,500,fra-ligue1,nantes
+strasbourg,Racing Club de Strasbourg Alsace,Strasbourg,RCS,Le Racing,Strasbourg,,#009FE3,#FFFFFF,Stade de la Meinau,26109,76,saf,400,fra-ligue1,metz
+brest,Stade Brestois 29,Brest,SB,Les Pirates,Brest,,#E30613,#FFFFFF,Stade Francis-Le Blé,15931,73,saf,150,fra-ligue1,lorient
+toulouse,Toulouse Football Club,Toulouse,TFC,Les Violets,Toulouse,,#5B2E91,#FFFFFF,Stadium de Toulouse,33150,73,saf,300,fra-ligue1,
+nantes,Football Club de Nantes,Nantes,FCN,Les Canaris,Nantes,,#FCD405,#00843D,Stade de la Beaujoire,35322,72,saf,500,fra-ligue1,rennes
+lorient,Football Club Lorient,Lorient,FCL,Les Merlus,Lorient,,#F58220,#000000,Stade du Moustoir,18110,70,saf,100,fra-ligue1,brest
+auxerre,Association de la Jeunesse Auxerroise,Auxerre,AJA,Les Ajaïstes,Auxerre,,#FFFFFF,#0047AB,Stade de l'Abbé-Deschamps,18541,70,saf,100,fra-ligue1,
+angers,Angers Sporting Club de l'Ouest,Angers,SCO,Les Scoïstes,Angers,,#000000,#FFFFFF,Stade Raymond-Kopa,19350,69,saf,100,fra-ligue1,
+le-havre,Havre Athletic Club,Le Havre,HAC,Les Ciel et Marine,Le Havre,,#5BC2E7,#002855,Stade Océane,25178,69,saf,100,fra-ligue1,
+metz,Football Club de Metz,Metz,FCM,Les Grenats,Metz,,#7A0026,#FFFFFF,Stade Saint-Symphorien,30000,69,saf,150,fra-ligue1,strasbourg;nancy
+paris-fc,Paris Football Club,Paris FC,PFC,Les Parisiens,Paris,,#002855,#5BC2E7,Stade Jean-Bouin,19904,70,saf,60,fra-ligue1,psg;red-star
+saint-etienne,Association Sportive de Saint-Étienne,Saint-Étienne,ASSE,Les Verts,Saint-Étienne,,#00843D,#FFFFFF,Stade Geoffroy-Guichard,41965,69,saf,900,fra-ligue2,lyon
+montpellier,Montpellier Hérault Sport Club,Montpellier,MHSC,La Paillade,Montpellier,,#F58220,#002855,Stade de la Mosson,32900,66,saf,200,fra-ligue2,
+reims,Stade de Reims,Reims,SDR,Les Rouge et Blanc,Reims,,#E30613,#FFFFFF,Stade Auguste-Delaune,21684,66,saf,150,fra-ligue2,
+bastia,Sporting Club de Bastia,Bastia,SCB,Les Lions de Furiani,Bastia,,#0047AB,#FFFFFF,Stade Armand-Cesari,16078,61,saf,150,fra-ligue2,
+guingamp,En Avant Guingamp,Guingamp,EAG,Les Costarmoricains,Guingamp,,#E30613,#000000,Stade de Roudourou,18378,61,saf,100,fra-ligue2,
+amiens,Amiens Sporting Club,Amiens,ASC,Les Licornes,Amiens,,#000000,#FFFFFF,Stade de la Licorne,12097,60,saf,60,fra-ligue2,
+clermont,Clermont Foot 63,Clermont,CLE,Les Lanciers,Clermont-Ferrand,,#7A0026,#0047AB,Stade Gabriel-Montpied,11980,60,saf,60,fra-ligue2,
+troyes,Espérance Sportive Troyes Aube Champagne,Troyes,TRO,Les Aubois,Troyes,,#0047AB,#FFFFFF,Stade de l'Aube,20400,60,saf,60,fra-ligue2,
+laval,Stade Lavallois Mayenne Football Club,Laval,SLMF,Les Tango,Laval,,#F58220,#000000,Stade Francis-Le Basser,18467,58,saf,40,fra-ligue2,
+grenoble,Grenoble Foot 38,Grenoble,GF,Les Isérois,Grenoble,,#0047AB,#FFFFFF,Stade des Alpes,20068,58,saf,60,fra-ligue2,
+pau,Pau Football Club,Pau,PAU,Les Maynats,Pau,,#FFD100,#0047AB,Nouste Camp,4031,57,saf,20,fra-ligue2,
+rodez,Rodez Aveyron Football,Rodez,RAF,Les Sang et Or,Rodez,,#E30613,#FFD100,Stade Paul-Lignon,5955,57,saf,20,fra-ligue2,
+annecy,Football Club d'Annecy,Annecy,FCA,Les Annéciens,Annecy,,#E30613,#FFFFFF,Parc des Sports,15660,57,saf,30,fra-ligue2,
+dunkerque,Union Sportive du Littoral de Dunkerque,Dunkerque,USLD,Les Maritimes,Dunkerque,,#0047AB,#FFFFFF,Stade Marcel-Tribut,4933,57,saf,20,fra-ligue2,
+red-star,Red Star Football Club,Red Star,RSFC,Les Audoniens,Saint-Ouen,,#00843D,#FFFFFF,Stade Bauer,10000,57,saf,30,fra-ligue2,paris-fc
+le-mans,Le Mans Football Club,Le Mans,LMFC,Les Manceaux,Le Mans,,#E30613,#FFD100,MMArena,25064,57,saf,40,fra-ligue2,
+nancy,Association Sportive Nancy-Lorraine,Nancy,ASNL,Les Chardons,Nancy,,#E30613,#FFFFFF,Stade Marcel-Picot,20087,57,saf,80,fra-ligue2,metz
+boulogne,Union Sportive Boulogne Côte d'Opale,Boulogne,USBC,Les Boulonnais,Boulogne-sur-Mer,,#E30613,#000000,Stade de la Libération,9534,55,saf,20,fra-ligue2,

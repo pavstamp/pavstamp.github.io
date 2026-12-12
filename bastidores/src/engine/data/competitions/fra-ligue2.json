@@ -1,0 +1,25 @@
+{
+  "id": "fra-ligue2",
+  "name": "Ligue 2",
+  "shortName": "Ligue 2",
+  "nation": "FRA",
+  "type": "league",
+  "tier": 2,
+  "teams": 18,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "goalDifference",
+    "goalsFor",
+    "headToHead",
+    "wins"
+  ],
+  "promotion": 2,
+  "relegation": 2,
+  "calendarId": "fra-ligue2",
+  "simParamsId": "eur"
+}

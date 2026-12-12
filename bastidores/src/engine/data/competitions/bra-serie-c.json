@@ -1,0 +1,25 @@
+{
+  "id": "bra-serie-c",
+  "name": "Série C",
+  "shortName": "Série C",
+  "nation": "BRA",
+  "type": "league",
+  "tier": 3,
+  "teams": 20,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "wins",
+    "goalDifference",
+    "goalsFor",
+    "headToHead"
+  ],
+  "promotion": 4,
+  "relegation": 4,
+  "calendarId": "bra-serie-c",
+  "simParamsId": "bra"
+}

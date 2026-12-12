@@ -1,0 +1,23 @@
+{
+  "id": "ita-coppa",
+  "firstRoundOnOrAfter": "08-08",
+  "midweekRoundWeeks": [],
+  "roundWeeks": [
+    1,
+    9,
+    18,
+    23,
+    28,
+    40
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "flamengo",
+  "name": "Clube de Regatas do Flamengo",
+  "popularName": "Flamengo",
+  "shortName": "FLA",
+  "city": "Rio de Janeiro",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#C8102E",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Maracanã",
+   "capacity": 78838
+  },
+  "reputation": 82,
+  "model": "association",
+  "fanBaseThousands": 46000,
+  "rivals": [
+   "fluminense",
+   "vasco",
+   "botafogo"
+  ],
+  "nickname": "Mengão",
+  "state": "RJ",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "palmeiras",
+  "name": "Sociedade Esportiva Palmeiras",
+  "popularName": "Palmeiras",
+  "shortName": "PAL",
+  "city": "São Paulo",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#006437",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Allianz Parque",
+   "capacity": 43713
+  },
+  "reputation": 81,
+  "model": "association",
+  "fanBaseThousands": 17000,
+  "rivals": [
+   "corinthians",
+   "sao-paulo",
+   "santos"
+  ],
+  "nickname": "Verdão",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "botafogo",
+  "name": "Botafogo de Futebol e Regatas",
+  "popularName": "Botafogo",
+  "shortName": "BOT",
+  "city": "Rio de Janeiro",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estádio Nilton Santos",
+   "capacity": 46931
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "flamengo",
+   "fluminense",
+   "vasco"
+  ],
+  "nickname": "Glorioso",
+  "state": "RJ",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "sao-paulo",
+  "name": "São Paulo Futebol Clube",
+  "popularName": "São Paulo",
+  "shortName": "SAO",
+  "city": "São Paulo",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E4002B",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "MorumBIS",
+   "capacity": 66795
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 17000,
+  "rivals": [
+   "corinthians",
+   "palmeiras",
+   "santos"
+  ],
+  "nickname": "Tricolor",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "corinthians",
+  "name": "Sport Club Corinthians Paulista",
+  "popularName": "Corinthians",
+  "shortName": "COR",
+  "city": "São Paulo",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Neo Química Arena",
+   "capacity": 49205
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 30000,
+  "rivals": [
+   "palmeiras",
+   "sao-paulo",
+   "santos"
+  ],
+  "nickname": "Timão",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "atletico-mg",
+  "name": "Clube Atlético Mineiro",
+  "popularName": "Atlético-MG",
+  "shortName": "CAM",
+  "city": "Belo Horizonte",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Arena MRV",
+   "capacity": 46000
+  },
+  "reputation": 75,
+  "model": "saf",
+  "fanBaseThousands": 8000,
+  "rivals": [
+   "cruzeiro",
+   "america-mg"
+  ],
+  "nickname": "Galo",
+  "state": "MG",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "fluminense",
+  "name": "Fluminense Football Club",
+  "popularName": "Fluminense",
+  "shortName": "FLU",
+  "city": "Rio de Janeiro",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#7A0026",
+   "secondary": "#00613C"
+  },
+  "stadium": {
+   "name": "Maracanã",
+   "capacity": 78838
+  },
+  "reputation": 74,
+  "model": "association",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "flamengo",
+   "vasco",
+   "botafogo"
+  ],
+  "nickname": "Tricolor",
+  "state": "RJ",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "internacional",
+  "name": "Sport Club Internacional",
+  "popularName": "Internacional",
+  "shortName": "INT",
+  "city": "Porto Alegre",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Beira-Rio",
+   "capacity": 50128
+  },
+  "reputation": 74,
+  "model": "association",
+  "fanBaseThousands": 7000,
+  "rivals": [
+   "gremio"
+  ],
+  "nickname": "Colorado",
+  "state": "RS",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "cruzeiro",
+  "name": "Cruzeiro Esporte Clube",
+  "popularName": "Cruzeiro",
+  "shortName": "CRU",
+  "city": "Belo Horizonte",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0033A0",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Mineirão",
+   "capacity": 61846
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 9000,
+  "rivals": [
+   "atletico-mg",
+   "america-mg"
+  ],
+  "nickname": "Raposa",
+  "state": "MG",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "gremio",
+  "name": "Grêmio Foot-Ball Porto Alegrense",
+  "popularName": "Grêmio",
+  "shortName": "GRE",
+  "city": "Porto Alegre",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0D80BF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Arena do Grêmio",
+   "capacity": 55662
+  },
+  "reputation": 73,
+  "model": "association",
+  "fanBaseThousands": 9000,
+  "rivals": [
+   "internacional"
+  ],
+  "nickname": "Tricolor",
+  "state": "RS",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "santos",
+  "name": "Santos Futebol Clube",
+  "popularName": "Santos",
+  "shortName": "SAN",
+  "city": "Santos",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Vila Belmiro",
+   "capacity": 16068
+  },
+  "reputation": 71,
+  "model": "association",
+  "fanBaseThousands": 5000,
+  "rivals": [
+   "corinthians",
+   "palmeiras",
+   "sao-paulo"
+  ],
+  "nickname": "Peixe",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "vasco",
+  "name": "Club de Regatas Vasco da Gama",
+  "popularName": "Vasco",
+  "shortName": "VAS",
+  "city": "Rio de Janeiro",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "São Januário",
+   "capacity": 21880
+  },
+  "reputation": 71,
+  "model": "saf",
+  "fanBaseThousands": 9000,
+  "rivals": [
+   "flamengo",
+   "fluminense",
+   "botafogo"
+  ],
+  "nickname": "Gigante da Colina",
+  "state": "RJ",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "bahia",
+  "name": "Esporte Clube Bahia",
+  "popularName": "Bahia",
+  "shortName": "BAH",
+  "city": "Salvador",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Arena Fonte Nova",
+   "capacity": 47907
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "vitoria"
+  ],
+  "nickname": "Tricolor de Aço",
+  "state": "BA",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "athletico-pr",
+  "name": "Club Athletico Paranaense",
+  "popularName": "Athletico-PR",
+  "shortName": "CAP",
+  "city": "Curitiba",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#C8102E",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Ligga Arena",
+   "capacity": 42372
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 3000,
+  "rivals": [
+   "coritiba"
+  ],
+  "nickname": "Furacão",
+  "state": "PR",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "bragantino",
+  "name": "Red Bull Bragantino",
+  "popularName": "Bragantino",
+  "shortName": "RBB",
+  "city": "Bragança Paulista",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#D0021B"
+  },
+  "stadium": {
+   "name": "Nabi Abi Chedid",
+   "capacity": 17022
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [],
+  "nickname": "Massa Bruta",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "vitoria",
+  "name": "Esporte Clube Vitória",
+  "popularName": "Vitória",
+  "shortName": "VIT",
+  "city": "Salvador",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Barradão",
+   "capacity": 30793
+  },
+  "reputation": 64,
+  "model": "association",
+  "fanBaseThousands": 2000,
+  "rivals": [
+   "bahia"
+  ],
+  "nickname": "Leão da Barra",
+  "state": "BA",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "coritiba",
+  "name": "Coritiba Foot Ball Club",
+  "popularName": "Coritiba",
+  "shortName": "CFC",
+  "city": "Curitiba",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00703C",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Couto Pereira",
+   "capacity": 40502
+  },
+  "reputation": 64,
+  "model": "saf",
+  "fanBaseThousands": 1800,
+  "rivals": [
+   "athletico-pr"
+  ],
+  "nickname": "Coxa",
+  "state": "PR",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "mirassol",
+  "name": "Mirassol Futebol Clube",
+  "popularName": "Mirassol",
+  "shortName": "MIR",
+  "city": "Mirassol",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#00843D"
+  },
+  "stadium": {
+   "name": "Maião",
+   "capacity": 15000
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Leão",
+  "state": "SP",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "chapecoense",
+  "name": "Associação Chapecoense de Futebol",
+  "popularName": "Chapecoense",
+  "shortName": "CHA",
+  "city": "Chapecó",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Arena Condá",
+   "capacity": 20089
+  },
+  "reputation": 60,
+  "model": "association",
+  "fanBaseThousands": 900,
+  "rivals": [],
+  "nickname": "Chape",
+  "state": "SC",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "remo",
+  "name": "Clube do Remo",
+  "popularName": "Remo",
+  "shortName": "REM",
+  "city": "Belém",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#002D72",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Baenão",
+   "capacity": 13792
+  },
+  "reputation": 60,
+  "model": "association",
+  "fanBaseThousands": 2500,
+  "rivals": [
+   "paysandu"
+  ],
+  "nickname": "Leão Azul",
+  "state": "PA",
+  "league": "bra-serie-a"
+ },
+ {
+  "id": "fortaleza",
+  "name": "Fortaleza Esporte Clube",
+  "popularName": "Fortaleza",
+  "shortName": "FOR",
+  "city": "Fortaleza",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0033A0",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Castelão",
+   "capacity": 63903
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 3000,
+  "rivals": [
+   "ceara"
+  ],
+  "nickname": "Leão do Pici",
+  "state": "CE",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "ceara",
+  "name": "Ceará Sporting Club",
+  "popularName": "Ceará",
+  "shortName": "CEA",
+  "city": "Fortaleza",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Castelão",
+   "capacity": 63903
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 3000,
+  "rivals": [
+   "fortaleza"
+  ],
+  "nickname": "Vozão",
+  "state": "CE",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "sport",
+  "name": "Sport Club do Recife",
+  "popularName": "Sport",
+  "shortName": "SPT",
+  "city": "Recife",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Ilha do Retiro",
+   "capacity": 32983
+  },
+  "reputation": 62,
+  "model": "association",
+  "fanBaseThousands": 3000,
+  "rivals": [
+   "nautico",
+   "santa-cruz"
+  ],
+  "nickname": "Leão",
+  "state": "PE",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "juventude",
+  "name": "Esporte Clube Juventude",
+  "popularName": "Juventude",
+  "shortName": "JUV",
+  "city": "Caxias do Sul",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Alfredo Jaconi",
+   "capacity": 19924
+  },
+  "reputation": 58,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "caxias"
+  ],
+  "nickname": "Papo",
+  "state": "RS",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "goias",
+  "name": "Goiás Esporte Clube",
+  "popularName": "Goiás",
+  "shortName": "GOI",
+  "city": "Goiânia",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estádio da Serrinha",
+   "capacity": 14450
+  },
+  "reputation": 58,
+  "model": "association",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "atletico-go",
+   "vila-nova"
+  ],
+  "nickname": "Verdão",
+  "state": "GO",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "america-mg",
+  "name": "América Futebol Clube",
+  "popularName": "América-MG",
+  "shortName": "AME",
+  "city": "Belo Horizonte",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Independência",
+   "capacity": 23018
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "atletico-mg",
+   "cruzeiro"
+  ],
+  "nickname": "Coelho",
+  "state": "MG",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "cuiaba",
+  "name": "Cuiabá Esporte Clube",
+  "popularName": "Cuiabá",
+  "shortName": "CUI",
+  "city": "Cuiabá",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "Arena Pantanal",
+   "capacity": 44097
+  },
+  "reputation": 56,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Dourado",
+  "state": "MT",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "criciuma",
+  "name": "Criciúma Esporte Clube",
+  "popularName": "Criciúma",
+  "shortName": "CRI",
+  "city": "Criciúma",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Heriberto Hülse",
+   "capacity": 19225
+  },
+  "reputation": 55,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "avai",
+   "figueirense"
+  ],
+  "nickname": "Tigre",
+  "state": "SC",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "atletico-go",
+  "name": "Atlético Clube Goianiense",
+  "popularName": "Atlético-GO",
+  "shortName": "ACG",
+  "city": "Goiânia",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Antônio Accioly",
+   "capacity": 12500
+  },
+  "reputation": 55,
+  "model": "association",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "goias",
+   "vila-nova"
+  ],
+  "nickname": "Dragão",
+  "state": "GO",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "avai",
+  "name": "Avaí Futebol Clube",
+  "popularName": "Avaí",
+  "shortName": "AVA",
+  "city": "Florianópolis",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Ressacada",
+   "capacity": 17800
+  },
+  "reputation": 54,
+  "model": "association",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "figueirense",
+   "criciuma"
+  ],
+  "nickname": "Leão da Ilha",
+  "state": "SC",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "novorizontino",
+  "name": "Grêmio Novorizontino",
+  "popularName": "Novorizontino",
+  "shortName": "NOV",
+  "city": "Novo Horizonte",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Jorge Ismael de Biasi",
+   "capacity": 16000
+  },
+  "reputation": 52,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Tigre do Vale",
+  "state": "SP",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "crb",
+  "name": "Clube de Regatas Brasil",
+  "popularName": "CRB",
+  "shortName": "CRB",
+  "city": "Maceió",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Rei Pelé",
+   "capacity": 17126
+  },
+  "reputation": 52,
+  "model": "association",
+  "fanBaseThousands": 700,
+  "rivals": [],
+  "nickname": "Galo da Praia",
+  "state": "AL",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "vila-nova",
+  "name": "Vila Nova Futebol Clube",
+  "popularName": "Vila Nova",
+  "shortName": "VIL",
+  "city": "Goiânia",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estádio OBA",
+   "capacity": 11788
+  },
+  "reputation": 52,
+  "model": "association",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "goias",
+   "atletico-go"
+  ],
+  "nickname": "Tigre",
+  "state": "GO",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "ponte-preta",
+  "name": "Associação Atlética Ponte Preta",
+  "popularName": "Ponte Preta",
+  "shortName": "PON",
+  "city": "Campinas",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Moisés Lucarelli",
+   "capacity": 17728
+  },
+  "reputation": 52,
+  "model": "association",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "guarani"
+  ],
+  "nickname": "Macaca",
+  "state": "SP",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "nautico",
+  "name": "Clube Náutico Capibaribe",
+  "popularName": "Náutico",
+  "shortName": "NAU",
+  "city": "Recife",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Aflitos",
+   "capacity": 22856
+  },
+  "reputation": 52,
+  "model": "association",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "sport",
+   "santa-cruz"
+  ],
+  "nickname": "Timbu",
+  "state": "PE",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "operario-pr",
+  "name": "Operário Ferroviário Esporte Clube",
+  "popularName": "Operário-PR",
+  "shortName": "OPE",
+  "city": "Ponta Grossa",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Germano Krüger",
+   "capacity": 10632
+  },
+  "reputation": 50,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Fantasma",
+  "state": "PR",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "londrina",
+  "name": "Londrina Esporte Clube",
+  "popularName": "Londrina",
+  "shortName": "LON",
+  "city": "Londrina",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#5BC2E7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estádio do Café",
+   "capacity": 31000
+  },
+  "reputation": 49,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Tubarão",
+  "state": "PR",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "botafogo-sp",
+  "name": "Botafogo Futebol Clube",
+  "popularName": "Botafogo-SP",
+  "shortName": "BFC",
+  "city": "Ribeirão Preto",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Santa Cruz",
+   "capacity": 29292
+  },
+  "reputation": 48,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Pantera",
+  "state": "SP",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "sao-bernardo",
+  "name": "São Bernardo Futebol Clube",
+  "popularName": "São Bernardo",
+  "shortName": "SBF",
+  "city": "São Bernardo do Campo",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Primeiro de Maio",
+   "capacity": 15159
+  },
+  "reputation": 46,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Tigre do ABC",
+  "state": "SP",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "athletic-club",
+  "name": "Athletic Club",
+  "popularName": "Athletic-MG",
+  "shortName": "ATH",
+  "city": "São João del-Rei",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Joaquim Portugal",
+   "capacity": 6000
+  },
+  "reputation": 45,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Esquadrão de Aço",
+  "state": "MG",
+  "league": "bra-serie-b"
+ },
+ {
+  "id": "paysandu",
+  "name": "Paysandu Sport Club",
+  "popularName": "Paysandu",
+  "shortName": "PAY",
+  "city": "Belém",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#5BC2E7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Curuzu",
+   "capacity": 16200
+  },
+  "reputation": 50,
+  "model": "association",
+  "fanBaseThousands": 2500,
+  "rivals": [
+   "remo"
+  ],
+  "nickname": "Papão",
+  "state": "PA",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "santa-cruz",
+  "name": "Santa Cruz Futebol Clube",
+  "popularName": "Santa Cruz",
+  "shortName": "STC",
+  "city": "Recife",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Arruda",
+   "capacity": 60044
+  },
+  "reputation": 48,
+  "model": "association",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "sport",
+   "nautico"
+  ],
+  "nickname": "Cobra Coral",
+  "state": "PE",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "guarani",
+  "name": "Guarani Futebol Clube",
+  "popularName": "Guarani",
+  "shortName": "GUA",
+  "city": "Campinas",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Brinco de Ouro",
+   "capacity": 29130
+  },
+  "reputation": 47,
+  "model": "association",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "ponte-preta"
+  ],
+  "nickname": "Bugre",
+  "state": "SP",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "figueirense",
+  "name": "Figueirense Futebol Clube",
+  "popularName": "Figueirense",
+  "shortName": "FIG",
+  "city": "Florianópolis",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Orlando Scarpelli",
+   "capacity": 19584
+  },
+  "reputation": 46,
+  "model": "association",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "avai",
+   "criciuma"
+  ],
+  "nickname": "Figueira",
+  "state": "SC",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "amazonas",
+  "name": "Amazonas Futebol Clube",
+  "popularName": "Amazonas",
+  "shortName": "AMZ",
+  "city": "Manaus",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Carlos Zamith",
+   "capacity": 6000
+  },
+  "reputation": 44,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Onça-Pintada",
+  "state": "AM",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "volta-redonda",
+  "name": "Volta Redonda Futebol Clube",
+  "popularName": "Volta Redonda",
+  "shortName": "VRD",
+  "city": "Volta Redonda",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Raulino de Oliveira",
+   "capacity": 18230
+  },
+  "reputation": 44,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Voltaço",
+  "state": "RJ",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "ferroviaria",
+  "name": "Associação Ferroviária de Esportes",
+  "popularName": "Ferroviária",
+  "shortName": "FER",
+  "city": "Araraquara",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#7A0026",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Fonte Luminosa",
+   "capacity": 20000
+  },
+  "reputation": 44,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Locomotiva",
+  "state": "SP",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "caxias",
+  "name": "Sociedade Esportiva e Recreativa Caxias do Sul",
+  "popularName": "Caxias",
+  "shortName": "CAX",
+  "city": "Caxias do Sul",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#7A0026",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Centenário",
+   "capacity": 22132
+  },
+  "reputation": 44,
+  "model": "association",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "juventude"
+  ],
+  "nickname": "Grená",
+  "state": "RS",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "abc",
+  "name": "ABC Futebol Clube",
+  "popularName": "ABC",
+  "shortName": "ABC",
+  "city": "Natal",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Frasqueirão",
+   "capacity": 18000
+  },
+  "reputation": 43,
+  "model": "association",
+  "fanBaseThousands": 700,
+  "rivals": [],
+  "nickname": "Elefante",
+  "state": "RN",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "botafogo-pb",
+  "name": "Botafogo Futebol Clube",
+  "popularName": "Botafogo-PB",
+  "shortName": "BPB",
+  "city": "João Pessoa",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Almeidão",
+   "capacity": 19000
+  },
+  "reputation": 42,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Belo",
+  "state": "PB",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "confianca",
+  "name": "Associação Desportiva Confiança",
+  "popularName": "Confiança",
+  "shortName": "CON",
+  "city": "Aracaju",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Batistão",
+   "capacity": 15575
+  },
+  "reputation": 41,
+  "model": "association",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "itabaiana"
+  ],
+  "nickname": "Dragão",
+  "state": "SE",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "maranhao",
+  "name": "Maranhão Atlético Clube",
+  "popularName": "Maranhão",
+  "shortName": "MAC",
+  "city": "São Luís",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Castelão São Luís",
+   "capacity": 40149
+  },
+  "reputation": 40,
+  "model": "association",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Bode Gregório",
+  "state": "MA",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "brusque",
+  "name": "Brusque Futebol Clube",
+  "popularName": "Brusque",
+  "shortName": "BRU",
+  "city": "Brusque",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "Augusto Bauer",
+   "capacity": 5000
+  },
+  "reputation": 41,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Quadricolor",
+  "state": "SC",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "floresta",
+  "name": "Floresta Esporte Clube",
+  "popularName": "Floresta",
+  "shortName": "FLO",
+  "city": "Fortaleza",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Presidente Vargas",
+   "capacity": 20600
+  },
+  "reputation": 39,
+  "model": "association",
+  "fanBaseThousands": 50,
+  "rivals": [],
+  "nickname": "Lobo",
+  "state": "CE",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "ypiranga",
+  "name": "Ypiranga Futebol Clube",
+  "popularName": "Ypiranga-RS",
+  "shortName": "YPI",
+  "city": "Erechim",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#00843D"
+  },
+  "stadium": {
+   "name": "Colosso da Lagoa",
+   "capacity": 22000
+  },
+  "reputation": 40,
+  "model": "association",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Canarinho",
+  "state": "RS",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "itabaiana",
+  "name": "Associação Olímpica de Itabaiana",
+  "popularName": "Itabaiana",
+  "shortName": "ITA",
+  "city": "Itabaiana",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Etelvino Mendonça",
+   "capacity": 9000
+  },
+  "reputation": 38,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [
+   "confianca"
+  ],
+  "nickname": "Tremendão",
+  "state": "SE",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "maringa",
+  "name": "Maringá Futebol Clube",
+  "popularName": "Maringá",
+  "shortName": "MAR",
+  "city": "Maringá",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Willie Davids",
+   "capacity": 21600
+  },
+  "reputation": 39,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Dogão",
+  "state": "PR",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "inter-limeira",
+  "name": "Associação Atlética Internacional",
+  "popularName": "Inter de Limeira",
+  "shortName": "IDL",
+  "city": "Limeira",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Limeirão",
+   "capacity": 18000
+  },
+  "reputation": 39,
+  "model": "association",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Leão da Paulista",
+  "state": "SP",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "anapolis",
+  "name": "Anápolis Futebol Clube",
+  "popularName": "Anápolis",
+  "shortName": "ANA",
+  "city": "Anápolis",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Jonas Duarte",
+   "capacity": 9500
+  },
+  "reputation": 37,
+  "model": "association",
+  "fanBaseThousands": 50,
+  "rivals": [],
+  "nickname": "Galo da Comarca",
+  "state": "GO",
+  "league": "bra-serie-c"
+ },
+ {
+  "id": "barra-sc",
+  "name": "Barra Futebol Clube",
+  "popularName": "Barra-SC",
+  "shortName": "BAR",
+  "city": "Balneário Camboriú",
+  "nation": "BRA",
+  "colors": {
+   "primary": "#0055A4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Camilo Mussi",
+   "capacity": 5000
+  },
+  "reputation": 37,
+  "model": "saf",
+  "fanBaseThousands": 30,
+  "rivals": [],
+  "nickname": "Barrinha",
+  "state": "SC",
+  "league": "bra-serie-c"
+ }
+]

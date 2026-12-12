@@ -1,0 +1,24 @@
+{
+  "id": "fra-coupe",
+  "name": "Coupe de France",
+  "shortName": "Coupe",
+  "nation": "FRA",
+  "type": "cup",
+  "tier": 1,
+  "teams": 36,
+  "legs": 1,
+  "calendarId": "fra-coupe",
+  "simParamsId": "eur",
+  "entrants": [
+    "fra-ligue1",
+    "fra-ligue2"
+  ],
+  "prizeByRoundCents": [
+    10000000,
+    20000000,
+    40000000,
+    80000000,
+    150000000,
+    300000000
+  ]
+}

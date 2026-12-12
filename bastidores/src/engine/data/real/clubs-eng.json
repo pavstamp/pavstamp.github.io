@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "manchester-city",
+  "name": "Manchester City Football Club",
+  "popularName": "Man City",
+  "shortName": "MCI",
+  "city": "Manchester",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#6CABDD",
+   "secondary": "#1C2C5B"
+  },
+  "stadium": {
+   "name": "Etihad Stadium",
+   "capacity": 53400
+  },
+  "reputation": 93,
+  "model": "saf",
+  "fanBaseThousands": 3500,
+  "rivals": [
+   "manchester-united"
+  ],
+  "nickname": "Citizens",
+  "league": "eng-premier"
+ },
+ {
+  "id": "liverpool",
+  "name": "Liverpool Football Club",
+  "popularName": "Liverpool",
+  "shortName": "LIV",
+  "city": "Liverpool",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#C8102E",
+   "secondary": "#00B2A9"
+  },
+  "stadium": {
+   "name": "Anfield",
+   "capacity": 61276
+  },
+  "reputation": 93,
+  "model": "saf",
+  "fanBaseThousands": 6000,
+  "rivals": [
+   "everton",
+   "manchester-united"
+  ],
+  "nickname": "Reds",
+  "league": "eng-premier"
+ },
+ {
+  "id": "arsenal",
+  "name": "Arsenal Football Club",
+  "popularName": "Arsenal",
+  "shortName": "ARS",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#EF0107",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Emirates Stadium",
+   "capacity": 60704
+  },
+  "reputation": 92,
+  "model": "saf",
+  "fanBaseThousands": 5000,
+  "rivals": [
+   "tottenham",
+   "chelsea"
+  ],
+  "nickname": "Gunners",
+  "league": "eng-premier"
+ },
+ {
+  "id": "chelsea",
+  "name": "Chelsea Football Club",
+  "popularName": "Chelsea",
+  "shortName": "CHE",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#034694",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stamford Bridge",
+   "capacity": 40343
+  },
+  "reputation": 89,
+  "model": "saf",
+  "fanBaseThousands": 4500,
+  "rivals": [
+   "arsenal",
+   "tottenham"
+  ],
+  "nickname": "Blues",
+  "league": "eng-premier"
+ },
+ {
+  "id": "manchester-united",
+  "name": "Manchester United Football Club",
+  "popularName": "Man United",
+  "shortName": "MUN",
+  "city": "Manchester",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#DA291C",
+   "secondary": "#FBE122"
+  },
+  "stadium": {
+   "name": "Old Trafford",
+   "capacity": 74310
+  },
+  "reputation": 88,
+  "model": "saf",
+  "fanBaseThousands": 7000,
+  "rivals": [
+   "manchester-city",
+   "liverpool",
+   "leeds"
+  ],
+  "nickname": "Red Devils",
+  "league": "eng-premier"
+ },
+ {
+  "id": "tottenham",
+  "name": "Tottenham Hotspur Football Club",
+  "popularName": "Tottenham",
+  "shortName": "TOT",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#132257"
+  },
+  "stadium": {
+   "name": "Tottenham Hotspur Stadium",
+   "capacity": 62850
+  },
+  "reputation": 86,
+  "model": "saf",
+  "fanBaseThousands": 3500,
+  "rivals": [
+   "arsenal",
+   "chelsea"
+  ],
+  "nickname": "Spurs",
+  "league": "eng-premier"
+ },
+ {
+  "id": "newcastle",
+  "name": "Newcastle United Football Club",
+  "popularName": "Newcastle",
+  "shortName": "NEW",
+  "city": "Newcastle upon Tyne",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#241F20",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "St James' Park",
+   "capacity": 52305
+  },
+  "reputation": 85,
+  "model": "saf",
+  "fanBaseThousands": 2500,
+  "rivals": [
+   "sunderland"
+  ],
+  "nickname": "Magpies",
+  "league": "eng-premier"
+ },
+ {
+  "id": "aston-villa",
+  "name": "Aston Villa Football Club",
+  "popularName": "Aston Villa",
+  "shortName": "AVL",
+  "city": "Birmingham",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#670E36",
+   "secondary": "#95BFE5"
+  },
+  "stadium": {
+   "name": "Villa Park",
+   "capacity": 42640
+  },
+  "reputation": 83,
+  "model": "saf",
+  "fanBaseThousands": 1800,
+  "rivals": [
+   "birmingham"
+  ],
+  "nickname": "Villans",
+  "league": "eng-premier"
+ },
+ {
+  "id": "brighton",
+  "name": "Brighton & Hove Albion Football Club",
+  "popularName": "Brighton",
+  "shortName": "BHA",
+  "city": "Brighton",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#0057B8",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Amex Stadium",
+   "capacity": 31876
+  },
+  "reputation": 79,
+  "model": "saf",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "crystal-palace"
+  ],
+  "nickname": "Seagulls",
+  "league": "eng-premier"
+ },
+ {
+  "id": "west-ham",
+  "name": "West Ham United Football Club",
+  "popularName": "West Ham",
+  "shortName": "WHU",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#7A263A",
+   "secondary": "#1BB1E7"
+  },
+  "stadium": {
+   "name": "London Stadium",
+   "capacity": 62500
+  },
+  "reputation": 79,
+  "model": "saf",
+  "fanBaseThousands": 1800,
+  "rivals": [
+   "millwall",
+   "tottenham"
+  ],
+  "nickname": "Hammers",
+  "league": "eng-premier"
+ },
+ {
+  "id": "nottingham-forest",
+  "name": "Nottingham Forest Football Club",
+  "popularName": "Nottm Forest",
+  "shortName": "NFO",
+  "city": "Nottingham",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#DD0000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "City Ground",
+   "capacity": 30404
+  },
+  "reputation": 78,
+  "model": "saf",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "derby"
+  ],
+  "nickname": "Tricky Trees",
+  "league": "eng-premier"
+ },
+ {
+  "id": "crystal-palace",
+  "name": "Crystal Palace Football Club",
+  "popularName": "Crystal Palace",
+  "shortName": "CRY",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#1B458F",
+   "secondary": "#C4122E"
+  },
+  "stadium": {
+   "name": "Selhurst Park",
+   "capacity": 25486
+  },
+  "reputation": 78,
+  "model": "saf",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "brighton"
+  ],
+  "nickname": "Eagles",
+  "league": "eng-premier"
+ },
+ {
+  "id": "bournemouth",
+  "name": "AFC Bournemouth",
+  "popularName": "Bournemouth",
+  "shortName": "BOU",
+  "city": "Bournemouth",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#DA291C",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Vitality Stadium",
+   "capacity": 11307
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "southampton"
+  ],
+  "nickname": "Cherries",
+  "league": "eng-premier"
+ },
+ {
+  "id": "fulham",
+  "name": "Fulham Football Club",
+  "popularName": "Fulham",
+  "shortName": "FUL",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Craven Cottage",
+   "capacity": 29600
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "chelsea"
+  ],
+  "nickname": "Cottagers",
+  "league": "eng-premier"
+ },
+ {
+  "id": "brentford",
+  "name": "Brentford Football Club",
+  "popularName": "Brentford",
+  "shortName": "BRE",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Gtech Community Stadium",
+   "capacity": 17250
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "queens-park-rangers",
+   "fulham"
+  ],
+  "nickname": "Bees",
+  "league": "eng-premier"
+ },
+ {
+  "id": "everton",
+  "name": "Everton Football Club",
+  "popularName": "Everton",
+  "shortName": "EVE",
+  "city": "Liverpool",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#003399",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Hill Dickinson Stadium",
+   "capacity": 52888
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 1800,
+  "rivals": [
+   "liverpool"
+  ],
+  "nickname": "Toffees",
+  "league": "eng-premier"
+ },
+ {
+  "id": "wolves",
+  "name": "Wolverhampton Wanderers Football Club",
+  "popularName": "Wolves",
+  "shortName": "WOL",
+  "city": "Wolverhampton",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FDB913",
+   "secondary": "#231F20"
+  },
+  "stadium": {
+   "name": "Molineux",
+   "capacity": 31750
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "west-brom"
+  ],
+  "nickname": "Wolves",
+  "league": "eng-premier"
+ },
+ {
+  "id": "leeds",
+  "name": "Leeds United Football Club",
+  "popularName": "Leeds",
+  "shortName": "LEE",
+  "city": "Leeds",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#1D428A"
+  },
+  "stadium": {
+   "name": "Elland Road",
+   "capacity": 37645
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "manchester-united"
+  ],
+  "nickname": "Whites",
+  "league": "eng-premier"
+ },
+ {
+  "id": "sunderland",
+  "name": "Sunderland Association Football Club",
+  "popularName": "Sunderland",
+  "shortName": "SUN",
+  "city": "Sunderland",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#EB172B",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadium of Light",
+   "capacity": 49000
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "newcastle"
+  ],
+  "nickname": "Black Cats",
+  "league": "eng-premier"
+ },
+ {
+  "id": "burnley",
+  "name": "Burnley Football Club",
+  "popularName": "Burnley",
+  "shortName": "BUR",
+  "city": "Burnley",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#6C1D45",
+   "secondary": "#99D6EA"
+  },
+  "stadium": {
+   "name": "Turf Moor",
+   "capacity": 21944
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "blackburn"
+  ],
+  "nickname": "Clarets",
+  "league": "eng-premier"
+ },
+ {
+  "id": "leicester",
+  "name": "Leicester City Football Club",
+  "popularName": "Leicester",
+  "shortName": "LEI",
+  "city": "Leicester",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#003090",
+   "secondary": "#FDBE11"
+  },
+  "stadium": {
+   "name": "King Power Stadium",
+   "capacity": 32259
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "nottingham-forest",
+   "coventry"
+  ],
+  "nickname": "Foxes",
+  "league": "eng-championship"
+ },
+ {
+  "id": "southampton",
+  "name": "Southampton Football Club",
+  "popularName": "Southampton",
+  "shortName": "SOU",
+  "city": "Southampton",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#D71920",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "St Mary's Stadium",
+   "capacity": 32384
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "portsmouth",
+   "bournemouth"
+  ],
+  "nickname": "Saints",
+  "league": "eng-championship"
+ },
+ {
+  "id": "ipswich",
+  "name": "Ipswich Town Football Club",
+  "popularName": "Ipswich",
+  "shortName": "IPS",
+  "city": "Ipswich",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#0044A9",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Portman Road",
+   "capacity": 30056
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "norwich"
+  ],
+  "nickname": "Tractor Boys",
+  "league": "eng-championship"
+ },
+ {
+  "id": "sheffield-united",
+  "name": "Sheffield United Football Club",
+  "popularName": "Sheffield Utd",
+  "shortName": "SHU",
+  "city": "Sheffield",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#EE2737",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Bramall Lane",
+   "capacity": 32050
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "sheffield-wednesday"
+  ],
+  "nickname": "Blades",
+  "league": "eng-championship"
+ },
+ {
+  "id": "west-brom",
+  "name": "West Bromwich Albion Football Club",
+  "popularName": "West Brom",
+  "shortName": "WBA",
+  "city": "West Bromwich",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#122F67",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "The Hawthorns",
+   "capacity": 26850
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "wolves",
+   "aston-villa"
+  ],
+  "nickname": "Baggies",
+  "league": "eng-championship"
+ },
+ {
+  "id": "middlesbrough",
+  "name": "Middlesbrough Football Club",
+  "popularName": "Middlesbrough",
+  "shortName": "MID",
+  "city": "Middlesbrough",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#E11B22",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Riverside Stadium",
+   "capacity": 34742
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "sunderland",
+   "newcastle"
+  ],
+  "nickname": "Boro",
+  "league": "eng-championship"
+ },
+ {
+  "id": "norwich",
+  "name": "Norwich City Football Club",
+  "popularName": "Norwich",
+  "shortName": "NOR",
+  "city": "Norwich",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFF200",
+   "secondary": "#00A650"
+  },
+  "stadium": {
+   "name": "Carrow Road",
+   "capacity": 27359
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "ipswich"
+  ],
+  "nickname": "Canaries",
+  "league": "eng-championship"
+ },
+ {
+  "id": "watford",
+  "name": "Watford Football Club",
+  "popularName": "Watford",
+  "shortName": "WAT",
+  "city": "Watford",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FBEE23",
+   "secondary": "#ED2127"
+  },
+  "stadium": {
+   "name": "Vicarage Road",
+   "capacity": 22200
+  },
+  "reputation": 65,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Hornets",
+  "league": "eng-championship"
+ },
+ {
+  "id": "coventry",
+  "name": "Coventry City Football Club",
+  "popularName": "Coventry",
+  "shortName": "COV",
+  "city": "Coventry",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#59CBE8",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Coventry Building Society Arena",
+   "capacity": 32609
+  },
+  "reputation": 65,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "leicester"
+  ],
+  "nickname": "Sky Blues",
+  "league": "eng-championship"
+ },
+ {
+  "id": "stoke",
+  "name": "Stoke City Football Club",
+  "popularName": "Stoke",
+  "shortName": "STK",
+  "city": "Stoke-on-Trent",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#E03A3E",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "bet365 Stadium",
+   "capacity": 30089
+  },
+  "reputation": 64,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Potters",
+  "league": "eng-championship"
+ },
+ {
+  "id": "swansea",
+  "name": "Swansea City Association Football Club",
+  "popularName": "Swansea",
+  "shortName": "SWA",
+  "city": "Swansea",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Swansea.com Stadium",
+   "capacity": 21088
+  },
+  "reputation": 64,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Swans",
+  "league": "eng-championship"
+ },
+ {
+  "id": "birmingham",
+  "name": "Birmingham City Football Club",
+  "popularName": "Birmingham",
+  "shortName": "BIR",
+  "city": "Birmingham",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#0000FF",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "St Andrew's",
+   "capacity": 29409
+  },
+  "reputation": 64,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "aston-villa"
+  ],
+  "nickname": "Blues",
+  "league": "eng-championship"
+ },
+ {
+  "id": "hull",
+  "name": "Hull City Association Football Club",
+  "popularName": "Hull",
+  "shortName": "HUL",
+  "city": "Hull",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#F5A12D",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "MKM Stadium",
+   "capacity": 25586
+  },
+  "reputation": 63,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Tigers",
+  "league": "eng-championship"
+ },
+ {
+  "id": "derby",
+  "name": "Derby County Football Club",
+  "popularName": "Derby",
+  "shortName": "DER",
+  "city": "Derby",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Pride Park",
+   "capacity": 32956
+  },
+  "reputation": 63,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "nottingham-forest"
+  ],
+  "nickname": "Rams",
+  "league": "eng-championship"
+ },
+ {
+  "id": "sheffield-wednesday",
+  "name": "Sheffield Wednesday Football Club",
+  "popularName": "Sheffield Wed",
+  "shortName": "SHW",
+  "city": "Sheffield",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#0E00F7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Hillsborough",
+   "capacity": 39732
+  },
+  "reputation": 62,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "sheffield-united"
+  ],
+  "nickname": "Owls",
+  "league": "eng-championship"
+ },
+ {
+  "id": "wrexham",
+  "name": "Wrexham Association Football Club",
+  "popularName": "Wrexham",
+  "shortName": "WRE",
+  "city": "Wrexham",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#D7182A",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Racecourse Ground",
+   "capacity": 13341
+  },
+  "reputation": 62,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Red Dragons",
+  "league": "eng-championship"
+ },
+ {
+  "id": "blackburn",
+  "name": "Blackburn Rovers Football Club",
+  "popularName": "Blackburn",
+  "shortName": "BLB",
+  "city": "Blackburn",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#009EE0",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Ewood Park",
+   "capacity": 31367
+  },
+  "reputation": 62,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "burnley"
+  ],
+  "nickname": "Rovers",
+  "league": "eng-championship"
+ },
+ {
+  "id": "bristol-city",
+  "name": "Bristol City Football Club",
+  "popularName": "Bristol City",
+  "shortName": "BRC",
+  "city": "Bristol",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#E21A23",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Ashton Gate",
+   "capacity": 27000
+  },
+  "reputation": 62,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Robins",
+  "league": "eng-championship"
+ },
+ {
+  "id": "queens-park-rangers",
+  "name": "Queens Park Rangers Football Club",
+  "popularName": "QPR",
+  "shortName": "QPR",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#1D5BA4",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Loftus Road",
+   "capacity": 18439
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "brentford",
+   "fulham"
+  ],
+  "nickname": "Hoops",
+  "league": "eng-championship"
+ },
+ {
+  "id": "millwall",
+  "name": "Millwall Football Club",
+  "popularName": "Millwall",
+  "shortName": "MIL",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#001D5E",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "The Den",
+   "capacity": 20146
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "west-ham"
+  ],
+  "nickname": "Lions",
+  "league": "eng-championship"
+ },
+ {
+  "id": "preston",
+  "name": "Preston North End Football Club",
+  "popularName": "Preston",
+  "shortName": "PNE",
+  "city": "Preston",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#001A3D"
+  },
+  "stadium": {
+   "name": "Deepdale",
+   "capacity": 23404
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "blackburn"
+  ],
+  "nickname": "Lilywhites",
+  "league": "eng-championship"
+ },
+ {
+  "id": "portsmouth",
+  "name": "Portsmouth Football Club",
+  "popularName": "Portsmouth",
+  "shortName": "POR",
+  "city": "Portsmouth",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#001489",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Fratton Park",
+   "capacity": 20867
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "southampton"
+  ],
+  "nickname": "Pompey",
+  "league": "eng-championship"
+ },
+ {
+  "id": "charlton",
+  "name": "Charlton Athletic Football Club",
+  "popularName": "Charlton",
+  "shortName": "CHA",
+  "city": "London",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#D4021D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "The Valley",
+   "capacity": 27111
+  },
+  "reputation": 59,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "millwall"
+  ],
+  "nickname": "Addicks",
+  "league": "eng-championship"
+ },
+ {
+  "id": "oxford-united",
+  "name": "Oxford United Football Club",
+  "popularName": "Oxford United",
+  "shortName": "OXF",
+  "city": "Oxford",
+  "nation": "ENG",
+  "colors": {
+   "primary": "#FFF200",
+   "secondary": "#00205B"
+  },
+  "stadium": {
+   "name": "Kassam Stadium",
+   "capacity": 12500
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "U's",
+  "league": "eng-championship"
+ }
+]

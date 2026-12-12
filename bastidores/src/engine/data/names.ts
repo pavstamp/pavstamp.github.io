@@ -2,6 +2,8 @@
  * Bancos de nomes para o gerador de jogadores fictícios (Fases 0 a 4).
  * Combinações aleatórias de nomes e sobrenomes comuns, sem pessoas reais.
  */
+import type { Rng } from '../core/rng';
+
 export interface NamePool {
   readonly first: readonly string[];
   readonly last: readonly string[];
@@ -44,6 +46,62 @@ export const NAME_POOLS: Readonly<Record<string, NamePool>> = {
     first: ['Blas', 'Celso', 'Derlis', 'Fabián', 'Gustavo', 'Miguel', 'Óscar', 'Ramón'],
     last: ['Alonso', 'Báez', 'Cáceres', 'Galeano', 'Gómez', 'Ortiz', 'Riveros', 'Villalba'],
   },
+  POR: {
+    first: ['Afonso', 'Bernardo', 'Diogo', 'Duarte', 'Francisco', 'Gonçalo', 'Henrique', 'Martim', 'Nuno', 'Rafael', 'Rodrigo', 'Rui', 'Tiago', 'Tomás', 'Vasco'],
+    last: ['Almeida', 'Carvalho', 'Correia', 'Costa', 'Fonseca', 'Lopes', 'Marques', 'Matos', 'Mendes', 'Moreira', 'Neves', 'Pinto', 'Rocha', 'Sequeira', 'Tavares'],
+  },
+  ENG: {
+    first: ['Aaron', 'Adam', 'Alfie', 'Ben', 'Callum', 'Charlie', 'Connor', 'Dan', 'Elliot', 'Freddie', 'George', 'Harry', 'Jack', 'Jacob', 'Jake', 'James', 'Joe', 'Jordan', 'Kyle', 'Lewis', 'Liam', 'Luke', 'Max', 'Nathan', 'Oliver', 'Reece', 'Ryan', 'Sam', 'Tom', 'Tyler'],
+    last: ['Allen', 'Baker', 'Bennett', 'Brooks', 'Carter', 'Clarke', 'Cole', 'Cooper', 'Davies', 'Edwards', 'Evans', 'Fletcher', 'Graham', 'Green', 'Hall', 'Harris', 'Hughes', 'Jackson', 'Johnson', 'King', 'Lewis', 'Mason', 'Mitchell', 'Parker', 'Phillips', 'Robinson', 'Shaw', 'Taylor', 'Turner', 'Walker', 'Ward', 'White', 'Wood', 'Wright', 'Young'],
+  },
+  ESP: {
+    first: ['Adrián', 'Álvaro', 'Borja', 'Carlos', 'Dani', 'David', 'Diego', 'Fran', 'Hugo', 'Iker', 'Javi', 'Jorge', 'Marcos', 'Mario', 'Miguel', 'Pablo', 'Raúl', 'Sergio', 'Unai', 'Víctor'],
+    last: ['Blanco', 'Castro', 'Delgado', 'Díaz', 'Fernández', 'García', 'Gil', 'González', 'Hernández', 'Iglesias', 'Jiménez', 'López', 'Martín', 'Molina', 'Moreno', 'Navarro', 'Ortega', 'Pérez', 'Ramos', 'Rubio', 'Ruiz', 'Sánchez', 'Serrano', 'Torres', 'Vidal'],
+  },
+  ITA: {
+    first: ['Alessandro', 'Andrea', 'Antonio', 'Davide', 'Edoardo', 'Federico', 'Filippo', 'Francesco', 'Gabriele', 'Giacomo', 'Giorgio', 'Lorenzo', 'Luca', 'Marco', 'Matteo', 'Nicolò', 'Pietro', 'Riccardo', 'Simone', 'Tommaso'],
+    last: ['Barbieri', 'Bianchi', 'Bruno', 'Caruso', 'Colombo', 'Conti', 'Costa', 'De Luca', 'Esposito', 'Ferrari', 'Fontana', 'Galli', 'Gallo', 'Greco', 'Lombardi', 'Mancini', 'Marino', 'Moretti', 'Ricci', 'Rinaldi', 'Romano', 'Russo', 'Santoro', 'Villa'],
+  },
+  GER: {
+    first: ['Ben', 'David', 'Elias', 'Felix', 'Finn', 'Florian', 'Jan', 'Jonas', 'Julian', 'Kevin', 'Leon', 'Lukas', 'Marcel', 'Max', 'Moritz', 'Niklas', 'Noah', 'Paul', 'Philipp', 'Tim', 'Tobias'],
+    last: ['Becker', 'Braun', 'Fischer', 'Hartmann', 'Hoffmann', 'Keller', 'Klein', 'Koch', 'Krüger', 'Lange', 'Meyer', 'Müller', 'Neumann', 'Richter', 'Schmidt', 'Schneider', 'Schulz', 'Schwarz', 'Wagner', 'Weber', 'Werner', 'Wolf', 'Zimmermann'],
+  },
+  FRA: {
+    first: ['Adrien', 'Antoine', 'Arthur', 'Benjamin', 'Clément', 'Enzo', 'Florian', 'Hugo', 'Jules', 'Kylian', 'Louis', 'Lucas', 'Mathis', 'Maxime', 'Nathan', 'Nicolas', 'Quentin', 'Raphaël', 'Romain', 'Théo', 'Thomas', 'Yanis'],
+    last: ['Bernard', 'Bonnet', 'Dubois', 'Durand', 'Fontaine', 'Fournier', 'Garnier', 'Girard', 'Lambert', 'Laurent', 'Lefebvre', 'Leroy', 'Martin', 'Mercier', 'Michel', 'Moreau', 'Petit', 'Richard', 'Robert', 'Roux', 'Simon', 'Thomas', 'Vincent'],
+  },
+  NED: {
+    first: ['Bram', 'Daan', 'Jesse', 'Joey', 'Lars', 'Luuk', 'Milan', 'Ruben', 'Sem', 'Stijn', 'Thijs', 'Tim'],
+    last: ['Bakker', 'de Boer', 'de Jong', 'de Vries', 'Dekker', 'Janssen', 'Jansen', 'Meijer', 'Mulder', 'Smit', 'Visser', 'van Dijk', 'van Leeuwen'],
+  },
+  BEL: {
+    first: ['Arne', 'Bram', 'Dries', 'Jens', 'Kobe', 'Lander', 'Maxim', 'Noah', 'Robbe', 'Senne', 'Thibault', 'Wout'],
+    last: ['Claes', 'Dubois', 'Goossens', 'Jacobs', 'Lambert', 'Maes', 'Mertens', 'Peeters', 'Wouters', 'Willems'],
+  },
+  CRO: {
+    first: ['Ante', 'Ivan', 'Josip', 'Luka', 'Marko', 'Mateo', 'Nikola', 'Petar', 'Tomislav'],
+    last: ['Babić', 'Horvat', 'Jurić', 'Knežević', 'Kovačević', 'Marić', 'Novak', 'Perić', 'Vuković'],
+  },
+  DEN: {
+    first: ['Anders', 'Emil', 'Jonas', 'Kasper', 'Magnus', 'Mikkel', 'Oliver', 'Rasmus', 'Victor'],
+    last: ['Andersen', 'Christensen', 'Hansen', 'Jensen', 'Larsen', 'Madsen', 'Nielsen', 'Pedersen', 'Sørensen'],
+  },
+  SEN: {
+    first: ['Abdou', 'Cheikh', 'Ibrahima', 'Ismaïla', 'Mamadou', 'Moussa', 'Ousmane', 'Pape', 'Saliou'],
+    last: ['Ba', 'Cissé', 'Diallo', 'Diatta', 'Diop', 'Faye', 'Gueye', 'Ndiaye', 'Sarr', 'Sow'],
+  },
+  CIV: {
+    first: ['Franck', 'Ibrahim', 'Jean-Philippe', 'Lassina', 'Maxwel', 'Odilon', 'Serge', 'Wilfried', 'Yao'],
+    last: ['Bamba', 'Coulibaly', 'Kamara', 'Koné', 'Kouassi', 'Kouadio', 'Touré', 'Traoré', 'Yao'],
+  },
+  MAR: {
+    first: ['Achraf', 'Amine', 'Anass', 'Hakim', 'Ilias', 'Karim', 'Mehdi', 'Sofiane', 'Youssef'],
+    last: ['Alaoui', 'Amrani', 'Benali', 'Bennani', 'El Idrissi', 'El Khannouss', 'Hamdi', 'Tazi', 'Ziani'],
+  },
+  NGA: {
+    first: ['Ademola', 'Chidi', 'Emeka', 'Kelechi', 'Obinna', 'Samuel', 'Tobi', 'Victor', 'Wilfred'],
+    last: ['Adeyemi', 'Balogun', 'Eze', 'Nwankwo', 'Okafor', 'Okonkwo', 'Onuachu', 'Osei', 'Uche'],
+  },
 };
 
 /** Peso de cada nacionalidade nos elencos do Brasil. */
@@ -54,6 +112,46 @@ export const BRA_SQUAD_NATIONALITIES: readonly (readonly [string, number])[] = [
   ['COL', 3],
   ['PAR', 2],
 ];
+
+type Weights = readonly (readonly [string, number])[];
+
+/**
+ * Peso de cada nacionalidade nos elencos por país da liga (Fase 5). O Brasil
+ * usa `BRA_SQUAD_NATIONALITIES`, para não mudar os mundos já criados.
+ */
+export const SQUAD_NATIONALITIES: Readonly<Record<string, Weights>> = {
+  BRA: BRA_SQUAD_NATIONALITIES,
+  ENG: [['ENG', 40], ['FRA', 7], ['ESP', 5], ['POR', 5], ['BRA', 6], ['NED', 5], ['BEL', 4], ['GER', 3], ['DEN', 3], ['SEN', 3], ['CIV', 3], ['NGA', 4], ['ARG', 3], ['CRO', 2], ['MAR', 3], ['ITA', 2], ['COL', 2]],
+  ESP: [['ESP', 62], ['FRA', 5], ['ARG', 6], ['BRA', 5], ['URU', 3], ['POR', 3], ['MAR', 4], ['SEN', 2], ['COL', 3], ['NED', 2], ['ITA', 2], ['CIV', 2], ['NGA', 1]],
+  ITA: [['ITA', 50], ['FRA', 5], ['ESP', 4], ['ARG', 6], ['BRA', 6], ['NED', 3], ['BEL', 3], ['CRO', 4], ['DEN', 3], ['SEN', 3], ['NGA', 3], ['POR', 3], ['URU', 3], ['MAR', 2], ['COL', 2]],
+  GER: [['GER', 55], ['FRA', 6], ['NED', 5], ['BEL', 3], ['DEN', 4], ['CRO', 4], ['ESP', 3], ['BRA', 3], ['CIV', 3], ['SEN', 2], ['NGA', 3], ['MAR', 3], ['ITA', 2], ['POR', 2], ['ENG', 2]],
+  FRA: [['FRA', 60], ['SEN', 6], ['CIV', 6], ['MAR', 5], ['BEL', 3], ['BRA', 4], ['POR', 3], ['ESP', 2], ['NGA', 3], ['NED', 2], ['ITA', 2], ['ARG', 2], ['DEN', 2]],
+};
+
+/** Técnicos, funcionários e agentes: maioria do país, o resto de vizinhos. */
+export const STAFF_NATIONALITIES: Readonly<Record<string, readonly string[]>> = {
+  ENG: ['ENG', 'ENG', 'ENG', 'ESP', 'POR', 'GER', 'NED', 'ITA'],
+  ESP: ['ESP', 'ESP', 'ESP', 'ESP', 'ARG', 'POR', 'ITA'],
+  ITA: ['ITA', 'ITA', 'ITA', 'ITA', 'ARG', 'POR', 'ESP'],
+  GER: ['GER', 'GER', 'GER', 'GER', 'NED', 'DEN', 'BEL'],
+  FRA: ['FRA', 'FRA', 'FRA', 'FRA', 'BEL', 'POR', 'ESP'],
+};
+
+/** Países com ligas jogáveis no mundo real, para gente sem clube (livres, agentes). */
+export const PLAYABLE_NATIONS = ['BRA', 'ENG', 'ESP', 'ITA', 'GER', 'FRA'] as const;
+
+/**
+ * Nacionalidade e banco de nomes de uma pessoa ligada a um país. Sem país ou
+ * no Brasil, o sorteio é o mesmo das Fases 1 a 4 (os mundos antigos não mudam).
+ */
+export function personOrigin(rng: Rng, nation: string | undefined, homeShare: number): { nationality: string; pool: NamePool } {
+  if (!nation || nation === 'BRA') {
+    const nationality = rng.chance(homeShare) ? 'BRA' : rng.pick(['ARG', 'URU', 'POR'] as const);
+    return { nationality, pool: NAME_POOLS[nationality === 'POR' ? 'BRA' : nationality] ?? (NAME_POOLS['BRA'] as NamePool) };
+  }
+  const nationality = rng.pick(STAFF_NATIONALITIES[nation] ?? [nation]);
+  return { nationality, pool: NAME_POOLS[nationality] ?? (NAME_POOLS['BRA'] as NamePool) };
+}
 
 /** Marcas fictícias de patrocinadores (dados do mundo, não texto de interface). */
 export const SPONSOR_BRANDS: readonly string[] = [

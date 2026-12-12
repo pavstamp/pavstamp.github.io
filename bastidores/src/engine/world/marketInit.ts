@@ -1,6 +1,7 @@
 import { cents } from '../core/money';
 import { Rng } from '../core/rng';
 import { generateFreeAgents } from '../people/generate';
+import { PLAYABLE_NATIONS } from '../data/names';
 import type { MarketState, Player, WorldState } from '../state/world';
 
 export const FREE_AGENT_COUNT = 60;
@@ -28,7 +29,8 @@ export function initMarket(world: WorldState): void {
   }
   let seq = Object.keys(world.players).reduce((max, id) => Math.max(max, Number(id.slice(1)) || 0), 0);
   const rng = Rng.fromSeed(`${world.seed}:free-agents`);
-  for (const p of generateFreeAgents(rng, world.date, () => `p${++seq}`, FREE_AGENT_COUNT)) world.players[p.id] = p;
+  const real = (world as { dataset?: string }).dataset === 'real';
+  for (const p of generateFreeAgents(rng, world.date, () => `p${++seq}`, FREE_AGENT_COUNT * (real ? 3 : 1), real ? PLAYABLE_NATIONS : undefined)) world.players[p.id] = p;
   for (const p of Object.values(world.players) as Player[]) {
     p.loan ??= null;
     p.sellOn ??= null;

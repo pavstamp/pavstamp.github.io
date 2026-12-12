@@ -44,6 +44,8 @@ export interface MarketHost {
   readonly rng: Rng;
   readonly calendar: CalendarTemplate | undefined;
   squadOf(clubId: string): readonly Player[];
+  /** Jogadores do clube emprestados a outros (índice do motor). */
+  loanedOutOf(clubId: string): readonly Player[];
   reindex(): void;
   /** Agentes e funcionários (Fase 3): interesse, comissão e scouting. */
   readonly people: {
@@ -92,7 +94,7 @@ export class MarketService {
       if (!p.contract) continue;
       total += p.loan ? Math.round((p.contract.wageWeekly * p.loan.wageSharePct) / 100) : p.contract.wageWeekly;
     }
-    for (const p of Object.values(this.world.players)) {
+    for (const p of this.host.loanedOutOf(clubId)) {
       if (p.loan?.parentClubId === clubId && p.contract) total += Math.round((p.contract.wageWeekly * (100 - p.loan.wageSharePct)) / 100);
     }
     return cents(total);

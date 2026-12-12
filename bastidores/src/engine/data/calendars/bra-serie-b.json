@@ -1,0 +1,26 @@
+{
+  "id": "bra-serie-b",
+  "firstRoundOnOrAfter": "04-03",
+  "midweekRoundWeeks": [
+    4,
+    9,
+    14,
+    18,
+    22,
+    28
+  ],
+  "breakWeeks": [
+    10,
+    24
+  ],
+  "transferWindows": [
+    {
+      "from": "01-01",
+      "to": "03-07"
+    },
+    {
+      "from": "07-01",
+      "to": "07-31"
+    }
+  ]
+}

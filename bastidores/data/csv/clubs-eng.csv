@@ -1,0 +1,45 @@
+id,name,popularName,shortName,nickname,city,state,primary,secondary,stadium,capacity,reputation,model,fans,league,rivals
+manchester-city,Manchester City Football Club,Man City,MCI,Citizens,Manchester,,#6CABDD,#1C2C5B,Etihad Stadium,53400,93,saf,3500,eng-premier,manchester-united
+liverpool,Liverpool Football Club,Liverpool,LIV,Reds,Liverpool,,#C8102E,#00B2A9,Anfield,61276,93,saf,6000,eng-premier,everton;manchester-united
+arsenal,Arsenal Football Club,Arsenal,ARS,Gunners,London,,#EF0107,#FFFFFF,Emirates Stadium,60704,92,saf,5000,eng-premier,tottenham;chelsea
+chelsea,Chelsea Football Club,Chelsea,CHE,Blues,London,,#034694,#FFFFFF,Stamford Bridge,40343,89,saf,4500,eng-premier,arsenal;tottenham
+manchester-united,Manchester United Football Club,Man United,MUN,Red Devils,Manchester,,#DA291C,#FBE122,Old Trafford,74310,88,saf,7000,eng-premier,manchester-city;liverpool;leeds
+tottenham,Tottenham Hotspur Football Club,Tottenham,TOT,Spurs,London,,#FFFFFF,#132257,Tottenham Hotspur Stadium,62850,86,saf,3500,eng-premier,arsenal;chelsea
+newcastle,Newcastle United Football Club,Newcastle,NEW,Magpies,Newcastle upon Tyne,,#241F20,#FFFFFF,St James' Park,52305,85,saf,2500,eng-premier,sunderland
+aston-villa,Aston Villa Football Club,Aston Villa,AVL,Villans,Birmingham,,#670E36,#95BFE5,Villa Park,42640,83,saf,1800,eng-premier,birmingham
+brighton,Brighton & Hove Albion Football Club,Brighton,BHA,Seagulls,Brighton,,#0057B8,#FFFFFF,Amex Stadium,31876,79,saf,800,eng-premier,crystal-palace
+west-ham,West Ham United Football Club,West Ham,WHU,Hammers,London,,#7A263A,#1BB1E7,London Stadium,62500,79,saf,1800,eng-premier,millwall;tottenham
+nottingham-forest,Nottingham Forest Football Club,Nottm Forest,NFO,Tricky Trees,Nottingham,,#DD0000,#FFFFFF,City Ground,30404,78,saf,900,eng-premier,derby
+crystal-palace,Crystal Palace Football Club,Crystal Palace,CRY,Eagles,London,,#1B458F,#C4122E,Selhurst Park,25486,78,saf,800,eng-premier,brighton
+bournemouth,AFC Bournemouth,Bournemouth,BOU,Cherries,Bournemouth,,#DA291C,#000000,Vitality Stadium,11307,77,saf,300,eng-premier,southampton
+fulham,Fulham Football Club,Fulham,FUL,Cottagers,London,,#FFFFFF,#000000,Craven Cottage,29600,77,saf,600,eng-premier,chelsea
+brentford,Brentford Football Club,Brentford,BRE,Bees,London,,#E30613,#FFFFFF,Gtech Community Stadium,17250,77,saf,400,eng-premier,queens-park-rangers;fulham
+everton,Everton Football Club,Everton,EVE,Toffees,Liverpool,,#003399,#FFFFFF,Hill Dickinson Stadium,52888,77,saf,1800,eng-premier,liverpool
+wolves,Wolverhampton Wanderers Football Club,Wolves,WOL,Wolves,Wolverhampton,,#FDB913,#231F20,Molineux,31750,76,saf,900,eng-premier,west-brom
+leeds,Leeds United Football Club,Leeds,LEE,Whites,Leeds,,#FFFFFF,#1D428A,Elland Road,37645,74,saf,1500,eng-premier,manchester-united
+sunderland,Sunderland Association Football Club,Sunderland,SUN,Black Cats,Sunderland,,#EB172B,#FFFFFF,Stadium of Light,49000,72,saf,1200,eng-premier,newcastle
+burnley,Burnley Football Club,Burnley,BUR,Clarets,Burnley,,#6C1D45,#99D6EA,Turf Moor,21944,72,saf,400,eng-premier,blackburn
+leicester,Leicester City Football Club,Leicester,LEI,Foxes,Leicester,,#003090,#FDBE11,King Power Stadium,32259,72,saf,900,eng-championship,nottingham-forest;coventry
+southampton,Southampton Football Club,Southampton,SOU,Saints,Southampton,,#D71920,#FFFFFF,St Mary's Stadium,32384,72,saf,800,eng-championship,portsmouth;bournemouth
+ipswich,Ipswich Town Football Club,Ipswich,IPS,Tractor Boys,Ipswich,,#0044A9,#FFFFFF,Portman Road,30056,70,saf,500,eng-championship,norwich
+sheffield-united,Sheffield United Football Club,Sheffield Utd,SHU,Blades,Sheffield,,#EE2737,#000000,Bramall Lane,32050,68,saf,700,eng-championship,sheffield-wednesday
+west-brom,West Bromwich Albion Football Club,West Brom,WBA,Baggies,West Bromwich,,#122F67,#FFFFFF,The Hawthorns,26850,66,saf,600,eng-championship,wolves;aston-villa
+middlesbrough,Middlesbrough Football Club,Middlesbrough,MID,Boro,Middlesbrough,,#E11B22,#FFFFFF,Riverside Stadium,34742,66,saf,500,eng-championship,sunderland;newcastle
+norwich,Norwich City Football Club,Norwich,NOR,Canaries,Norwich,,#FFF200,#00A650,Carrow Road,27359,66,saf,500,eng-championship,ipswich
+watford,Watford Football Club,Watford,WAT,Hornets,Watford,,#FBEE23,#ED2127,Vicarage Road,22200,65,saf,400,eng-championship,
+coventry,Coventry City Football Club,Coventry,COV,Sky Blues,Coventry,,#59CBE8,#FFFFFF,Coventry Building Society Arena,32609,65,saf,500,eng-championship,leicester
+stoke,Stoke City Football Club,Stoke,STK,Potters,Stoke-on-Trent,,#E03A3E,#FFFFFF,bet365 Stadium,30089,64,saf,500,eng-championship,
+swansea,Swansea City Association Football Club,Swansea,SWA,Swans,Swansea,,#FFFFFF,#000000,Swansea.com Stadium,21088,64,saf,400,eng-championship,
+birmingham,Birmingham City Football Club,Birmingham,BIR,Blues,Birmingham,,#0000FF,#FFFFFF,St Andrew's,29409,64,saf,700,eng-championship,aston-villa
+hull,Hull City Association Football Club,Hull,HUL,Tigers,Hull,,#F5A12D,#000000,MKM Stadium,25586,63,saf,400,eng-championship,
+derby,Derby County Football Club,Derby,DER,Rams,Derby,,#FFFFFF,#000000,Pride Park,32956,63,saf,700,eng-championship,nottingham-forest
+sheffield-wednesday,Sheffield Wednesday Football Club,Sheffield Wed,SHW,Owls,Sheffield,,#0E00F7,#FFFFFF,Hillsborough,39732,62,saf,700,eng-championship,sheffield-united
+wrexham,Wrexham Association Football Club,Wrexham,WRE,Red Dragons,Wrexham,,#D7182A,#FFFFFF,Racecourse Ground,13341,62,saf,300,eng-championship,
+blackburn,Blackburn Rovers Football Club,Blackburn,BLB,Rovers,Blackburn,,#009EE0,#FFFFFF,Ewood Park,31367,62,saf,500,eng-championship,burnley
+bristol-city,Bristol City Football Club,Bristol City,BRC,Robins,Bristol,,#E21A23,#FFFFFF,Ashton Gate,27000,62,saf,400,eng-championship,
+queens-park-rangers,Queens Park Rangers Football Club,QPR,QPR,Hoops,London,,#1D5BA4,#FFFFFF,Loftus Road,18439,61,saf,400,eng-championship,brentford;fulham
+millwall,Millwall Football Club,Millwall,MIL,Lions,London,,#001D5E,#FFFFFF,The Den,20146,61,saf,400,eng-championship,west-ham
+preston,Preston North End Football Club,Preston,PNE,Lilywhites,Preston,,#FFFFFF,#001A3D,Deepdale,23404,61,saf,300,eng-championship,blackburn
+portsmouth,Portsmouth Football Club,Portsmouth,POR,Pompey,Portsmouth,,#001489,#FFFFFF,Fratton Park,20867,61,saf,500,eng-championship,southampton
+charlton,Charlton Athletic Football Club,Charlton,CHA,Addicks,London,,#D4021D,#FFFFFF,The Valley,27111,59,saf,400,eng-championship,millwall
+oxford-united,Oxford United Football Club,Oxford United,OXF,U's,Oxford,,#FFF200,#00205B,Kassam Stadium,12500,58,saf,200,eng-championship,

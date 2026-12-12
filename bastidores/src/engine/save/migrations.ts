@@ -60,12 +60,24 @@ export const migrateV4toV5: Migration = (raw) => {
   return world;
 };
 
+/**
+ * v5 → v6 (Fase 5): o mundo passa a dizer de qual banco de dados veio. Saves
+ * antigos são do mundo fictício, com carreira no Brasil.
+ */
+export const migrateV5toV6: Migration = (raw) => {
+  const world = raw as WorldState & { dataset?: string; region?: string };
+  world.dataset ??= 'fictional';
+  world.region ??= 'bra';
+  return world;
+};
+
 /** Registro de migrações: a chave N transforma um mundo da versão N na N+1. */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: migrateV1toV2,
   2: migrateV2toV3,
   3: migrateV3toV4,
   4: migrateV4toV5,
+  5: migrateV5toV6,
 };
 
 /** Abre um save cru: valida, aplica as migrações e devolve o envelope atual. */

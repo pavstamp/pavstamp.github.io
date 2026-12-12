@@ -1,0 +1,25 @@
+{
+  "id": "eng-premier",
+  "firstRoundOnOrAfter": "08-15",
+  "midweekRoundWeeks": [
+    15,
+    19,
+    22
+  ],
+  "breakWeeks": [
+    3,
+    8,
+    13,
+    30
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "bra-copa",
+  "firstRoundOnOrAfter": "02-18",
+  "midweekRoundWeeks": [],
+  "roundWeeks": [
+    1,
+    5,
+    14,
+    22,
+    30,
+    36
+  ],
+  "transferWindows": [
+    {
+      "from": "01-01",
+      "to": "03-07"
+    },
+    {
+      "from": "07-01",
+      "to": "07-31"
+    }
+  ]
+}

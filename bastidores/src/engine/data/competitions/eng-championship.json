@@ -1,0 +1,25 @@
+{
+  "id": "eng-championship",
+  "name": "Championship",
+  "shortName": "Champ.",
+  "nation": "ENG",
+  "type": "league",
+  "tier": 2,
+  "teams": 24,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "goalDifference",
+    "goalsFor",
+    "headToHead",
+    "wins"
+  ],
+  "promotion": 3,
+  "relegation": 3,
+  "calendarId": "eng-championship",
+  "simParamsId": "eur"
+}

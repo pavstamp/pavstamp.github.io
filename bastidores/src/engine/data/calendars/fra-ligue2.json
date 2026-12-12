@@ -1,0 +1,22 @@
+{
+  "id": "fra-ligue2",
+  "firstRoundOnOrAfter": "08-08",
+  "midweekRoundWeeks": [],
+  "breakWeeks": [
+    4,
+    9,
+    14,
+    19,
+    20
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

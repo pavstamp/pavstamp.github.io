@@ -1,0 +1,25 @@
+{
+  "id": "ita-serie-a",
+  "firstRoundOnOrAfter": "08-22",
+  "midweekRoundWeeks": [
+    10,
+    15,
+    19
+  ],
+  "breakWeeks": [
+    2,
+    7,
+    12,
+    30
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

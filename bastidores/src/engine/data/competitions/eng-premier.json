@@ -1,0 +1,25 @@
+{
+  "id": "eng-premier",
+  "name": "Premier League",
+  "shortName": "Premier",
+  "nation": "ENG",
+  "type": "league",
+  "tier": 1,
+  "teams": 20,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "goalDifference",
+    "goalsFor",
+    "headToHead",
+    "wins"
+  ],
+  "promotion": 0,
+  "relegation": 3,
+  "calendarId": "eng-premier",
+  "simParamsId": "eur"
+}

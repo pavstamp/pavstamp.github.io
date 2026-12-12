@@ -38,16 +38,16 @@ describe('host do motor (worker) com saves no IndexedDB', () => {
 
   it('nova carreira cria um save vazio na lista', async () => {
     const { host } = setup();
-    const created = await host.newCareer({ saveName: 'Minha carreira', startYear: 2027 });
+    const created = await host.newCareer({ saveName: 'Minha carreira', startYear: 2027, dataset: 'fictional' });
     expect(created).toMatchObject({ ok: true, value: { date: gameDate(2027, 1, 2), club: null } });
     const list = await host.listSaves();
     expect(list).toHaveLength(1);
-    expect(list[0]).toMatchObject({ id: 'save-1', name: 'Minha carreira', gameDate: gameDate(2027, 1, 2), formatVersion: 5 });
+    expect(list[0]).toMatchObject({ id: 'save-1', name: 'Minha carreira', gameDate: gameDate(2027, 1, 2), formatVersion: 6 });
   });
 
   it('salvar e recarregar mantém data e tempo jogado', async () => {
     const { host, tick } = setup();
-    await host.newCareer({ saveName: 'A', startYear: 2027 });
+    await host.newCareer({ saveName: 'A', startYear: 2027, dataset: 'fictional' });
     await host.command({ type: 'advanceDays', days: 10 });
     tick(60_000);
     const saved = await host.saveCareer();
@@ -61,7 +61,7 @@ describe('host do motor (worker) com saves no IndexedDB', () => {
 
   it('o mesmo save recarregado produz o mesmo futuro (semente no save)', async () => {
     const { host } = setup();
-    await host.newCareer({ saveName: 'A', startYear: 2027 });
+    await host.newCareer({ saveName: 'A', startYear: 2027, dataset: 'fictional' });
     await host.saveCareer();
     const a = await host.command({ type: 'advanceDays', days: 3 });
     await host.loadSave('save-1');
@@ -71,7 +71,7 @@ describe('host do motor (worker) com saves no IndexedDB', () => {
 
   it('excluir remove o save e encerra a sessão se for o atual', async () => {
     const { host } = setup();
-    await host.newCareer({ saveName: 'A', startYear: 2027 });
+    await host.newCareer({ saveName: 'A', startYear: 2027, dataset: 'fictional' });
     await host.deleteSave('save-1');
     expect(await host.listSaves()).toEqual([]);
     expect(await host.currentSaveId()).toBeNull();
@@ -80,9 +80,9 @@ describe('host do motor (worker) com saves no IndexedDB', () => {
 
   it('lista os saves do mais recente para o mais antigo', async () => {
     const { host, tick } = setup();
-    await host.newCareer({ saveName: 'Antigo', startYear: 2027 });
+    await host.newCareer({ saveName: 'Antigo', startYear: 2027, dataset: 'fictional' });
     tick(1_000);
-    await host.newCareer({ saveName: 'Novo', startYear: 2027 });
+    await host.newCareer({ saveName: 'Novo', startYear: 2027, dataset: 'fictional' });
     expect((await host.listSaves()).map((s) => s.name)).toEqual(['Novo', 'Antigo']);
   });
 });

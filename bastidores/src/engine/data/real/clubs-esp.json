@@ -1,0 +1,971 @@
+[
+ {
+  "id": "real-madrid",
+  "name": "Real Madrid Club de Fútbol",
+  "popularName": "Real Madrid",
+  "shortName": "RMA",
+  "city": "Madrid",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#FEBE10"
+  },
+  "stadium": {
+   "name": "Santiago Bernabéu",
+   "capacity": 83186
+  },
+  "reputation": 95,
+  "model": "association",
+  "fanBaseThousands": 9000,
+  "rivals": [
+   "barcelona",
+   "atletico-madrid"
+  ],
+  "nickname": "Merengues",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "barcelona",
+  "name": "Futbol Club Barcelona",
+  "popularName": "Barcelona",
+  "shortName": "BAR",
+  "city": "Barcelona",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#A50044",
+   "secondary": "#004D98"
+  },
+  "stadium": {
+   "name": "Spotify Camp Nou",
+   "capacity": 99354
+  },
+  "reputation": 93,
+  "model": "association",
+  "fanBaseThousands": 8000,
+  "rivals": [
+   "real-madrid",
+   "espanyol"
+  ],
+  "nickname": "Blaugrana",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "atletico-madrid",
+  "name": "Club Atlético de Madrid",
+  "popularName": "Atlético de Madrid",
+  "shortName": "ATM",
+  "city": "Madrid",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#CB3524",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Riyadh Air Metropolitano",
+   "capacity": 70460
+  },
+  "reputation": 88,
+  "model": "saf",
+  "fanBaseThousands": 3500,
+  "rivals": [
+   "real-madrid"
+  ],
+  "nickname": "Colchoneros",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "athletic-bilbao",
+  "name": "Athletic Club",
+  "popularName": "Athletic",
+  "shortName": "ATH",
+  "city": "Bilbao",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#EE2523",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "San Mamés",
+   "capacity": 53289
+  },
+  "reputation": 82,
+  "model": "association",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "real-sociedad"
+  ],
+  "nickname": "Leones",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "villarreal",
+  "name": "Villarreal Club de Fútbol",
+  "popularName": "Villarreal",
+  "shortName": "VIL",
+  "city": "Vila-real",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFE667",
+   "secondary": "#005187"
+  },
+  "stadium": {
+   "name": "Estadio de la Cerámica",
+   "capacity": 23008
+  },
+  "reputation": 81,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "valencia"
+  ],
+  "nickname": "Submarino Amarillo",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "real-sociedad",
+  "name": "Real Sociedad de Fútbol",
+  "popularName": "Real Sociedad",
+  "shortName": "RSO",
+  "city": "San Sebastián",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0067B1",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Reale Arena",
+   "capacity": 39313
+  },
+  "reputation": 80,
+  "model": "saf",
+  "fanBaseThousands": 800,
+  "rivals": [
+   "athletic-bilbao"
+  ],
+  "nickname": "Txuri-urdin",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "real-betis",
+  "name": "Real Betis Balompié",
+  "popularName": "Betis",
+  "shortName": "BET",
+  "city": "Sevilla",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0BB363",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estadio La Cartuja",
+   "capacity": 70000
+  },
+  "reputation": 80,
+  "model": "saf",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "sevilla"
+  ],
+  "nickname": "Verdiblancos",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "sevilla",
+  "name": "Sevilla Fútbol Club",
+  "popularName": "Sevilla",
+  "shortName": "SEV",
+  "city": "Sevilla",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#D81E05"
+  },
+  "stadium": {
+   "name": "Ramón Sánchez-Pizjuán",
+   "capacity": 43883
+  },
+  "reputation": 79,
+  "model": "saf",
+  "fanBaseThousands": 1500,
+  "rivals": [
+   "real-betis"
+  ],
+  "nickname": "Nervionenses",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "valencia",
+  "name": "Valencia Club de Fútbol",
+  "popularName": "Valencia",
+  "shortName": "VAL",
+  "city": "Valencia",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Mestalla",
+   "capacity": 49430
+  },
+  "reputation": 78,
+  "model": "saf",
+  "fanBaseThousands": 2000,
+  "rivals": [
+   "levante",
+   "villarreal"
+  ],
+  "nickname": "Ches",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "girona",
+  "name": "Girona Futbol Club",
+  "popularName": "Girona",
+  "shortName": "GIR",
+  "city": "Girona",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Montilivi",
+   "capacity": 14624
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Blanquivermells",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "celta",
+  "name": "Real Club Celta de Vigo",
+  "popularName": "Celta",
+  "shortName": "CEL",
+  "city": "Vigo",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#8AC3EE",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Abanca-Balaídos",
+   "capacity": 24870
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "deportivo"
+  ],
+  "nickname": "Celestes",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "osasuna",
+  "name": "Club Atlético Osasuna",
+  "popularName": "Osasuna",
+  "shortName": "OSA",
+  "city": "Pamplona",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#D91A21",
+   "secondary": "#0A346F"
+  },
+  "stadium": {
+   "name": "El Sadar",
+   "capacity": 23576
+  },
+  "reputation": 75,
+  "model": "association",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Rojillos",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "mallorca",
+  "name": "Real Club Deportivo Mallorca",
+  "popularName": "Mallorca",
+  "shortName": "MLL",
+  "city": "Palma",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E20613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Son Moix",
+   "capacity": 23142
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Bermellones",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "getafe",
+  "name": "Getafe Club de Fútbol",
+  "popularName": "Getafe",
+  "shortName": "GET",
+  "city": "Getafe",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#005999",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Coliseum",
+   "capacity": 16500
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [
+   "rayo-vallecano"
+  ],
+  "nickname": "Azulones",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "rayo-vallecano",
+  "name": "Rayo Vallecano de Madrid",
+  "popularName": "Rayo Vallecano",
+  "shortName": "RAY",
+  "city": "Madrid",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E53027"
+  },
+  "stadium": {
+   "name": "Estadio de Vallecas",
+   "capacity": 14708
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "getafe"
+  ],
+  "nickname": "Franjirrojos",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "espanyol",
+  "name": "Reial Club Deportiu Espanyol",
+  "popularName": "Espanyol",
+  "shortName": "ESP",
+  "city": "Cornellà de Llobregat",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#007FC8",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "RCDE Stadium",
+   "capacity": 40000
+  },
+  "reputation": 73,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "barcelona"
+  ],
+  "nickname": "Periquitos",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "alaves",
+  "name": "Deportivo Alavés",
+  "popularName": "Alavés",
+  "shortName": "ALA",
+  "city": "Vitoria-Gasteiz",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0761AF",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Mendizorrotza",
+   "capacity": 19840
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Babazorros",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "levante",
+  "name": "Levante Unión Deportiva",
+  "popularName": "Levante",
+  "shortName": "LEV",
+  "city": "Valencia",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#B4053F",
+   "secondary": "#004F9F"
+  },
+  "stadium": {
+   "name": "Ciutat de València",
+   "capacity": 26354
+  },
+  "reputation": 71,
+  "model": "association",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "valencia"
+  ],
+  "nickname": "Granotas",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "elche",
+  "name": "Elche Club de Fútbol",
+  "popularName": "Elche",
+  "shortName": "ELC",
+  "city": "Elche",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#05642C"
+  },
+  "stadium": {
+   "name": "Martínez Valero",
+   "capacity": 31388
+  },
+  "reputation": 71,
+  "model": "saf",
+  "fanBaseThousands": 250,
+  "rivals": [],
+  "nickname": "Franjiverdes",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "real-oviedo",
+  "name": "Real Oviedo",
+  "popularName": "Real Oviedo",
+  "shortName": "OVI",
+  "city": "Oviedo",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Carlos Tartiere",
+   "capacity": 30500
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "sporting-gijon"
+  ],
+  "nickname": "Carbayones",
+  "league": "esp-laliga"
+ },
+ {
+  "id": "las-palmas",
+  "name": "Unión Deportiva Las Palmas",
+  "popularName": "Las Palmas",
+  "shortName": "LPA",
+  "city": "Las Palmas",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFE400",
+   "secondary": "#0057A8"
+  },
+  "stadium": {
+   "name": "Estadio Gran Canaria",
+   "capacity": 44346
+  },
+  "reputation": 69,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [],
+  "nickname": "Pío Pío",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "leganes",
+  "name": "Club Deportivo Leganés",
+  "popularName": "Leganés",
+  "shortName": "LEG",
+  "city": "Leganés",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#0055A4"
+  },
+  "stadium": {
+   "name": "Butarque",
+   "capacity": 12454
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Pepineros",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "real-valladolid",
+  "name": "Real Valladolid Club de Fútbol",
+  "popularName": "Valladolid",
+  "shortName": "VLL",
+  "city": "Valladolid",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#5B2E91",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "José Zorrilla",
+   "capacity": 27618
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Pucela",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "deportivo",
+  "name": "Real Club Deportivo de La Coruña",
+  "popularName": "Deportivo",
+  "shortName": "DEP",
+  "city": "A Coruña",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0053A0",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Riazor",
+   "capacity": 32490
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 700,
+  "rivals": [
+   "celta"
+  ],
+  "nickname": "Turcos",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "malaga",
+  "name": "Málaga Club de Fútbol",
+  "popularName": "Málaga",
+  "shortName": "MAL",
+  "city": "Málaga",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#5BB2E3",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "La Rosaleda",
+   "capacity": 30044
+  },
+  "reputation": 67,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "granada"
+  ],
+  "nickname": "Boquerones",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "granada",
+  "name": "Granada Club de Fútbol",
+  "popularName": "Granada",
+  "shortName": "GRA",
+  "city": "Granada",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Nuevo Los Cármenes",
+   "capacity": 19336
+  },
+  "reputation": 67,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [
+   "malaga"
+  ],
+  "nickname": "Nazaríes",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "almeria",
+  "name": "Unión Deportiva Almería",
+  "popularName": "Almería",
+  "shortName": "ALM",
+  "city": "Almería",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Estadio de los Juegos Mediterráneos",
+   "capacity": 15274
+  },
+  "reputation": 67,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Rojiblancos",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "cadiz",
+  "name": "Cádiz Club de Fútbol",
+  "popularName": "Cádiz",
+  "shortName": "CAD",
+  "city": "Cádiz",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFE400",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Nuevo Mirandilla",
+   "capacity": 20724
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Submarino Amarillo",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "sporting-gijon",
+  "name": "Real Sporting de Gijón",
+  "popularName": "Sporting Gijón",
+  "shortName": "SPO",
+  "city": "Gijón",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "El Molinón",
+   "capacity": 29029
+  },
+  "reputation": 65,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "real-oviedo"
+  ],
+  "nickname": "Rojiblancos",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "real-zaragoza",
+  "name": "Real Zaragoza",
+  "popularName": "Zaragoza",
+  "shortName": "ZAR",
+  "city": "Zaragoza",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Ibercaja Estadio",
+   "capacity": 20000
+  },
+  "reputation": 65,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "huesca"
+  ],
+  "nickname": "Maños",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "racing-santander",
+  "name": "Real Racing Club de Santander",
+  "popularName": "Racing",
+  "shortName": "RAC",
+  "city": "Santander",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#00843D"
+  },
+  "stadium": {
+   "name": "El Sardinero",
+   "capacity": 22222
+  },
+  "reputation": 64,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Verdiblancos",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "eibar",
+  "name": "Sociedad Deportiva Eibar",
+  "popularName": "Eibar",
+  "shortName": "EIB",
+  "city": "Eibar",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#A50044"
+  },
+  "stadium": {
+   "name": "Ipurua",
+   "capacity": 8164
+  },
+  "reputation": 63,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Armeros",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "huesca",
+  "name": "Sociedad Deportiva Huesca",
+  "popularName": "Huesca",
+  "shortName": "HUE",
+  "city": "Huesca",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#A50044"
+  },
+  "stadium": {
+   "name": "El Alcoraz",
+   "capacity": 9100
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [
+   "real-zaragoza"
+  ],
+  "nickname": "Oscenses",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "albacete",
+  "name": "Albacete Balompié",
+  "popularName": "Albacete",
+  "shortName": "ALB",
+  "city": "Albacete",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Carlos Belmonte",
+   "capacity": 17524
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Queso Mecánico",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "burgos",
+  "name": "Burgos Club de Fútbol",
+  "popularName": "Burgos",
+  "shortName": "BUR",
+  "city": "Burgos",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "El Plantío",
+   "capacity": 12200
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Blanquinegros",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "castellon",
+  "name": "Club Deportivo Castellón",
+  "popularName": "Castellón",
+  "shortName": "CAS",
+  "city": "Castellón de la Plana",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Nou Castalia",
+   "capacity": 15500
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 150,
+  "rivals": [],
+  "nickname": "Orelluts",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "cordoba",
+  "name": "Córdoba Club de Fútbol",
+  "popularName": "Córdoba",
+  "shortName": "COR",
+  "city": "Córdoba",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#00843D"
+  },
+  "stadium": {
+   "name": "Nuevo Arcángel",
+   "capacity": 21822
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Califas",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "mirandes",
+  "name": "Club Deportivo Mirandés",
+  "popularName": "Mirandés",
+  "shortName": "MIR",
+  "city": "Miranda de Ebro",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Anduva",
+   "capacity": 5759
+  },
+  "reputation": 60,
+  "model": "saf",
+  "fanBaseThousands": 40,
+  "rivals": [],
+  "nickname": "Jabatos",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "andorra",
+  "name": "Futbol Club Andorra",
+  "popularName": "Andorra",
+  "shortName": "AND",
+  "city": "Andorra la Vella",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "Estadi Nacional",
+   "capacity": 3306
+  },
+  "reputation": 59,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Tricolors",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "cultural-leonesa",
+  "name": "Cultural y Deportiva Leonesa",
+  "popularName": "Cultural Leonesa",
+  "shortName": "CUL",
+  "city": "León",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Reino de León",
+   "capacity": 13451
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Culturalistas",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "ceuta",
+  "name": "Agrupación Deportiva Ceuta",
+  "popularName": "Ceuta",
+  "shortName": "CEU",
+  "city": "Ceuta",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Alfonso Murube",
+   "capacity": 6500
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 30,
+  "rivals": [],
+  "nickname": "Caballas",
+  "league": "esp-laliga2"
+ },
+ {
+  "id": "real-sociedad-b",
+  "name": "Real Sociedad de Fútbol B",
+  "popularName": "Real Sociedad B",
+  "shortName": "RSB",
+  "city": "San Sebastián",
+  "nation": "ESP",
+  "colors": {
+   "primary": "#0067B1",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Zubieta",
+   "capacity": 2500
+  },
+  "reputation": 56,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Sanse",
+  "league": "esp-laliga2"
+ }
+]

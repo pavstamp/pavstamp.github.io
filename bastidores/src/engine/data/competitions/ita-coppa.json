@@ -1,0 +1,24 @@
+{
+  "id": "ita-coppa",
+  "name": "Coppa Italia",
+  "shortName": "Coppa",
+  "nation": "ITA",
+  "type": "cup",
+  "tier": 1,
+  "teams": 40,
+  "legs": 1,
+  "calendarId": "ita-coppa",
+  "simParamsId": "eur",
+  "entrants": [
+    "ita-serie-a",
+    "ita-serie-b"
+  ],
+  "prizeByRoundCents": [
+    10000000,
+    20000000,
+    40000000,
+    80000000,
+    150000000,
+    300000000
+  ]
+}

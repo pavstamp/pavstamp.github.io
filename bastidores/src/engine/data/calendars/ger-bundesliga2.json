@@ -1,0 +1,23 @@
+{
+  "id": "ger-bundesliga2",
+  "firstRoundOnOrAfter": "08-01",
+  "midweekRoundWeeks": [],
+  "breakWeeks": [
+    6,
+    11,
+    17,
+    18,
+    19,
+    28
+  ],
+  "transferWindows": [
+    {
+      "from": "07-01",
+      "to": "09-01"
+    },
+    {
+      "from": "01-01",
+      "to": "02-02"
+    }
+  ]
+}

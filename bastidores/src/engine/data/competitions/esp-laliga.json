@@ -1,0 +1,25 @@
+{
+  "id": "esp-laliga",
+  "name": "LaLiga",
+  "shortName": "LaLiga",
+  "nation": "ESP",
+  "type": "league",
+  "tier": 1,
+  "teams": 20,
+  "legs": 2,
+  "points": {
+    "win": 3,
+    "draw": 1,
+    "loss": 0
+  },
+  "tiebreakers": [
+    "headToHead",
+    "goalDifference",
+    "goalsFor",
+    "wins"
+  ],
+  "promotion": 0,
+  "relegation": 3,
+  "calendarId": "esp-laliga",
+  "simParamsId": "eur"
+}

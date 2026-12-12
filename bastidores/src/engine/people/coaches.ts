@@ -2,7 +2,7 @@ import { addDays, type GameDate } from '../core/gameDate';
 import { cents, type Cents } from '../core/money';
 import type { Rng } from '../core/rng';
 import { FORMATIONS, type Formation } from '../data/schemas';
-import { NAME_POOLS } from '../data/names';
+import { personOrigin } from '../data/names';
 import { expectedWeeklyWage } from '../market/valuation';
 import { daysLeft } from '../market/contracts';
 import { COACH_STYLES, type Coach, type CoachStyle } from '../state/world';
@@ -48,9 +48,8 @@ export function coachBuyout(coach: Pick<Coach, 'contract' | 'clubId'>): Cents {
   return cents(coach.contract.wageWeekly * COACH_BUYOUT_WEEKS);
 }
 
-export function generateFreeCoach(rng: Rng, id: string, today: GameDate): Coach {
-  const nationality = rng.chance(0.8) ? 'BRA' : rng.pick(['ARG', 'URU', 'POR'] as const);
-  const pool = NAME_POOLS[nationality === 'POR' ? 'BRA' : nationality] ?? NAME_POOLS['BRA']!;
+export function generateFreeCoach(rng: Rng, id: string, today: GameDate, nation?: string): Coach {
+  const { nationality, pool } = personOrigin(rng, nation, 0.8);
   const age = rng.int(36, 68);
   const reputation = rng.int(25, 78);
   const formation: Formation = rng.weighted(FORMATIONS.map((f, i) => [f, [4, 3, 4, 1][i] ?? 1] as const));

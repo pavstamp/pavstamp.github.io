@@ -1,0 +1,906 @@
+[
+ {
+  "id": "inter",
+  "name": "Football Club Internazionale Milano",
+  "popularName": "Inter",
+  "shortName": "INT",
+  "city": "Milano",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#0068A8",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "San Siro",
+   "capacity": 75817
+  },
+  "reputation": 89,
+  "model": "saf",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "milan",
+   "juventus"
+  ],
+  "nickname": "Nerazzurri",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "milan",
+  "name": "Associazione Calcio Milan",
+  "popularName": "Milan",
+  "shortName": "MIL",
+  "city": "Milano",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FB090B",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "San Siro",
+   "capacity": 75817
+  },
+  "reputation": 87,
+  "model": "saf",
+  "fanBaseThousands": 4000,
+  "rivals": [
+   "inter"
+  ],
+  "nickname": "Rossoneri",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "juventus",
+  "name": "Juventus Football Club",
+  "popularName": "Juventus",
+  "shortName": "JUV",
+  "city": "Torino",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Allianz Stadium",
+   "capacity": 41507
+  },
+  "reputation": 87,
+  "model": "saf",
+  "fanBaseThousands": 8000,
+  "rivals": [
+   "torino",
+   "inter"
+  ],
+  "nickname": "Bianconeri",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "napoli",
+  "name": "Società Sportiva Calcio Napoli",
+  "popularName": "Napoli",
+  "shortName": "NAP",
+  "city": "Napoli",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#12A0D7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Diego Armando Maradona",
+   "capacity": 54726
+  },
+  "reputation": 86,
+  "model": "saf",
+  "fanBaseThousands": 3500,
+  "rivals": [
+   "roma",
+   "juventus"
+  ],
+  "nickname": "Partenopei",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "atalanta",
+  "name": "Atalanta Bergamasca Calcio",
+  "popularName": "Atalanta",
+  "shortName": "ATA",
+  "city": "Bergamo",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#1E71B8",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Gewiss Stadium",
+   "capacity": 24950
+  },
+  "reputation": 83,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Dea",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "roma",
+  "name": "Associazione Sportiva Roma",
+  "popularName": "Roma",
+  "shortName": "ROM",
+  "city": "Roma",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#8E1F2F",
+   "secondary": "#F0BC42"
+  },
+  "stadium": {
+   "name": "Stadio Olimpico",
+   "capacity": 70634
+  },
+  "reputation": 83,
+  "model": "saf",
+  "fanBaseThousands": 2500,
+  "rivals": [
+   "lazio",
+   "napoli"
+  ],
+  "nickname": "Giallorossi",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "lazio",
+  "name": "Società Sportiva Lazio",
+  "popularName": "Lazio",
+  "shortName": "LAZ",
+  "city": "Roma",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#87D8F7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Olimpico",
+   "capacity": 70634
+  },
+  "reputation": 81,
+  "model": "saf",
+  "fanBaseThousands": 1200,
+  "rivals": [
+   "roma"
+  ],
+  "nickname": "Biancocelesti",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "fiorentina",
+  "name": "ACF Fiorentina",
+  "popularName": "Fiorentina",
+  "shortName": "FIO",
+  "city": "Firenze",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#482E92",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Artemio Franchi",
+   "capacity": 43147
+  },
+  "reputation": 80,
+  "model": "saf",
+  "fanBaseThousands": 900,
+  "rivals": [
+   "juventus"
+  ],
+  "nickname": "Viola",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "bologna",
+  "name": "Bologna Football Club 1909",
+  "popularName": "Bologna",
+  "shortName": "BOL",
+  "city": "Bologna",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#1A2F48",
+   "secondary": "#A21C26"
+  },
+  "stadium": {
+   "name": "Stadio Renato Dall'Ara",
+   "capacity": 36462
+  },
+  "reputation": 79,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Rossoblù",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "como",
+  "name": "Como 1907",
+  "popularName": "Como",
+  "shortName": "COM",
+  "city": "Como",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Giuseppe Sinigaglia",
+   "capacity": 13602
+  },
+  "reputation": 77,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Lariani",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "torino",
+  "name": "Torino Football Club",
+  "popularName": "Torino",
+  "shortName": "TOR",
+  "city": "Torino",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#8B1A1A",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Olimpico Grande Torino",
+   "capacity": 27958
+  },
+  "reputation": 76,
+  "model": "saf",
+  "fanBaseThousands": 600,
+  "rivals": [
+   "juventus"
+  ],
+  "nickname": "Granata",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "udinese",
+  "name": "Udinese Calcio",
+  "popularName": "Udinese",
+  "shortName": "UDI",
+  "city": "Udine",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Bluenergy Stadium",
+   "capacity": 25144
+  },
+  "reputation": 74,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Friulani",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "genoa",
+  "name": "Genoa Cricket and Football Club",
+  "popularName": "Genoa",
+  "shortName": "GEN",
+  "city": "Genova",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#A8172A",
+   "secondary": "#002855"
+  },
+  "stadium": {
+   "name": "Stadio Luigi Ferraris",
+   "capacity": 33205
+  },
+  "reputation": 73,
+  "model": "saf",
+  "fanBaseThousands": 400,
+  "rivals": [
+   "sampdoria"
+  ],
+  "nickname": "Grifone",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "cagliari",
+  "name": "Cagliari Calcio",
+  "popularName": "Cagliari",
+  "shortName": "CAG",
+  "city": "Cagliari",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#A8172A",
+   "secondary": "#002855"
+  },
+  "stadium": {
+   "name": "Unipol Domus",
+   "capacity": 16416
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Rossoblù",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "hellas-verona",
+  "name": "Hellas Verona Football Club",
+  "popularName": "Verona",
+  "shortName": "VER",
+  "city": "Verona",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#002F6C",
+   "secondary": "#FFD100"
+  },
+  "stadium": {
+   "name": "Stadio Marcantonio Bentegodi",
+   "capacity": 39211
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 200,
+  "rivals": [],
+  "nickname": "Gialloblù",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "parma",
+  "name": "Parma Calcio 1913",
+  "popularName": "Parma",
+  "shortName": "PAR",
+  "city": "Parma",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stadio Ennio Tardini",
+   "capacity": 22352
+  },
+  "reputation": 72,
+  "model": "saf",
+  "fanBaseThousands": 250,
+  "rivals": [],
+  "nickname": "Crociati",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "lecce",
+  "name": "Unione Sportiva Lecce",
+  "popularName": "Lecce",
+  "shortName": "LEC",
+  "city": "Lecce",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Via del Mare",
+   "capacity": 31533
+  },
+  "reputation": 71,
+  "model": "saf",
+  "fanBaseThousands": 250,
+  "rivals": [],
+  "nickname": "Giallorossi",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "sassuolo",
+  "name": "Unione Sportiva Sassuolo Calcio",
+  "popularName": "Sassuolo",
+  "shortName": "SAS",
+  "city": "Sassuolo",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#00A651",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Mapei Stadium",
+   "capacity": 21584
+  },
+  "reputation": 71,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Neroverdi",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "pisa",
+  "name": "Pisa Sporting Club",
+  "popularName": "Pisa",
+  "shortName": "PIS",
+  "city": "Pisa",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Arena Garibaldi",
+   "capacity": 10000
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Nerazzurri",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "cremonese",
+  "name": "Unione Sportiva Cremonese",
+  "popularName": "Cremonese",
+  "shortName": "CRE",
+  "city": "Cremona",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#9C9C9C",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Giovanni Zini",
+   "capacity": 16003
+  },
+  "reputation": 70,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Grigiorossi",
+  "league": "ita-serie-a"
+ },
+ {
+  "id": "monza",
+  "name": "Associazione Calcio Monza",
+  "popularName": "Monza",
+  "shortName": "MON",
+  "city": "Monza",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#E30613",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "U-Power Stadium",
+   "capacity": 16917
+  },
+  "reputation": 68,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Biancorossi",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "venezia",
+  "name": "Venezia Football Club",
+  "popularName": "Venezia",
+  "shortName": "VEN",
+  "city": "Venezia",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#000000",
+   "secondary": "#F28C28"
+  },
+  "stadium": {
+   "name": "Stadio Pier Luigi Penzo",
+   "capacity": 11150
+  },
+  "reputation": 67,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Arancioneroverdi",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "empoli",
+  "name": "Empoli Football Club",
+  "popularName": "Empoli",
+  "shortName": "EMP",
+  "city": "Empoli",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Carlo Castellani",
+   "capacity": 16284
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Azzurri",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "sampdoria",
+  "name": "Unione Calcio Sampdoria",
+  "popularName": "Sampdoria",
+  "shortName": "SAM",
+  "city": "Genova",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#0047AB",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Luigi Ferraris",
+   "capacity": 33205
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [
+   "genoa"
+  ],
+  "nickname": "Blucerchiati",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "palermo",
+  "name": "Palermo Football Club",
+  "popularName": "Palermo",
+  "shortName": "PAL",
+  "city": "Palermo",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#F5A0C0",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stadio Renzo Barbera",
+   "capacity": 36365
+  },
+  "reputation": 66,
+  "model": "saf",
+  "fanBaseThousands": 500,
+  "rivals": [],
+  "nickname": "Rosanero",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "frosinone",
+  "name": "Frosinone Calcio",
+  "popularName": "Frosinone",
+  "shortName": "FRO",
+  "city": "Frosinone",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stadio Benito Stirpe",
+   "capacity": 16227
+  },
+  "reputation": 63,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Canarini",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "spezia",
+  "name": "Spezia Calcio",
+  "popularName": "Spezia",
+  "shortName": "SPE",
+  "city": "La Spezia",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Stadio Alberto Picco",
+   "capacity": 10336
+  },
+  "reputation": 63,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Aquilotti",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "bari",
+  "name": "Società Sportiva Calcio Bari",
+  "popularName": "Bari",
+  "shortName": "BAR",
+  "city": "Bari",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio San Nicola",
+   "capacity": 58270
+  },
+  "reputation": 62,
+  "model": "saf",
+  "fanBaseThousands": 300,
+  "rivals": [],
+  "nickname": "Galletti",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "modena",
+  "name": "Modena Football Club 2018",
+  "popularName": "Modena",
+  "shortName": "MOD",
+  "city": "Modena",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stadio Alberto Braglia",
+   "capacity": 21151
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Canarini",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "cesena",
+  "name": "Cesena Football Club",
+  "popularName": "Cesena",
+  "shortName": "CES",
+  "city": "Cesena",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#000000"
+  },
+  "stadium": {
+   "name": "Orogel Stadium Dino Manuzzi",
+   "capacity": 23860
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Cavallucci",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "catanzaro",
+  "name": "Unione Sportiva Catanzaro 1929",
+  "popularName": "Catanzaro",
+  "shortName": "CTZ",
+  "city": "Catanzaro",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Nicola Ceravolo",
+   "capacity": 14650
+  },
+  "reputation": 61,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Aquile",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "padova",
+  "name": "Calcio Padova",
+  "popularName": "Padova",
+  "shortName": "PAD",
+  "city": "Padova",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Euganeo",
+   "capacity": 32420
+  },
+  "reputation": 60,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Biancoscudati",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "reggiana",
+  "name": "Associazione Calcio Reggiana 1919",
+  "popularName": "Reggiana",
+  "shortName": "REG",
+  "city": "Reggio Emilia",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#8B1A1A",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Mapei Stadium",
+   "capacity": 21584
+  },
+  "reputation": 59,
+  "model": "saf",
+  "fanBaseThousands": 60,
+  "rivals": [],
+  "nickname": "Granata",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "mantova",
+  "name": "Mantova 1911",
+  "popularName": "Mantova",
+  "shortName": "MAN",
+  "city": "Mantova",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Danilo Martelli",
+   "capacity": 14884
+  },
+  "reputation": 59,
+  "model": "saf",
+  "fanBaseThousands": 40,
+  "rivals": [],
+  "nickname": "Virgiliani",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "avellino",
+  "name": "Unione Sportiva Avellino 1912",
+  "popularName": "Avellino",
+  "shortName": "AVE",
+  "city": "Avellino",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#00843D",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Partenio-Lombardi",
+   "capacity": 26308
+  },
+  "reputation": 59,
+  "model": "saf",
+  "fanBaseThousands": 100,
+  "rivals": [],
+  "nickname": "Lupi",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "pescara",
+  "name": "Delfino Pescara 1936",
+  "popularName": "Pescara",
+  "shortName": "PES",
+  "city": "Pescara",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#5BC2E7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Adriatico",
+   "capacity": 20515
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 80,
+  "rivals": [],
+  "nickname": "Delfini",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "juve-stabia",
+  "name": "Società Sportiva Juve Stabia",
+  "popularName": "Juve Stabia",
+  "shortName": "JST",
+  "city": "Castellammare di Stabia",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stadio Romeo Menti",
+   "capacity": 12800
+  },
+  "reputation": 58,
+  "model": "saf",
+  "fanBaseThousands": 40,
+  "rivals": [],
+  "nickname": "Vespe",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "carrarese",
+  "name": "Carrarese Calcio 1908",
+  "popularName": "Carrarese",
+  "shortName": "CAR",
+  "city": "Carrara",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFD100",
+   "secondary": "#0047AB"
+  },
+  "stadium": {
+   "name": "Stadio dei Marmi",
+   "capacity": 9500
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Marmiferi",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "sudtirol",
+  "name": "Fußball Club Südtirol",
+  "popularName": "Südtirol",
+  "shortName": "SUD",
+  "city": "Bolzano",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#FFFFFF",
+   "secondary": "#E30613"
+  },
+  "stadium": {
+   "name": "Stadio Druso",
+   "capacity": 5539
+  },
+  "reputation": 57,
+  "model": "saf",
+  "fanBaseThousands": 20,
+  "rivals": [],
+  "nickname": "Biancorossi",
+  "league": "ita-serie-b"
+ },
+ {
+  "id": "virtus-entella",
+  "name": "Virtus Entella",
+  "popularName": "Entella",
+  "shortName": "ENT",
+  "city": "Chiavari",
+  "nation": "ITA",
+  "colors": {
+   "primary": "#5BC2E7",
+   "secondary": "#FFFFFF"
+  },
+  "stadium": {
+   "name": "Stadio Comunale di Chiavari",
+   "capacity": 5535
+  },
+  "reputation": 56,
+  "model": "saf",
+  "fanBaseThousands": 10,
+  "rivals": [],
+  "nickname": "Diavoli Neri",
+  "league": "ita-serie-b"
+ }
+]

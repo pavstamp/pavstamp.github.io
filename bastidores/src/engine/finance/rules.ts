@@ -23,16 +23,22 @@ export function roundTo(v: number, step: number): Cents {
 // --------------------------------------------------------------- receitas
 
 /** Cota anual de TV: parte fixa igual para todos e bolo variável pela posição (1º leva mais). */
-export function tvAnnual(rules: FinanceRules, position: number, teams: number): Cents {
+export function tvAnnual(rules: FinanceRules, position: number, teams: number, tier = 1): Cents {
   const pos = clamp(position, 1, teams);
   const weightSum = (teams * (teams + 1)) / 2;
-  return round(rules.tv.fixedPerClubCents + (rules.tv.variablePoolCents * (teams - pos + 1)) / weightSum);
+  return round((rules.tv.fixedPerClubCents + (rules.tv.variablePoolCents * (teams - pos + 1)) / weightSum) * tierScale(rules, tier));
+}
+
+/** Multiplicador da divisão (a última da lista vale para as de baixo). */
+export function tierScale(rules: Pick<FinanceRules, 'tierScale'>, tier: number): number {
+  const table = rules.tierScale;
+  return table[Math.min(table.length, Math.max(1, tier)) - 1] ?? 1;
 }
 
 /** Premiação da liga pela posição final. */
-export function prizeFor(rules: FinanceRules, position: number): Cents {
+export function prizeFor(rules: FinanceRules, position: number, tier = 1): Cents {
   const table = rules.prizeByPositionCents;
-  return cents(table[Math.min(table.length, Math.max(1, position)) - 1] ?? 0);
+  return cents(Math.round((table[Math.min(table.length, Math.max(1, position)) - 1] ?? 0) * tierScale(rules, tier)));
 }
 
 /** Efeito do preço sobre a procura: (referência ÷ preço)^elasticidade, limitado a 0,2–1,8. */

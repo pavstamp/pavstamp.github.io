@@ -1,5 +1,5 @@
 import { addDays, type GameDate } from './core/gameDate';
-import { ZERO, type Cents } from './core/money';
+import { ZERO, cents, type Cents } from './core/money';
 import { Rng } from './core/rng';
 import type {
   CalendarDay,
@@ -8,6 +8,7 @@ import type {
   Command,
   CommandResult,
   CompetitionView,
+  CompetitionRef,
   DifficultyKey,
   DomainEvent,
   EngineErrorCode,
@@ -25,9 +26,10 @@ import type {
   SquadView,
 } from './commands/types';
 import { computeStandings, goalDifference } from './competition/standings';
+import { advanceCup, cupChampion, roundKey, shootout, winnerOf } from './competition/cup';
 import { ageOn } from './people/ability';
 import { simulateMatch } from './sim/match';
-import type { Club, Fixture, MatchReport, Player, WorldState } from './state/world';
+import type { Club, Competition, Fixture, MatchReport, Player, WorldState } from './state/world';
 import { loadGameData, type GameData } from './world/data';
 import { MarketService, type MarketResult } from './market/service';
 import { MarketViews } from './market/views';
@@ -73,6 +75,11 @@ export class Engine {
   private rng: Rng;
   private readonly data: GameData;
   private squads = new Map<string, Player[]>();
+  private loanedOut = new Map<string, Player[]>();
+  /** Caches por competição, zerados a cada jogo disputado. */
+  private standingsCache = new Map<string, ReturnType<typeof computeStandings>>();
+  private byClubCache: Map<string, Fixture[]> | null = null;
+  private leagueByClub: Map<string, Competition> | null = null;
   private readonly market: MarketService;
   private readonly marketViews: MarketViews;
   private readonly people: PeopleService;
@@ -81,7 +88,7 @@ export class Engine {
   private readonly finance: FinanceService;
   private readonly financeViews: FinanceViews;
 
-  constructor(world: WorldState, data: GameData = loadGameData()) {
+  constructor(world: WorldState, data: GameData = loadGameData(world.dataset ?? 'fictional')) {
     this.world = structuredClone(world);
     this.rng = new Rng(this.world.rng);
     this.data = data;
@@ -104,6 +111,7 @@ export class Engine {
       },
       squadOf: (clubId) => this.squads.get(clubId) ?? [],
       reindex: () => this.reindex(),
+      loanedOutOf: (clubId) => this.loanedOut.get(clubId) ?? [],
       people: {
         agentInterest: (p) => this.people.agentInterest(p),
         agentCommission: (p, fee, wage) => this.people.agentCommission(p, fee, wage),
@@ -138,7 +146,7 @@ export class Engine {
       playedFixtures: (clubId) => this.playedFixtures(clubId),
       standing: (clubId) => this.standing(clubId),
       goalFor: (clubId) => this.goalFor(clubId),
-      hasNextFixture: (clubId) => this.nextFixture(clubId) !== null,
+      hasNextFixture: (clubId) => this.nextLeagueFixture(clubId) !== null,
       playerName,
       treasury: this.treasury,
     });
@@ -156,7 +164,8 @@ export class Engine {
       staffWageBill: (clubId) => this.people.staffWageBill(clubId),
       positionOf: (clubId) => this.positionOf(clubId),
       teamsIn: (clubId) => this.leagueOf(clubId)?.clubIds.length ?? Object.keys(this.world.clubs).length,
-      hasNextFixture: (clubId) => this.nextFixture(clubId) !== null,
+      hasNextFixture: (clubId) => this.nextLeagueFixture(clubId) !== null,
+      tierOf: (clubId) => this.leagueOf(clubId)?.tier ?? 1,
       hasPlayed: (clubId) => this.playedFixtures(clubId).length > 0,
       form: (clubId) => this.form(clubId),
       starsOf: (p) => starsFor(p.ability),
@@ -189,9 +198,8 @@ export class Engine {
   /** Modelo de calendário da liga do clube (ou da primeira liga). */
   private calendarTemplate() {
     const clubId = this.world.career.clubId;
-    const comp =
-      Object.values(this.world.competitions).find((c) => clubId && c.clubIds.includes(clubId)) ?? Object.values(this.world.competitions)[0];
-    const file = comp ? this.data.competitions.find((f) => f.id === comp.id) : undefined;
+    const compId = (clubId ? this.leagueOf(clubId)?.id : undefined) ?? this.defaultCompetitionId();
+    const file = compId ? this.data.competitions.find((f) => f.id === compId) : undefined;
     return file ? this.data.calendars[file.calendarId] : undefined;
   }
 
@@ -313,6 +321,7 @@ export class Engine {
       squad: () => this.squadView((p['clubId'] as string | undefined) ?? this.world.career.clubId),
       player: () => this.playerView(p['playerId'] as string),
       competition: () => this.competitionView(p['competitionId'] as string | undefined),
+      competitions: () => this.competitionList(),
       fixtures: () => this.fixtureList(p['competitionId'] as string | undefined, p['clubId'] as string | undefined),
       match: () => this.matchView(p['fixtureId'] as string),
       calendar: () => this.calendar(p['from'] as GameDate, p['to'] as GameDate),
@@ -402,6 +411,7 @@ export class Engine {
       this.playFixture(fixture);
       if (careerClub && (fixture.homeId === careerClub || fixture.awayId === careerClub)) people.push(...this.people.afterCareerMatch(fixture));
     }
+    if (todays.length > 0) this.drawCupRounds(today);
     people.push(...this.people.checkFired());
     return { played: todays, market, people };
   }
@@ -430,7 +440,17 @@ export class Engine {
     const score: [number, number] = [0, 0];
     for (const g of report.goals) score[g.side === 'home' ? 0 : 1]++;
     fixture.score = score;
-    this.world.reports[fixture.id] = report;
+    this.standingsCache.delete(competition.id);
+    if (competition.type === 'cup') {
+      if (score[0] === score[1]) fixture.penalties = shootout(this.rng);
+      const winner = winnerOf(fixture);
+      const prize = this.data.competitions.find((c) => c.id === competition.id)?.prizeByRoundCents?.[fixture.round - 1] ?? 0;
+      if (winner && prize > 0) this.finance.cupPrize(winner, cents(prize));
+    }
+    // Súmula completa só onde o diretor olha: a competição do clube dele
+    // (o mundo fictício guarda tudo, como nas Fases 1 a 4).
+    const careerClub = this.world.career.clubId;
+    if (this.world.dataset !== 'real' || (careerClub !== null && competition.clubIds.includes(careerClub))) this.world.reports[fixture.id] = report;
     this.finance.afterMatch(fixture, report);
 
     // Quem cumpriu suspensão neste jogo.
@@ -440,6 +460,19 @@ export class Engine {
     }
     this.applyReport(report, score, effects.conditionAfter);
     this.market.afterMatch(report, home.id, away.id);
+  }
+
+  /** Sorteia as próximas fases das copas cujas fases atuais terminaram hoje. */
+  private drawCupRounds(today: GameDate): void {
+    let added = false;
+    for (const comp of Object.values(this.world.competitions)) {
+      if (comp.type !== 'cup') continue;
+      const next = advanceCup(this.rng, comp, this.world.fixtures, today);
+      if (next.length === 0) continue;
+      this.world.fixtures.push(...next);
+      added = true;
+    }
+    if (added) this.world.fixtures.sort((a, b) => a.date - b.date);
   }
 
   private applyReport(report: MatchReport, score: readonly [number, number], conditionAfter: Readonly<Record<string, number>>): void {
@@ -510,13 +543,44 @@ export class Engine {
 
   // ----------------------------------------------------------- apoio a pessoas
 
-  private leagueOf(clubId: string) {
-    return Object.values(this.world.competitions).find((c) => c.type === 'league' && c.clubIds.includes(clubId));
+  private leagueOf(clubId: string): Competition | undefined {
+    if (!this.leagueByClub) {
+      this.leagueByClub = new Map();
+      for (const c of Object.values(this.world.competitions)) if (c.type === 'league') for (const id of c.clubIds) this.leagueByClub.set(id, c);
+    }
+    return this.leagueByClub.get(clubId);
   }
 
   private playedFixtures(clubId: string): Fixture[] {
     const comp = this.leagueOf(clubId);
-    return this.world.fixtures.filter((f) => f.score && f.competitionId === comp?.id && (f.homeId === clubId || f.awayId === clubId));
+    return this.leagueFixtures(clubId).filter((f) => f.score && f.competitionId === comp?.id);
+  }
+
+  /** Jogos de liga de um clube, na ordem do calendário (índice em cache). */
+  private leagueFixtures(clubId: string): readonly Fixture[] {
+    if (!this.byClubCache) {
+      const map = new Map<string, Fixture[]>();
+      const leagues = new Set(Object.values(this.world.competitions).filter((c) => c.type === 'league').map((c) => c.id));
+      for (const f of this.world.fixtures) {
+        if (!leagues.has(f.competitionId)) continue;
+        for (const id of [f.homeId, f.awayId]) {
+          const list = map.get(id);
+          if (list) list.push(f);
+          else map.set(id, [f]);
+        }
+      }
+      this.byClubCache = map;
+    }
+    return this.byClubCache.get(clubId) ?? [];
+  }
+
+  private standingsOf(comp: Competition): ReturnType<typeof computeStandings> {
+    let rows = this.standingsCache.get(comp.id);
+    if (!rows) {
+      rows = computeStandings(comp, this.world.fixtures.filter((f) => f.competitionId === comp.id));
+      this.standingsCache.set(comp.id, rows);
+    }
+    return rows;
   }
 
   /** Posição na liga; antes da estreia, a posição pela reputação. */
@@ -550,13 +614,14 @@ export class Engine {
   private standing(clubId: string): { position: number; played: number; teams: number } | null {
     const comp = this.leagueOf(clubId);
     if (!comp) return null;
-    const row = computeStandings(comp, this.world.fixtures.filter((f) => f.competitionId === comp.id)).find((r) => r.clubId === clubId);
+    const row = this.standingsOf(comp).find((r) => r.clubId === clubId);
     return row ? { position: row.position, played: row.played, teams: comp.clubIds.length } : null;
   }
 
   /** Expectativa da diretoria pela reputação do clube na liga (GDD 3.3). */
   private expectationOf(clubId: string): ExpectationKey {
-    const clubs = Object.values(this.world.clubs);
+    const league = this.leagueOf(clubId);
+    const clubs = league ? league.clubIds.map((id) => this.world.clubs[id]).filter((c): c is Club => !!c) : Object.values(this.world.clubs);
     const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation || (a.id < b.id ? -1 : 1)).map((c) => c.id);
     const keys: readonly ExpectationKey[] = ['title', 'continental', 'topHalf', 'midTable', 'survival'];
     const rank = Math.max(0, byRep.indexOf(clubId));
@@ -573,7 +638,13 @@ export class Engine {
 
   private reindex(): void {
     this.squads.clear();
+    this.loanedOut.clear();
     for (const p of Object.values(this.world.players)) {
+      if (p.loan) {
+        const out = this.loanedOut.get(p.loan.parentClubId);
+        if (out) out.push(p);
+        else this.loanedOut.set(p.loan.parentClubId, [p]);
+      }
       if (!p.clubId) continue;
       const list = this.squads.get(p.clubId);
       if (list) list.push(p);
@@ -588,10 +659,24 @@ export class Engine {
   }
 
   private fixtureView(f: Fixture): FixtureView {
-    return { id: f.id, round: f.round, date: f.date, home: this.clubRef(f.homeId), away: this.clubRef(f.awayId), score: f.score };
+    return {
+      id: f.id,
+      round: f.round,
+      date: f.date,
+      home: this.clubRef(f.homeId),
+      away: this.clubRef(f.awayId),
+      score: f.score,
+      penalties: f.penalties ?? null,
+      hasReport: f.id in this.world.reports,
+    };
   }
 
   /** Próximo jogo ainda não disputado (do clube, ou de qualquer um se nulo). */
+  /** Próximo jogo de liga (a premiação sai quando a liga do clube acaba, copa à parte). */
+  private nextLeagueFixture(clubId: string): Fixture | null {
+    return this.leagueFixtures(clubId).find((f) => !f.score) ?? null;
+  }
+
   private nextFixture(clubId: string | null): Fixture | null {
     for (const f of this.world.fixtures) {
       if (f.score || f.date <= this.world.date) continue;
@@ -665,14 +750,20 @@ export class Engine {
 
   private clubOptions(): ClubOption[] {
     const clubs = Object.values(this.world.clubs);
-    const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation).map((c) => c.id);
+    const byRep = [...clubs].sort((a, b) => b.reputation - a.reputation || (a.id < b.id ? -1 : 1)).map((c) => c.id);
     const levels = new Map(clubs.map((c) => [c.id, this.squadLevel(c.id)]));
-    const byLevel = [...clubs].sort((a, b) => (levels.get(b.id) ?? 0) - (levels.get(a.id) ?? 0)).map((c) => c.id);
-    const n = clubs.length;
-    const bucket = <T>(rank: number, keys: readonly T[]): T => keys[Math.min(keys.length - 1, Math.floor((rank / n) * keys.length))] as T;
+    // Dificuldade pelo elenco dentro da própria liga.
+    const rankInLeague = new Map<string, number>();
+    for (const comp of Object.values(this.world.competitions)) {
+      if (comp.type !== 'league') continue;
+      const sorted = [...comp.clubIds].sort((a, b) => (levels.get(b) ?? 0) - (levels.get(a) ?? 0));
+      sorted.forEach((id, i) => rankInLeague.set(id, i / sorted.length));
+    }
     const difficulties: readonly DifficultyKey[] = ['easy', 'normal', 'hard', 'veryHard'];
     return byRep.map((id) => {
       const c = this.world.clubs[id] as Club;
+      const league = this.leagueOf(id);
+      const rank = rankInLeague.get(id) ?? 0.5;
       return {
         ...this.clubRef(id),
         city: c.city,
@@ -682,13 +773,17 @@ export class Engine {
         capacity: c.stadium.capacity,
         squadLevel: starsFor(levels.get(id) ?? 0),
         expectation: this.expectationOf(id),
-        difficulty: bucket(byLevel.indexOf(id), difficulties),
+        difficulty: difficulties[Math.min(difficulties.length - 1, Math.floor(rank * difficulties.length))] as DifficultyKey,
         transferBudget: c.finances.transferBudget,
         wageBudgetWeekly: c.finances.wageBudgetWeekly,
         wageBillWeekly: this.wageBill(id),
         balance: c.finances.balance,
         debt: c.finances.debt,
         model: c.model,
+        nation: c.nation,
+        leagueId: league?.id ?? '',
+        leagueName: league?.name ?? '',
+        tier: league?.tier ?? 1,
       };
     });
   }
@@ -788,23 +883,50 @@ export class Engine {
     };
   }
 
+  /** Liga do clube do diretor; sem clube, a principal liga da região. */
   private defaultCompetitionId(): string | undefined {
-    return Object.keys(this.world.competitions)[0];
+    const career = this.world.career.clubId;
+    const mine = career ? this.leagueOf(career) : undefined;
+    if (mine) return mine.id;
+    const nation = this.world.region === 'eur' ? 'ENG' : 'BRA';
+    const leagues = Object.values(this.world.competitions).filter((c) => c.type === 'league');
+    return (leagues.find((c) => c.nation === nation && c.tier === 1) ?? leagues[0])?.id;
   }
 
   private competitionView(competitionId: string | undefined): CompetitionView | null {
     const comp = this.world.competitions[competitionId ?? this.defaultCompetitionId() ?? ''];
     if (!comp) return null;
     const fixtures = this.world.fixtures.filter((f) => f.competitionId === comp.id);
-    const rows = computeStandings(comp, fixtures);
     const pending = fixtures.find((f) => !f.score);
-    return {
+    const base = {
       id: comp.id,
       name: comp.name,
       shortName: comp.shortName,
+      type: comp.type,
       season: comp.season,
+      crossesYear: comp.crossesYear ?? false,
       rounds: comp.rounds,
-      currentRound: pending?.round ?? comp.rounds,
+      currentRound: pending?.round ?? (fixtures.length ? Math.max(...fixtures.map((f) => f.round)) : 1),
+    };
+    if (comp.type === 'cup') {
+      return {
+        ...base,
+        standings: [],
+        cupRounds: Array.from({ length: comp.rounds }, (_, i) => {
+          const round = i + 1;
+          const games = fixtures.filter((f) => f.round === round);
+          return { round, key: roundKey(comp.clubIds.length, round), date: games[0]?.date ?? comp.roundDates?.[i] ?? this.world.date, fixtures: games.map((f) => this.fixtureView(f)) };
+        }),
+        byes: (comp.byes ?? []).map((id) => this.clubRef(id)),
+        champion: ((id) => (id ? this.clubRef(id) : null))(cupChampion(comp, fixtures)),
+      };
+    }
+    const rows = this.standingsOf(comp);
+    return {
+      ...base,
+      cupRounds: [],
+      byes: [],
+      champion: null,
       standings: rows.map((r) => ({
         position: r.position,
         club: this.clubRef(r.clubId),
@@ -817,9 +939,42 @@ export class Engine {
         goalDifference: goalDifference(r),
         points: r.points,
         form: r.form,
-        zone: r.position === 1 ? 'title' : r.position > rows.length - comp.relegation ? 'relegation' : null,
+        zone:
+          comp.tier === 1 && r.position === 1
+            ? 'title'
+            : r.position <= comp.promotion
+              ? 'promotion'
+              : r.position > rows.length - comp.relegation
+                ? 'relegation'
+                : null,
       })),
     };
+  }
+
+  /** Competições do mundo: as do clube do diretor primeiro, depois por país e divisão. */
+  private competitionList(): CompetitionRef[] {
+    const career = this.world.career.clubId;
+    const home = career ? this.world.clubs[career]?.nation : this.world.region === 'eur' ? 'ENG' : 'BRA';
+    return Object.values(this.world.competitions)
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        shortName: c.shortName,
+        nation: c.nation,
+        type: c.type,
+        tier: c.tier,
+        season: c.season,
+        crossesYear: c.crossesYear ?? false,
+        mine: career !== null && c.clubIds.includes(career),
+      }))
+      .sort(
+        (a, b) =>
+          Number(b.mine) - Number(a.mine) ||
+          Number(b.nation === home) - Number(a.nation === home) ||
+          (a.nation < b.nation ? -1 : a.nation > b.nation ? 1 : 0) ||
+          Number(a.type === 'cup') - Number(b.type === 'cup') ||
+          a.tier - b.tier,
+      );
   }
 
   private fixtureList(competitionId: string | undefined, clubId: string | undefined): FixtureView[] {

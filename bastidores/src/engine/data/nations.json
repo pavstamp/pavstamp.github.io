@@ -34,5 +34,83 @@
     "name": "Portugal",
     "confederation": "UEFA",
     "foreignersPerMatch": null
+  },
+  {
+    "code": "ENG",
+    "name": "Inglaterra",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "ESP",
+    "name": "Espanha",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "ITA",
+    "name": "Itália",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "GER",
+    "name": "Alemanha",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "FRA",
+    "name": "França",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "NED",
+    "name": "Holanda",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "BEL",
+    "name": "Bélgica",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "CRO",
+    "name": "Croácia",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "DEN",
+    "name": "Dinamarca",
+    "confederation": "UEFA",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "SEN",
+    "name": "Senegal",
+    "confederation": "CAF",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "CIV",
+    "name": "Costa do Marfim",
+    "confederation": "CAF",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "MAR",
+    "name": "Marrocos",
+    "confederation": "CAF",
+    "foreignersPerMatch": null
+  },
+  {
+    "code": "NGA",
+    "name": "Nigéria",
+    "confederation": "CAF",
+    "foreignersPerMatch": null
   }
 ]

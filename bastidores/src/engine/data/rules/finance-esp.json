@@ -1,0 +1,98 @@
+{
+  "id": "esp",
+  "nation": "ESP",
+  "ffpRegime": "uefa",
+  "tv": {
+    "fixedPerClubCents": 3000000000,
+    "variablePoolCents": 90000000000
+  },
+  "prizeByPositionCents": [
+    2000000000,
+    1910000000,
+    1820000000,
+    1730000000,
+    1640000000,
+    1550000000,
+    1460000000,
+    1370000000,
+    1280000000,
+    1190000000,
+    1100000000,
+    1010000000,
+    919999999,
+    830000000,
+    740000000,
+    650000000,
+    560000000,
+    470000000,
+    380000000,
+    290000000
+  ],
+  "ticket": {
+    "referenceCents": 4000,
+    "minCents": 1333,
+    "maxCents": 32000,
+    "elasticity": 0.6
+  },
+  "membership": {
+    "referenceCents": 2500,
+    "minCents": 833,
+    "maxCents": 15000,
+    "baseRate": 25,
+    "exponent": 0.8,
+    "elasticity": 0.8,
+    "drift": 0.15
+  },
+  "merch": {
+    "referenceShirtCents": 9000,
+    "minCents": 3000,
+    "maxCents": 18000,
+    "shirtsPerThousandFans": 4,
+    "elasticity": 1.2
+  },
+  "sponsorship": {
+    "masterBaseCents": 400000000,
+    "masterTopCents": 6000000000,
+    "slotShares": {
+      "master": 1,
+      "back": 0.25,
+      "sleeve": 0.15,
+      "shorts": 0.1,
+      "naming": 0.35,
+      "kit": 0.4
+    },
+    "royaltyPctMin": 10,
+    "royaltyPctMax": 18
+  },
+  "operations": {
+    "baseYearCents": 100000000,
+    "perSeatYearCents": 2000,
+    "perReputationYearCents": 2000000,
+    "travelPerAwayCents": 4000000
+  },
+  "debt": {
+    "legacyAnnualBp": 400,
+    "legacyYears": 15,
+    "bankBaseAnnualBp": 700,
+    "bankRiskBp": 900,
+    "financeAttributeBp": 40,
+    "maxRevenueShare": 0.3,
+    "overdraftMonthlyBp": 200,
+    "overdraftRevenueShare": 0.08
+  },
+  "advance": {
+    "discountBp": 1000,
+    "financeAttributeBp": 50
+  },
+  "arrears": {
+    "garnishAfterDays": 60,
+    "garnishPct": 25
+  },
+  "budget": {
+    "reallocationWeeks": 50
+  },
+  "tierScale": [
+    1,
+    0.08
+  ]
+}
