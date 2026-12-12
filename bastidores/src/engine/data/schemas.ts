@@ -118,6 +118,36 @@ export const playerFileSchema = z.object({
 });
 export type PlayerFile = z.infer<typeof playerFileSchema>;
 
+/**
+ * Jogador real de um elenco importado (data/csv/players-*.csv). Atributos,
+ * personalidade, salário e valor são gerados no jogo a partir da habilidade.
+ */
+export const squadPlayerFileSchema = z.object({
+  id,
+  clubId: id,
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  knownAs: z.string().min(1).optional(),
+  birthDate: isoDate,
+  nationality: nationCode,
+  position: positionSchema,
+  foot: z.enum(['left', 'right', 'both']),
+  /** Fim do contrato com o dono; sem data, o fim da temporada seguinte. */
+  contractEnd: isoDate.optional(),
+  /** Emprestado por outro clube do jogo até a data. */
+  loan: z.object({ from: id, until: isoDate }).optional(),
+  ability: z.number().int().min(1).max(200),
+  potential: z.number().int().min(1).max(200),
+});
+export type SquadPlayerFile = z.infer<typeof squadPlayerFileSchema>;
+
+/** Um arquivo de elencos: o ano da coleta (as datas andam com o ano de início) e os jogadores. */
+export const squadFileSchema = z.object({
+  snapshotYear: z.number().int(),
+  players: z.array(squadPlayerFileSchema),
+});
+export type SquadFile = z.infer<typeof squadFileSchema>;
+
 export const FORMATIONS = ['4-3-3', '4-4-2', '4-2-3-1', '3-5-2'] as const;
 export const formationSchema = z.enum(FORMATIONS);
 export type Formation = z.infer<typeof formationSchema>;

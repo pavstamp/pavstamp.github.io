@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, gameDate } from '../core/gameDate';
+import { addDays, gameDate, toYmd } from '../core/gameDate';
 import { cents } from '../core/money';
 import { Engine, createWorld } from '../engine';
 import { openSave } from '../save/migrations';
@@ -286,6 +286,32 @@ describe('mercado: empréstimos, vendas e rescisões', () => {
 });
 
 describe('mercado: IA, olheiros e valores', () => {
+  it('a IA renova a maioria dos contratos três semanas antes do fim, na mesma data do ano', () => {
+    const w = createWorld({ seed: 'renova', startYear: 2027 });
+    const end = addDays(w.date, 23);
+    const ai = Object.values(w.players).filter((p) => p.clubId && p.clubId !== CAREER && !p.loan && p.contract);
+    for (const p of ai) p.contract!.endDate = end;
+    const mine = Object.values(w.players).filter((p) => p.clubId === CAREER && p.contract);
+    for (const p of mine) p.contract!.endDate = end;
+    const engine = new Engine(w);
+    expect(engine.execute({ type: 'takeJob', clubId: CAREER }).ok).toBe(true);
+    const before = new Map(ai.map((p) => [p.id, p.contract!.wageWeekly]));
+    engine.execute({ type: 'advanceDays', days: 3 });
+    const after = engine.snapshot();
+    // Quem mudou de clube na janela fica de fora da conta.
+    const stayed = ai.filter((p) => after.players[p.id]!.clubId === p.clubId);
+    const renewed = stayed.filter((p) => after.players[p.id]!.contract!.endDate > end);
+    expect(renewed.length / stayed.length).toBeGreaterThan(0.6);
+    expect(renewed.length).toBeLessThan(stayed.length);
+    for (const p of renewed) {
+      const c = after.players[p.id]!.contract!;
+      expect(toYmd(c.endDate)).toMatchObject({ month: toYmd(end).month, day: toYmd(end).day });
+      expect(c.wageWeekly).toBeGreaterThanOrEqual(before.get(p.id)! - 5_000);
+    }
+    // O clube do jogador não renova sozinho: isso é trabalho do diretor.
+    for (const p of mine) expect(after.players[p.id]!.contract!.endDate).toBe(end);
+  });
+
   it('a IA contrata na janela, respeitando elencos e verbas', () => {
     const engine = career('ia');
     engine.execute({ type: 'advanceTo', date: gameDate(2027, 3, 10) });

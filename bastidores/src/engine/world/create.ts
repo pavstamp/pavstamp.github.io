@@ -5,7 +5,7 @@ import { doubleRoundRobin, singleRoundRobin } from '../calendar/roundRobin';
 import { matchDate, roundSlots } from '../calendar/seasonCalendar';
 import type { CalendarTemplate, ClubFile, CompetitionFile } from '../data/schemas';
 import { byesFor, cupRoundDates, cupRounds, drawFirstRound } from '../competition/cup';
-import { generateCoach, generateSquad } from '../people/generate';
+import { generateCoach, generateSquad, realSquad } from '../people/generate';
 import type { Club, Coach, Competition, Dataset, Fixture, Player, Region, WorldState } from '../state/world';
 import { leagueMembers, loadGameData, type GameData } from './data';
 import { emptyMarket, initMarket } from './marketInit';
@@ -165,7 +165,10 @@ export function createWorld({ seed, startYear, dataset = 'fictional', region = '
     const club = clubFromFile(file);
     // Cada clube gera com seu próprio fluxo: mudar um clube não muda os outros.
     const clubRng = rng.fork(club.id);
-    for (const p of generateSquad({ rng: clubRng, today: start, clubId: club.id, clubReputation: club.reputation, nextId, nation: club.nation })) {
+    const ctx = { rng: clubRng, today: start, clubId: club.id, clubReputation: club.reputation, nextId, nation: club.nation };
+    const real = data.squads[club.id];
+    // Elenco real quando existe (as datas andam do ano da coleta para o ano de início).
+    for (const p of real ? realSquad(ctx, real, startYear - data.squadYear) : generateSquad(ctx)) {
       players[p.id] = p;
     }
     const coach = generateCoach(clubRng, `c-${club.id}`, club.id, club.reputation, start, club.nation);

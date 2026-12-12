@@ -61,6 +61,9 @@ export interface MarketHost {
   canRegister(clubId: string): boolean;
 }
 
+/** Dias antes do fim do contrato em que a IA decide renovar. */
+const AI_RENEWAL_NOTICE_DAYS = 21;
+
 const fail = (code: EngineErrorCode): MarketResult => ({ ok: false, code });
 const done = (events: DomainEvent[]): MarketResult => ({ ok: true, events });
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
@@ -599,6 +602,30 @@ export class MarketService {
     return done([{ type: 'offerUpdated', offerId: o.id, status: 'accepted' }, event]);
   }
 
+  /**
+   * Renovação de um clube da IA: quase sempre fica quem está no nível do
+   * elenco; veteranos e reservas bem abaixo da média saem mais. O salário sobe
+   * até 10% e o contrato ganha anos na mesma data (30/06 na Europa).
+   */
+  private aiRenewal(p: Player): Contract | null {
+    if (!p.clubId || !p.contract) return null;
+    const age = ageOn(p.birthDate, this.today);
+    const squad = this.host.squadOf(p.clubId);
+    const mean = squad.reduce((s, x) => s + x.ability, 0) / Math.max(1, squad.length);
+    let chance = age >= 34 ? 0.25 : age >= 31 ? 0.6 : 0.85;
+    if (p.ability < mean - 20) chance *= 0.4;
+    if (squad.length <= 20) chance = Math.max(chance, 0.9);
+    if (!this.host.rng.chance(chance)) return null;
+    const [minY, maxY] = yearsRange(age);
+    const { year, month, day } = toYmd(p.contract.endDate);
+    const years = this.host.rng.int(minY, Math.min(maxY, 3));
+    return {
+      wageWeekly: cents(Math.round((p.contract.wageWeekly * (1 + this.host.rng.int(0, 10) / 100)) / 5_000) * 5_000),
+      endDate: gameDate(year + years, month, month === 2 && day === 29 ? 28 : day),
+      releaseClause: null,
+    };
+  }
+
   private aiContract(p: Player, club: Club): Contract {
     const [minY, maxY] = yearsRange(ageOn(p.birthDate, this.today));
     return { wageWeekly: expectedWeeklyWage(p.ability, club.reputation), endDate: contractEndFor(this.today, this.host.rng.int(minY, maxY)), releaseClause: null };
@@ -631,6 +658,14 @@ export class MarketService {
         const p = this.world.players[a.playerId];
         if (p) events.push(this.move(p, a.toClubId, 'free', null, a.contract));
       }
+    }
+
+    // A IA renova a maioria dos contratos três semanas antes do fim.
+    for (const p of Object.values(this.world.players)) {
+      if (p.loan || !p.clubId || p.clubId === this.careerId || !p.contract) continue;
+      if (p.contract.endDate - today !== AI_RENEWAL_NOTICE_DAYS) continue;
+      const renewed = this.aiRenewal(p);
+      if (renewed) p.contract = renewed;
     }
 
     for (const p of Object.values(this.world.players)) {

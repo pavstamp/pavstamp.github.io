@@ -410,9 +410,12 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 - **Duas regiões de início**: no Brasil a carreira começa em janeiro, na Europa
   em julho. Cada competição usa a primeira temporada que começa a partir da
   data inicial; temporadas europeias aparecem como "2027/28".
-- **Elencos gerados por país**: nacionalidades e nomes conforme a liga, com
-  bancos de nomes de 14 países novos. Contratos europeus vencem em 30 de junho.
-  Técnicos, funcionários, agentes e livres saem dos seis países.
+- **Elencos reais** (complemento pedido depois da Fase 5): 6.525 jogadores dos
+  258 clubes, com nome, nascimento, nacionalidade, posição, pé, contrato e
+  empréstimos entre clubes do jogo. Ver a seção "Elencos reais" abaixo.
+- **Pessoas geradas por país**: técnicos, funcionários, agentes, jogadores
+  livres e quem completa elencos curtos têm nomes e nacionalidades do país
+  (bancos de nomes de 14 países novos). Contratos europeus vencem em 30 de junho.
 - **Finanças por país e divisão**: regras em `finance-{eng,esp,ita,ger,fra}.json`
   e escala por divisão (`tierScale`) aplicada a TV, premiação e custo de
   operação. Inglaterra e UEFA julgam o fair play no fim da temporada da liga.
@@ -436,7 +439,7 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 2. **Fora desta fase**: Série D, estaduais, League One e League Two e as copas
    continentais.
 3. **Copas em jogo único** às quartas-feiras, sem ida e volta.
-4. **Jogadores continuam gerados**: o CSV traz apenas clubes.
+4. **Técnicos e funcionários continuam gerados**; os jogadores são reais.
 5. **Dinheiro na escala do jogo**: receitas e salários são proporcionais entre
    si, não cópias das receitas reais.
 6. **Relatório completo de partida** só nas competições do clube do jogador
@@ -455,6 +458,65 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
   dá fase a ela; entra junto com a Fase 6 ou 7).
 - Janela de transferências por país para os clubes da IA.
 - Divisão do pacote JavaScript (o principal tem ~950 kB).
+
+## Elencos reais (complemento da Fase 5)
+
+O roadmap não tinha fase para jogadores reais (o GDD só diz "ir trocando por
+dados reais aos poucos"); entraram a pedido, logo depois da Fase 5.
+
+### Feito
+
+- **Fonte**: export aberto do Transfermarkt em
+  github.com/salimt/football-datasets, coletado em setembro de 2025 (elencos de
+  2025/26). O repositório não declara licença; usamos só fatos (nome,
+  nascimento, nacionalidade, posição, pé, contrato, empréstimo) e o valor de
+  mercado para estimar a habilidade. Nenhuma foto, endereço ou texto do site.
+- **Pipeline** (GDD 11.1): `data/csv/tm-clubs.csv` liga cada clube ao id do
+  Transfermarkt; `node scripts/extract-squads.ts <datalake/transfermarkt>` gera
+  `data/csv/players-<país>.csv`; `npm run data:import` valida e grava
+  `src/engine/data/real/players-<país>.json`. As planilhas são editáveis à mão:
+  habilidade e potencial são colunas.
+- **Habilidade**: inversa da fórmula de valor do jogo, a partir do valor de
+  mercado e da idade, com uma escala única (1 € real ≈ 0,63 € no jogo)
+  calibrada para a média de cada elenco ficar perto da do gerador. Acima de 150
+  a escala comprime, para as estrelas não encostarem no teto: Haaland e Mbappé
+  ficam em 182, Saka em 181. Potencial = habilidade + margem pela idade.
+- **No jogo**: atributos e personalidade são gerados em torno da habilidade e da
+  posição; salário e valor seguem as fórmulas do jogo. Datas andam do ano da
+  coleta para o ano de início (2025 → 2027): idades e anos de contrato ficam
+  como na coleta. Contrato sem data vence no fim da temporada seguinte.
+- **Elencos curtos** (Maranhão tem 3 jogadores na base, Confiança 10) são
+  completados com jogadores gerados do nível médio do elenco: mínimo de 22, com
+  3 goleiros e as posições básicas. Elenco máximo importado: 30.
+- **Folha**: a de cada elenco real soma o mesmo que o elenco gerado somaria para
+  o clube, porque as finanças da Fase 4 foram calibradas assim. Dentro do
+  elenco, quem é melhor ganha mais.
+- **Renovação da IA** (faltava desde a Fase 2): três semanas antes do fim, os
+  clubes da IA renovam a maioria dos contratos (veteranos e reservas bem abaixo
+  da média saem mais), com até 10% de aumento e a mesma data no ano. Sem isso,
+  os contratos brasileiros que vencem juntos em dezembro esvaziavam os elencos.
+- **Temporada simulada** com elencos reais: 2,4 a 3,0 gols por jogo; Arsenal,
+  Barcelona e Milan no topo em um mundo, Flamengo e Corinthians no outro.
+- 8 testes novos: 247 no total.
+
+### Decisões
+
+1. **Valores de mercado não são copiados**: viram habilidade, e o jogo calcula o
+   próprio valor (o do Saka fica em € 32,9 mi).
+2. **Agentes reais ficam de fora**: os jogadores recebem agentes gerados.
+3. **Empréstimo**: o clube que recebe paga 100% do salário; empréstimo que já
+   teria acabado na data de início devolve o jogador ao dono.
+4. **Nomes**: o nome curto do site vira apelido quando tem uma palavra só
+   (Pedri; "Vinicius Junior", com duas, não). Uns poucos registros sem nome usam o endereço
+   do perfil, o que perde acentos e apóstrofos (Nico Oreilly).
+5. **Jogadores emprestados para fora dos 258 clubes** não entram.
+
+### Ainda não feito
+
+- Técnicos, funcionários e agentes reais.
+- Fotos e escudos.
+- Atualizar a coleta quando sair um export mais novo (basta rodar os dois
+  scripts).
 
 ## Próximo: Fase 6 · Clube vivo
 

@@ -53,6 +53,12 @@ import clubs_ger from '../data/real/clubs-ger.json';
 import fin_ger from '../data/rules/finance-ger.json';
 import clubs_fra from '../data/real/clubs-fra.json';
 import fin_fra from '../data/rules/finance-fra.json';
+import players_bra from '../data/real/players-bra.json';
+import players_eng from '../data/real/players-eng.json';
+import players_esp from '../data/real/players-esp.json';
+import players_ita from '../data/real/players-ita.json';
+import players_ger from '../data/real/players-ger.json';
+import players_fra from '../data/real/players-fra.json';
 import {
   calendarTemplateSchema,
   clubFileSchema,
@@ -62,7 +68,9 @@ import {
   simParamsSchema,
   financeRulesSchema,
   ffpRulesSchema,
+  squadFileSchema,
   type CalendarTemplate,
+  type SquadPlayerFile,
   type ClubFile,
   type CompetitionFile,
   type NationFile,
@@ -88,12 +96,18 @@ export interface GameData {
   /** Regras financeiras por país (código de 3 letras). */
   readonly financeRules: Readonly<Record<string, FinanceRules>>;
   readonly ffpRules: readonly FfpRules[];
+  /** Elencos reais por clube (só no mundo real); clube sem elenco é gerado. */
+  readonly squads: Readonly<Record<string, readonly SquadPlayerFile[]>>;
+  /** Ano da coleta dos elencos: as datas andam para o ano de início do jogo. */
+  readonly squadYear: number;
 }
 
 const COMPETITIONS: readonly (readonly [string, unknown])[] = [['bra-serie-a', comp_bra_serie_a], ['bra-serie-b', comp_bra_serie_b], ['bra-serie-c', comp_bra_serie_c], ['bra-copa', comp_bra_copa], ['eng-premier', comp_eng_premier], ['eng-championship', comp_eng_championship], ['eng-fa-cup', comp_eng_fa_cup], ['esp-laliga', comp_esp_laliga], ['esp-laliga2', comp_esp_laliga2], ['esp-copa', comp_esp_copa], ['ita-serie-a', comp_ita_serie_a], ['ita-serie-b', comp_ita_serie_b], ['ita-coppa', comp_ita_coppa], ['ger-bundesliga', comp_ger_bundesliga], ['ger-bundesliga2', comp_ger_bundesliga2], ['ger-pokal', comp_ger_pokal], ['fra-ligue1', comp_fra_ligue1], ['fra-ligue2', comp_fra_ligue2], ['fra-coupe', comp_fra_coupe]];
 const CALENDARS: readonly (readonly [string, unknown])[] = [['bra-serie-b', cal_bra_serie_b], ['bra-serie-c', cal_bra_serie_c], ['bra-copa', cal_bra_copa], ['eng-premier', cal_eng_premier], ['eng-championship', cal_eng_championship], ['eng-fa-cup', cal_eng_fa_cup], ['esp-laliga', cal_esp_laliga], ['esp-laliga2', cal_esp_laliga2], ['esp-copa', cal_esp_copa], ['ita-serie-a', cal_ita_serie_a], ['ita-serie-b', cal_ita_serie_b], ['ita-coppa', cal_ita_coppa], ['ger-bundesliga', cal_ger_bundesliga], ['ger-bundesliga2', cal_ger_bundesliga2], ['ger-pokal', cal_ger_pokal], ['fra-ligue1', cal_fra_ligue1], ['fra-ligue2', cal_fra_ligue2], ['fra-coupe', cal_fra_coupe]];
 const REAL_CLUBS: readonly (readonly [string, unknown])[] = [['real/clubs-bra.json', clubs_bra], ['real/clubs-eng.json', clubs_eng], ['real/clubs-esp.json', clubs_esp], ['real/clubs-ita.json', clubs_ita], ['real/clubs-ger.json', clubs_ger], ['real/clubs-fra.json', clubs_fra]];
 const FINANCE: readonly (readonly [string, unknown])[] = [['rules/finance-bra.json', fin_bra], ['rules/finance-eng.json', fin_eng], ['rules/finance-esp.json', fin_esp], ['rules/finance-ita.json', fin_ita], ['rules/finance-ger.json', fin_ger], ['rules/finance-fra.json', fin_fra]];
+
+const SQUADS: readonly (readonly [string, unknown])[] = [['real/players-bra.json', players_bra], ['real/players-eng.json', players_eng], ['real/players-esp.json', players_esp], ['real/players-ita.json', players_ita], ['real/players-ger.json', players_ger], ['real/players-fra.json', players_fra]];
 
 const cache: Partial<Record<Dataset, GameData>> = {};
 
@@ -117,6 +131,10 @@ export function loadGameData(dataset: Dataset = 'fictional'): GameData {
     (a, b) => Number(a.type === 'cup') - Number(b.type === 'cup'),
   );
   validateReferences(clubs, competitions, nations);
+  const squadFiles = real ? SQUADS.map(([name, raw]) => parseDataFile(squadFileSchema, raw, name)) : [];
+  const squads: Record<string, SquadPlayerFile[]> = {};
+  for (const p of squadFiles.flatMap((f) => f.players)) (squads[p.clubId] ??= []).push(p);
+  validateSquads(squads, clubs);
   const data: GameData = {
     dataset,
     nations,
@@ -126,6 +144,8 @@ export function loadGameData(dataset: Dataset = 'fictional'): GameData {
     simParams: Object.fromEntries(sims.map((s) => [s.id, s])),
     financeRules: Object.fromEntries(finances.filter((f) => real || f.nation === 'BRA').map((f) => [f.nation, f])),
     ffpRules,
+    squads,
+    squadYear: squadFiles[0]?.snapshotYear ?? 0,
   };
   for (const comp of competitions) {
     if (!data.calendars[comp.calendarId]) throw new Error(`${comp.id}: calendário desconhecido ${comp.calendarId}`);
@@ -165,5 +185,20 @@ export function validateReferences(clubs: readonly ClubFile[], competitions: rea
     }
     const members = leagueMembers(clubs, comp);
     if (members.length !== comp.teams) throw new Error(`${comp.id}: ${members.length} clubes, esperado ${comp.teams}`);
+  }
+}
+
+/** Elencos: clubes e jogadores únicos, clubes de origem de empréstimo conhecidos. */
+export function validateSquads(squads: Readonly<Record<string, readonly SquadPlayerFile[]>>, clubs: readonly ClubFile[]): void {
+  const clubIds = new Set(clubs.map((c) => c.id));
+  const seen = new Set<string>();
+  for (const [clubId, players] of Object.entries(squads)) {
+    if (!clubIds.has(clubId)) throw new Error(`elenco de clube desconhecido: ${clubId}`);
+    for (const p of players) {
+      if (seen.has(p.id)) throw new Error(`jogador duplicado: ${p.id}`);
+      seen.add(p.id);
+      if (p.loan && !clubIds.has(p.loan.from)) throw new Error(`${p.id}: empréstimo de clube desconhecido ${p.loan.from}`);
+      if (p.potential < p.ability) throw new Error(`${p.id}: potencial abaixo da habilidade`);
+    }
   }
 }

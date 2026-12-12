@@ -1,0 +1,259 @@
+club,tmId,tmName
+flamengo,614,CR Flamengo
+palmeiras,1023,Sociedade Esportiva Palmeiras
+botafogo,537,Botafogo de Futebol e Regatas
+sao-paulo,585,São Paulo Futebol Clube
+corinthians,199,Sport Club Corinthians Paulista
+atletico-mg,330,Clube Atlético Mineiro
+fluminense,2462,Fluminense Football Club
+internacional,6600,Sport Club Internacional
+cruzeiro,609,Cruzeiro Esporte Clube
+gremio,210,Grêmio Foot-Ball Porto Alegrense
+santos,221,Santos FC
+vasco,978,Clube de Regatas Vasco da Gama
+bahia,10010,Esporte Clube Bahia
+athletico-pr,679,Club Athletico Paranaense
+bragantino,8793,Red Bull Bragantino
+vitoria,2125,Esporte Clube Vitória
+coritiba,776,Coritiba Foot Ball Club
+mirassol,3876,Mirassol Futebol Clube (SP)
+chapecoense,17776,Associação Chapecoense de Futebol
+remo,10997,Clube do Remo (PA)
+fortaleza,10870,Fortaleza Esporte Clube
+ceara,2029,Ceará Sporting Club
+sport,8718,Sport Club do Recife
+juventude,10492,Esporte Clube Juventude
+goias,3197,Goiás EC
+america-mg,2863,América Futebol Clube (MG)
+cuiaba,28022,Cuiabá Esporte Clube (MT)
+criciuma,7178,Criciúma Esporte Clube
+atletico-go,15172,Atlético Clube Goianiense
+avai,2035,Avaí FC
+novorizontino,37474,Grêmio Novorizontino
+crb,11449,Clube de Regatas Brasil (AL)
+vila-nova,5677,Vila Nova Futebol Clube (GO)
+ponte-preta,1134,Associação Atlética Ponte Preta
+nautico,2646,Clube Náutico Capibaribe
+operario-pr,27214,Operário Ferroviário Esporte Clube (PR)
+londrina,1693,Londrina Esporte Clube (PR)
+botafogo-sp,9030,Botafogo FC
+sao-bernardo,16439,São Bernardo FC
+athletic-club,64918,Athletic Club
+paysandu,6347,Paysandu SC
+santa-cruz,1785,Santa Cruz FC (PE)
+guarani,1755,Guarani Futebol Clube (SP)
+figueirense,4064,Figueirense Futebol Clube
+amazonas,87727,Amazonas FC
+volta-redonda,4176,Volta Redonda Futebol Clube (RJ)
+ferroviaria,15882,Ferroviária
+caxias,9141,SER Caxias do Sul (RS)
+abc,7209,ABC Futebol Clube (RN)
+botafogo-pb,17964,Botafogo FC
+confianca,3280,AD Confiança
+maranhao,34293,Maranhão AC
+brusque,14390,Brusque Futebol Clube (SC)
+floresta,65477,Floresta Esporte Clube (CE)
+ypiranga,16869,Ypiranga FC
+itabaiana,8547,Associação Olímpica de Itabaiana (SE)
+maringa,33003,Maringá FC
+inter-limeira,308,AA Internacional de Limeira
+anapolis,17568,Anápolis FC
+barra-sc,52519,Barra FC
+manchester-city,281,Manchester City
+liverpool,31,Liverpool FC
+arsenal,11,Arsenal FC
+chelsea,631,Chelsea FC
+manchester-united,985,Manchester United
+tottenham,148,Tottenham Hotspur
+newcastle,762,Newcastle United
+aston-villa,405,Aston Villa
+brighton,1237,Brighton & Hove Albion
+west-ham,379,West Ham United
+nottingham-forest,703,Nottingham Forest
+crystal-palace,873,Crystal Palace
+bournemouth,989,AFC Bournemouth
+fulham,931,Fulham FC
+brentford,1148,Brentford FC
+everton,29,Everton FC
+wolves,543,Wolverhampton Wanderers
+leeds,399,Leeds United
+sunderland,289,Sunderland AFC
+burnley,1132,Burnley FC
+leicester,1003,Leicester City
+southampton,180,Southampton FC
+ipswich,677,Ipswich Town
+sheffield-united,350,Sheffield United
+west-brom,984,West Bromwich Albion
+middlesbrough,641,Middlesbrough FC
+norwich,1123,Norwich City
+watford,1010,Watford FC
+coventry,990,Coventry City
+stoke,512,Stoke City
+swansea,2288,Swansea City
+birmingham,337,Birmingham City
+hull,3008,Hull City
+derby,22,Derby County
+sheffield-wednesday,1035,Sheffield Wednesday
+wrexham,1112,Wrexham AFC
+blackburn,164,Blackburn Rovers
+bristol-city,698,Bristol City
+queens-park-rangers,1039,Queens Park Rangers
+millwall,1028,Millwall FC
+preston,466,Preston North End
+portsmouth,1020,Portsmouth FC
+charlton,358,Charlton Athletic
+oxford-united,988,Oxford United
+real-madrid,418,Real Madrid
+barcelona,131,FC Barcelona
+atletico-madrid,13,Atlético de Madrid
+athletic-bilbao,621,Athletic Bilbao
+villarreal,1050,Villarreal CF
+real-sociedad,681,Real Sociedad
+real-betis,150,Real Betis Balompié
+sevilla,368,Sevilla FC
+valencia,1049,Valencia CF
+girona,12321,Girona FC
+celta,940,Celta de Vigo
+osasuna,331,CA Osasuna
+mallorca,237,RCD Mallorca
+getafe,3709,Getafe CF
+rayo-vallecano,367,Rayo Vallecano
+espanyol,714,RCD Espanyol Barcelona
+alaves,1108,Deportivo Alavés
+levante,3368,Levante UD
+elche,1531,Elche CF
+real-oviedo,2497,Real Oviedo
+las-palmas,472,UD Las Palmas
+leganes,1244,CD Leganés
+real-valladolid,366,Real Valladolid CF
+deportivo,897,Deportivo de La Coruña
+malaga,1084,Málaga CF
+granada,16795,Granada CF
+almeria,3302,UD Almería
+cadiz,2687,Cádiz CF
+sporting-gijon,2448,Sporting Gijón
+real-zaragoza,142,Real Zaragoza
+racing-santander,630,Racing Santander
+eibar,1533,SD Eibar
+huesca,5358,SD Huesca
+albacete,1532,Albacete Balompié
+burgos,1536,Burgos CF
+castellon,2502,CD Castellón
+cordoba,993,Córdoba CF
+mirandes,13222,CD Mirandés
+andorra,10718,FC Andorra
+cultural-leonesa,4542,Cultural Leonesa
+ceuta,8568,AD Ceuta FC
+real-sociedad-b,9899,Real Sociedad B
+psg,583,Paris Saint-Germain
+marseille,244,Olympique Marseille
+monaco,162,AS Monaco
+lille,1082,LOSC Lille
+lyon,1041,Olympique Lyon
+nice,417,OGC Nice
+lens,826,RC Lens
+rennes,273,Stade Rennais FC
+strasbourg,667,RC Strasbourg Alsace
+brest,3911,Stade Brestois 29
+toulouse,415,FC Toulouse
+nantes,995,FC Nantes
+lorient,1158,FC Lorient
+auxerre,290,AJ Auxerre
+angers,1420,Angers SCO
+le-havre,738,Le Havre AC
+metz,347,FC Metz
+paris-fc,10004,Paris FC
+saint-etienne,618,AS Saint-Étienne
+montpellier,969,Montpellier HSC
+reims,1421,Stade Reims
+bastia,595,SC Bastia
+guingamp,855,EA Guingamp
+amiens,1416,Amiens SC
+clermont,3524,Clermont Foot 63
+troyes,1095,ESTAC Troyes
+laval,1080,Stade Lavallois
+grenoble,1290,Grenoble Foot 38
+pau,3166,Pau FC
+rodez,11273,Rodez AF
+annecy,30204,FC Annecy
+dunkerque,9202,USL Dunkerque
+red-star,1154,Red Star FC
+le-mans,1164,Le Mans FC
+nancy,1159,AS Nancy-Lorraine
+boulogne,7042,US Boulogne
+bayern,27,Bayern Munich
+borussia-dortmund,16,Borussia Dortmund
+bayer-leverkusen,15,Bayer 04 Leverkusen
+rb-leipzig,23826,RB Leipzig
+eintracht-frankfurt,24,Eintracht Frankfurt
+vfb-stuttgart,79,VfB Stuttgart
+freiburg,60,SC Freiburg
+wolfsburg,82,VfL Wolfsburg
+borussia-monchengladbach,18,Borussia Mönchengladbach
+hoffenheim,533,TSG 1899 Hoffenheim
+mainz,39,1.FSV Mainz 05
+werder-bremen,86,SV Werder Bremen
+union-berlin,89,1.FC Union Berlin
+augsburg,167,FC Augsburg
+hamburger-sv,41,Hamburger SV
+koln,3,1.FC Köln
+st-pauli,35,FC St. Pauli
+heidenheim,2036,1.FC Heidenheim 1846
+schalke,33,FC Schalke 04
+hertha,44,Hertha BSC
+holstein-kiel,269,Holstein Kiel
+bochum,80,VfL Bochum
+fortuna-dusseldorf,38,Fortuna Düsseldorf
+hannover,42,Hannover 96
+kaiserslautern,2,1.FC Kaiserslautern
+nurnberg,4,1.FC Nuremberg
+karlsruher,48,Karlsruher SC
+darmstadt,105,SV Darmstadt 98
+paderborn,127,SC Paderborn 07
+magdeburg,187,1.FC Magdeburg
+greuther-furth,65,SpVgg Greuther Fürth
+elversberg,64,SV 07 Elversberg
+arminia-bielefeld,10,Arminia Bielefeld
+dynamo-dresden,129,SG Dynamo Dresden
+eintracht-braunschweig,23,Eintracht Braunschweig
+preussen-munster,91,Preußen Münster
+inter,46,Inter Milan
+milan,5,AC Milan
+juventus,506,Juventus FC
+napoli,6195,SSC Napoli
+atalanta,800,Atalanta BC
+roma,12,AS Roma
+lazio,398,SS Lazio
+fiorentina,430,ACF Fiorentina
+bologna,1025,Bologna FC 1909
+como,1047,Como 1907
+torino,416,Torino FC
+udinese,410,Udinese Calcio
+genoa,252,Genoa CFC
+cagliari,1390,Cagliari Calcio
+hellas-verona,276,Hellas Verona
+parma,130,Parma Calcio 1913
+lecce,1005,US Lecce
+sassuolo,6574,US Sassuolo
+pisa,4172,Pisa Sporting Club
+cremonese,2239,US Cremonese
+monza,2919,AC Monza
+venezia,607,Venezia FC
+empoli,749,FC Empoli
+sampdoria,1038,UC Sampdoria
+palermo,458,Palermo FC
+frosinone,8970,Frosinone Calcio
+spezia,3522,Spezia Calcio
+bari,332,SSC Bari
+modena,1385,Modena FC
+cesena,1429,Cesena FC
+catanzaro,4097,US Catanzaro
+padova,3037,Calcio Padova
+reggiana,5621,AC Reggiana 1919
+mantova,2581,Mantova 1911
+avellino,2331,US Avellino 1912
+pescara,2921,Delfino Pescara 1936
+juve-stabia,5587,SS Juve Stabia
+carrarese,4159,Carrarese Calcio 1908
+sudtirol,4554,FC Südtirol
+virtus-entella,20519,Virtus Entella
