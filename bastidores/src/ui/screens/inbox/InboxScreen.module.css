@@ -1,0 +1,157 @@
+.split {
+  display: grid;
+  grid-template-columns: minmax(260px, 360px) minmax(0, 1fr);
+  min-height: 480px;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.list {
+  max-height: calc(100vh - 260px);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--line);
+  list-style: none;
+}
+
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.listEmpty {
+  padding: var(--sp-4);
+  color: var(--text-2);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--sp-3) var(--sp-4);
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-in);
+}
+
+.row:hover {
+  background: var(--surface-2);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.rowSelected {
+  border-left-color: var(--accent);
+  background: var(--surface-2);
+}
+
+.rowUnread {
+  color: var(--text);
+}
+
+.rowUnread .rowSubject {
+  font-weight: var(--fw-medium);
+}
+
+.rowTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-meta);
+}
+
+.rowFrom {
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowDate {
+  color: var(--text-3);
+}
+
+.rowSubject {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rowOpen {
+  color: var(--warn);
+  font-size: var(--fs-meta);
+}
+
+.detail {
+  min-width: 0;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 68ch;
+  padding: var(--sp-6);
+}
+
+.messageHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.subject {
+  margin: 0;
+  font-size: 20px;
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-tight);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.body {
+  margin: 0;
+  line-height: var(--lh-body);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.closed {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}

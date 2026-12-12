@@ -80,6 +80,18 @@ export function PlayerPanel({ id }: { id: string }) {
             <dd>{t(`foot.${p.foot}`)}</dd>
           </div>
           <div>
+            <dt>{t('player.agent')}</dt>
+            <dd>
+              {p.agent ? (
+                <button type="button" className={styles.linkButton} onClick={() => open({ kind: 'agent', id: p.agent!.id })}>
+                  {p.agent.name}
+                </button>
+              ) : (
+                t('player.agentNone')
+              )}
+            </dd>
+          </div>
+          <div>
             <dt>{t('player.status')}</dt>
             <dd className={p.injury ? styles.negText : p.suspended ? styles.warnText : undefined}>
               {p.injury

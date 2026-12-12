@@ -10,15 +10,11 @@ import { useGameActions } from '../../hooks/useGameActions';
 import { usePanel } from '../../stores/panel';
 import { useSession } from '../../stores/session';
 import { formatDateLong, formatDateShort } from '../../format';
+import { RelationCard } from './RelationCard';
 import styles from './HomeScreen.module.css';
 
 const ROLES = ['president', 'coach', 'dressingRoom', 'fans', 'board'] as const;
 const LAST_RESULTS = 5;
-
-/** Nível da relação (0 a 100) em 5 faixas: hostil, frio, neutro, cordial, aliado. */
-function relationBand(value: number): number {
-  return Math.min(4, Math.floor(value / 20));
-}
 
 /** Mesa do diretor. Sem clube, mostra a estrutura real com tudo vago. */
 export function HomeScreen() {
@@ -31,6 +27,7 @@ export function HomeScreen() {
   const clubId = summary?.club?.id;
   const fixtures = useEngineQuery('fixtures', clubId ? { clubId } : {}, Boolean(clubId));
   const competition = useEngineQuery('competition', {});
+  const relations = useEngineQuery('relations', {}, Boolean(clubId));
   const ymd = summary ? toYmd(summary.date) : null;
   const month = useEngineQuery(
     'calendar',
@@ -52,26 +49,32 @@ export function HomeScreen() {
     <Screen>
       <ScreenHeader title={t('nav.items.home')} subtitle={subtitle} />
 
-      <Section id="home-relations" label={t('screens.home.relationsTitle')} aside={summary.relations ? undefined : t('screens.home.relationsAside')}>
+      <Section
+        id="home-relations"
+        label={t('screens.home.relationsTitle')}
+        aside={
+          summary.goal
+            ? t('screens.home.goal', { goal: t(`expectation.${summary.goal.expectation}`), position: summary.goal.position })
+            : summary.relations
+              ? undefined
+              : t('screens.home.relationsAside')
+        }
+      >
         <Panel>
           <div className={styles.relations}>
-            {ROLES.map((role) => {
-              const value = summary.relations?.[role];
-              const band = value === undefined ? -1 : relationBand(value);
-              return (
-                <div key={role} className={styles.person}>
-                  <span className={styles.role}>{t(`screens.home.roles.${role}`)}</span>
-                  <span className={[styles.state, value !== undefined && styles.stateOn].filter(Boolean).join(' ')}>
-                    {value === undefined ? t('screens.home.relationsVacant') : t('relations.neutral')}
-                  </span>
-                  <div className={styles.scale} role="img" aria-label={t('screens.home.relationsScale')}>
-                    {[0, 1, 2, 3, 4].map((i) => (
-                      <span key={i} className={i === band ? styles.scaleOn : undefined} />
-                    ))}
+            {clubId && relations && relations.length > 0
+              ? relations.map((r) => <RelationCard key={r.key} relation={r} />)
+              : ROLES.map((role) => (
+                  <div key={role} className={styles.person}>
+                    <span className={styles.role}>{t(`screens.home.roles.${role}`)}</span>
+                    <span className={styles.state}>{t('screens.home.relationsVacant')}</span>
+                    <div className={styles.scale} role="img" aria-label={t('screens.home.relationsScale')}>
+                      {[0, 1, 2, 3, 4].map((i) => (
+                        <span key={i} />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                ))}
           </div>
         </Panel>
       </Section>
@@ -86,6 +89,22 @@ export function HomeScreen() {
               </div>
               {summary.club && pendingTotal > 0 ? (
                 <>
+                  {summary.pending['inbox'] ? (
+                    <div className={styles.pendingRow}>
+                      <span className={styles.deadline}>{t('screens.home.pendingNow')}</span>
+                      <span>{t('screens.home.pendingInbox', { count: summary.pending['inbox'] })}</span>
+                      <Button variant="primary" onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'inbox' } })}>
+                        {t('screens.home.pendingInboxAction')}
+                      </Button>
+                    </div>
+                  ) : null}
+                  {summary.pending['coach'] ? (
+                    <div className={styles.pendingRow}>
+                      <span className={styles.deadline}>{t('screens.home.pendingNow')}</span>
+                      <span>{t('screens.home.pendingCoach', { count: summary.pending['coach'] })}</span>
+                      <Button onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'coach' } })}>{t('screens.home.pendingCoachAction')}</Button>
+                    </div>
+                  ) : null}
                   {summary.pending['market'] ? (
                     <div className={styles.pendingRow}>
                       <span className={styles.deadline}>{summary.window.open && summary.window.closesOn ? formatDateShort(summary.window.closesOn, t) : t('screens.home.pendingNow')}</span>

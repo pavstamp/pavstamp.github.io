@@ -1,0 +1,27 @@
+.spark {
+  display: block;
+  overflow: visible;
+  color: var(--text-2);
+}
+
+.mid {
+  stroke: var(--line);
+  stroke-dasharray: 2 3;
+  stroke-width: 1;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.dot {
+  fill: currentColor;
+}
+
+.empty {
+  display: block;
+}

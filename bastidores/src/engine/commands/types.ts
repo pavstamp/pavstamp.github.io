@@ -207,6 +207,8 @@ export interface ShellSummary {
   /** Pendências por item da barra lateral, só onde há ação a tomar. */
   readonly pending: Readonly<Record<string, number>>;
   readonly relations: Readonly<Record<RelationKey, number>> | null;
+  /** Meta da temporada no clube atual. */
+  readonly goal: { readonly expectation: ExpectationKey; readonly position: number } | null;
   readonly seasonOver: boolean;
   readonly window: WindowStatus;
 }
@@ -534,7 +536,7 @@ export interface RelationView {
   readonly since: GameDate | null;
   /** Valores semanais (até 8) e o atual por último. */
   readonly history: readonly number[];
-  /** O que quer agora (chave em `relations.want.<key>`). */
+  /** O que quer agora (chave em `relations.want.<relação>.<key>`). */
   readonly want: { readonly key: string; readonly params: MessageParams } | null;
   /** Por que mudou por último (chave em `relations.reasons.<reason>`). */
   readonly why: { readonly reason: string; readonly params: MessageParams; readonly delta: number; readonly date: GameDate } | null;

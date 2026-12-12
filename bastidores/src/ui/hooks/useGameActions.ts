@@ -48,6 +48,9 @@ export function useGameActions() {
       const moves = result.events.filter((e) => e.type === 'transferCompleted' && e.involvesCareerClub).length;
       if (moves) toasts.push(t('contracts.toast.moves', { count: moves }), 'neutral');
       if (result.events.some((e) => e.type === 'windowClosing')) toasts.push(t('market.toast.windowClosing'), 'neutral');
+      const important = result.events.filter((e) => e.type === 'message' && e.important).length;
+      if (important) toasts.push(t('inbox.toast', { count: important }), 'neutral');
+      if (result.events.some((e) => e.type === 'directorFired')) toasts.push(t('inbox.fired'), 'neg');
     }
 
     /** Depois de um jogo do clube, a súmula abre sozinha no painel lateral. */

@@ -75,7 +75,15 @@
       "pendingSixMonths": "6 months",
       "pendingContracts_one": "{{count}} contract expires within six months",
       "pendingContracts_other": "{{count}} contracts expire within six months",
-      "pendingContractsAction": "View contracts"
+      "pendingContractsAction": "View contracts",
+      "pendingInbox_one": "{{count}} important unread message",
+      "pendingInbox_other": "{{count}} important unread messages",
+      "pendingInboxAction": "Read messages",
+      "pendingCoach_one": "{{count}} coach request awaiting reply",
+      "pendingCoach_other": "{{count}} coach requests awaiting reply",
+      "pendingCoachAction": "View coach",
+      "goal": "Target: {{goal}} (top {{position}})",
+      "relationsOpen": "See details for {{role}}"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -212,7 +220,25 @@
     "scoutsBusy": "Every scout is out. Wait for one to come back.",
     "alreadyKnown": "The club already knows this player well.",
     "alreadyScouting": "A scout is already watching this player.",
-    "offerClosed": "That offer was already answered or expired."
+    "offerClosed": "That offer was already answered or expired.",
+    "unknownMessage": "This message no longer exists.",
+    "unknownMeeting": "This meeting no longer exists.",
+    "meetingClosed": "This meeting is already over.",
+    "meetingOpen": "There is already an open meeting with the coach.",
+    "invalidOption": "Invalid answer for this meeting.",
+    "noCoach": "The club has no permanent coach right now.",
+    "coachIsInterim": "The current coach is already a caretaker.",
+    "noAssistant": "The club has no assistant coach to step in.",
+    "coachInPlace": "Sack the current coach before interviewing another.",
+    "unknownCoach": "This coach is not available.",
+    "interviewRequired": "Interview the coach and get his yes before making an offer.",
+    "wageTooLow": "Wage below what the coach accepts.",
+    "unknownRequest": "This request no longer exists.",
+    "requestClosed": "This request was already answered.",
+    "unknownStaff": "This professional is not available.",
+    "roleFilled": "The role is filled. Release the current holder first.",
+    "staffRefused": "He won't work for a club with a much lower reputation.",
+    "notOwnStaff": "This professional doesn't work at your club."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -559,7 +585,9 @@
     "unknown": "Your department hasn't watched this player yet: attributes are wide estimates.",
     "partlyKnown": "{{value}}% knowledge: attributes shown as ranges. A scout settles it.",
     "grade": "Scout report: grade {{grade}}",
-    "onLoanFrom": "On loan from {{club}}"
+    "onLoanFrom": "On loan from {{club}}",
+    "agent": "Agent",
+    "agentNone": "No agent"
   },
   "clubPanel": {
     "title": "Club",
@@ -575,7 +603,122 @@
     "high": "Confident"
   },
   "relations": {
-    "neutral": "Neutral"
+    "neutral": "Neutral",
+    "bands": [
+      "Hostile",
+      "Cold",
+      "Neutral",
+      "Cordial",
+      "Ally"
+    ],
+    "words": {
+      "president": [
+        "Furious",
+        "Impatient",
+        "Watchful",
+        "Satisfied",
+        "Delighted"
+      ],
+      "coach": [
+        "Broken",
+        "Suspicious",
+        "Cautious",
+        "Confident",
+        "Partner"
+      ],
+      "dressingRoom": [
+        "Split",
+        "Divided",
+        "Stable",
+        "United",
+        "Bulletproof"
+      ],
+      "fans": [
+        "Revolting",
+        "Angry",
+        "Watchful",
+        "Excited",
+        "Passionate"
+      ],
+      "board": [
+        "Against you",
+        "Sceptical",
+        "Neutral",
+        "Supportive",
+        "On your side"
+      ]
+    },
+    "since": "{{delta}} since {{date}}",
+    "stable": "No change",
+    "wantLabel": "Wants now",
+    "whyLabel": "Why it changed",
+    "historyLabel": "Recent weeks: from {{first}} to {{last}}",
+    "valueLabel": "Trust {{value}} of 100",
+    "want": {
+      "president": {
+        "goal": "Finish no lower than {{position}}th"
+      },
+      "coach": {
+        "interim": "A permanent coach",
+        "none": "Nothing pending",
+        "request": {
+          "signing": "A {{position}} by {{deadline}}",
+          "sale": "Let {{player}} go by {{deadline}}",
+          "staff": "A {{role}} by {{deadline}}"
+        }
+      },
+      "dressingRoom": {
+        "minutes": "Minutes for {{player}}",
+        "harmony": "A stable group"
+      },
+      "fans": {
+        "beatRival": "Beat {{club}}",
+        "wins": "Wins"
+      },
+      "board": {
+        "cutWages": "Wages within the cap",
+        "budget": "Books in order"
+      }
+    },
+    "reasons": {
+      "meeting": "Meeting: {{topic}}",
+      "win": "Win over {{club}}",
+      "loss": "Loss to {{club}}",
+      "rivalWin": "Derby win over {{club}}",
+      "rivalLoss": "Derby loss to {{club}}",
+      "tableAbove": "{{position}}th, above target ({{target}}th)",
+      "tableBelow": "{{position}}th, below target ({{target}}th)",
+      "squadHappy": "Squad in high spirits",
+      "squadUnhappy": "Squad in low spirits",
+      "wageOverBudget": "Wages above the cap",
+      "coachFiredBad": "{{coach}} sacked with the team struggling",
+      "coachFiredGood": "{{coach}} sacked without clear reason",
+      "coachCompensation": "{{amount}} compensation for the sacking",
+      "coachFired": "Change of coach",
+      "newCoach": "{{coach}} arrives",
+      "bigCoach": "{{coach}} hired, a big name",
+      "smallCoach": "{{coach}} hired, a modest name",
+      "coachResigned": "{{coach}} resigned",
+      "requestAccepted": "You promised to meet a request",
+      "requestRefused": "You turned down a request",
+      "requestFulfilled": "Request met",
+      "requestFailed": "Request not met in time",
+      "bigSigning": "{{player}} signed",
+      "bigSpend": "Big spend on {{player}}",
+      "soldStar": "{{player}} sold",
+      "saleNotAgreed": "{{player}} sold without agreement",
+      "goodSale": "Good deal for {{player}}",
+      "releaseCost": "{{player}} released",
+      "ultimatumMet": "Deadline met",
+      "ultimatumMissed": "Deadline missed",
+      "coachComplained": "Coach complained in public",
+      "meetingIgnored": "Meeting ignored: {{topic}}",
+      "promiseKept": "Promise to {{player}} kept",
+      "promiseBroken": "Promise to {{player}} broken",
+      "seasonMet": "Season target met",
+      "seasonClose": "Season target narrowly missed",
+      "seasonMissed": "Season target missed"
+    }
   },
   "market": {
     "noClub": "Take over a club to enter the market.",
@@ -763,7 +906,9 @@
     },
     "toast": {
       "refused": "{{player}} didn't want to talk to the club."
-    }
+    },
+    "agentFee": "Agent commission",
+    "agentFeeValue": "{{pct}}% · about {{amount}}"
   },
   "contracts": {
     "subtitle": "Wage bill {{bill}}/wk of a {{budget}}/wk cap · room {{room}}/wk",
@@ -812,5 +957,474 @@
       "reports_one": "Scout report ready",
       "reports_other": "{{count}} scout reports ready"
     }
+  },
+  "inbox": {
+    "subtitle": "Coach, board, agents, squad and market",
+    "filters": {
+      "all": "All",
+      "coach": "Coach",
+      "board": "Board",
+      "agents": "Agents",
+      "squad": "Squad",
+      "market": "Market"
+    },
+    "listLabel": "Messages",
+    "filterLabel": "Filter messages",
+    "empty": "No messages yet. They arrive as time passes.",
+    "emptyFilter": "No messages in this filter.",
+    "markAll": "Mark all as read",
+    "select": "Pick a message from the list.",
+    "unread": "Unread",
+    "waiting": "Awaiting reply",
+    "openMeeting": "Open meeting",
+    "meetingDone": "Meeting over",
+    "accept": "Promise to deliver",
+    "refuse": "Say it can't be done",
+    "viewOffer": "View offer",
+    "viewPlayer": "View player",
+    "viewAgent": "View agent",
+    "viewCoach": "View coach",
+    "goTo": {
+      "market": "Go to market",
+      "coach": "Go to coach",
+      "staff": "Go to staff",
+      "contracts": "Go to contracts"
+    },
+    "from": {
+      "coach": "Coach",
+      "president": "President",
+      "board": "Board",
+      "agent": "Agent",
+      "player": "Player",
+      "staff": "Staff",
+      "market": "Market"
+    },
+    "toast_one": "{{count}} new message",
+    "toast_other": "{{count}} new messages",
+    "fired": "You were sacked. Pick a new club when you are ready."
+  },
+  "messages": {
+    "welcome": {
+      "subject": "Welcome to {{club}}",
+      "body": "The board is counting on you. This season's target is {{goal}}: finish no lower than {{position}}th. The coach, the squad and the fans will judge every decision you make."
+    },
+    "fired": {
+      "subject": "Sacked by {{club}}",
+      "body": "The president lost confidence in your work and ended your contract. You are free to take another club."
+    },
+    "offerReceived": {
+      "subject": "Offer for {{player}}",
+      "body": "{{club}} offered {{fee}}. The offer expires in a few days; reply in the market."
+    },
+    "scoutReport": {
+      "subject": "Report ready: {{player}}",
+      "body": "The scout is back. {{player}}'s attributes are now fully visible in the profile."
+    },
+    "windowClosing": {
+      "subject": "Last day of the window",
+      "body": "The transfer window closes today ({{date}}). After that, only free agents and pre-contracts."
+    },
+    "signed": {
+      "subject": "Signed: {{player}}",
+      "body": "{{player}} joined the club. Fee paid: {{fee}}."
+    },
+    "sold": {
+      "subject": "Sold: {{player}}",
+      "body": "{{player}} moved to {{club}} for {{fee}}."
+    },
+    "loanedOut": {
+      "subject": "Loaned out: {{player}}",
+      "body": "{{player}} will play for {{club}} until the end of the year."
+    },
+    "loanReturned": {
+      "subject": "Back: {{player}}",
+      "body": "The loan ended and {{player}} rejoined the squad."
+    },
+    "contractExpired": {
+      "subject": "Contract ended: {{player}}",
+      "body": "{{player}}'s contract ran out without renewal. He is a free agent."
+    },
+    "coachSacked": {
+      "subject": "{{club}} change coach",
+      "body": "{{coach}} was sacked. {{next}} takes over."
+    },
+    "request": {
+      "signing": {
+        "subject": "Request: a {{position}}",
+        "body": "I need a better {{position}} than the ones I have. Can you get one by {{deadline}}?"
+      },
+      "sale": {
+        "subject": "Request: let {{player}} go",
+        "body": "{{player}} is not in my plans. I'd like him gone by {{deadline}}."
+      },
+      "staff": {
+        "subject": "Request: {{role}}",
+        "body": "We need a proper {{role}}. Can you hire one by {{deadline}}?"
+      }
+    },
+    "requestDone": {
+      "signing": {
+        "subject": "Reinforcement arrived",
+        "body": "Thanks for the {{position}}. Exactly what we lacked."
+      },
+      "sale": {
+        "subject": "Exit sorted",
+        "body": "With {{player}} gone, the group is lighter. Thanks."
+      },
+      "staff": {
+        "subject": "Staff strengthened",
+        "body": "The new {{role}} is already at work. It shows."
+      }
+    },
+    "requestFailed": {
+      "signing": {
+        "subject": "No reinforcement",
+        "body": "The deadline passed and the {{position}} never came. I'll make do."
+      },
+      "sale": {
+        "subject": "{{player}} is still here",
+        "body": "I asked you to let {{player}} go and nothing happened."
+      },
+      "staff": {
+        "subject": "No {{role}}",
+        "body": "Still no {{role}}, as I asked."
+      }
+    },
+    "coachPressure": {
+      "subject": "The coach wants to talk",
+      "body": "Three defeats in a row. {{coach}} asked for a meeting to know whether he has your backing."
+    },
+    "presidentReview": {
+      "subject": "The president called you in",
+      "body": "The president is not happy and wants to talk about where the club is going."
+    },
+    "playerMinutes": {
+      "subject": "{{player}} wants to play",
+      "body": "{{player}} is unhappy about not starting and asked to speak with you."
+    },
+    "promiseBroken": {
+      "subject": "{{player}} feels misled",
+      "body": "You promised minutes and he didn't get them. His morale dropped and the dressing room noticed."
+    },
+    "agentOffer": {
+      "subject": "{{agent}} offers {{player}}",
+      "body": "The agent says {{player}} ({{club}}) would listen to an offer from your club."
+    },
+    "agentOfferFree": {
+      "subject": "{{agent}} offers {{player}}",
+      "body": "{{player}} is without a club and can sign now, outside the window."
+    },
+    "agentThreat": {
+      "subject": "{{agent}} wants a renewal",
+      "body": "{{player}}'s contract is nearly over. The agent says other clubs have already called."
+    },
+    "ultimatumMet": {
+      "subject": "Deadline met",
+      "body": "{{points}} points in three matches. {{coach}} answered the challenge."
+    },
+    "ultimatumMissed": {
+      "subject": "Deadline missed",
+      "body": "Only {{points}} points in three matches. The president expects a decision about the coach."
+    },
+    "coachComplained": {
+      "subject": "Coach complains in public",
+      "body": "{{coach}} told the press he has no backing from the board. Fans and president did not like it."
+    },
+    "coachResigned": {
+      "subject": "{{coach}} resigned",
+      "body": "With no trust in the board, the coach left. {{interim}} steps in as caretaker."
+    },
+    "seasonMet": {
+      "subject": "Target met",
+      "body": "The club finished {{position}}th, within the target ({{target}}th). The board is pleased."
+    },
+    "seasonClose": {
+      "subject": "Target narrowly missed",
+      "body": "The club finished {{position}}th, close to the target ({{target}}th). The president expected more."
+    },
+    "seasonMissed": {
+      "subject": "Target missed",
+      "body": "The club finished {{position}}th, far from the target ({{target}}th). Your position is weak."
+    }
+  },
+  "meetings": {
+    "panelTitle": "Meeting",
+    "step": "Question {{n}} of {{total}}",
+    "with": "With {{name}}",
+    "about": "About {{player}}",
+    "effects": "What changed",
+    "noEffects": "Nothing changed right away.",
+    "close": "End meeting",
+    "expired": "This meeting never happened: the deadline passed.",
+    "until": "Reply by {{date}}",
+    "yourAnswer": "Your answer",
+    "targets": {
+      "president": "President",
+      "coach": "Coach",
+      "dressingRoom": "Dressing room",
+      "fans": "Fans",
+      "board": "Board",
+      "morale": "Player morale",
+      "agent": "Agent",
+      "interest": "Interest"
+    },
+    "speakers": {
+      "coach": "Coach",
+      "president": "President",
+      "player": "Player",
+      "agent": "Agent"
+    },
+    "outcome": {
+      "done": "Conversation over.",
+      "ultimatum": "Deadline set: three matches. The result shows up in messages.",
+      "requestCreated": "The coach made a request. It is in messages and on the coach screen.",
+      "noNeeds": "The coach says he needs nothing for now.",
+      "promise": "Promise made: he expects to start in the coming weeks.",
+      "listed": "Player put on the transfer list.",
+      "renewalOpened": "Renewal negotiation opened.",
+      "renewalFailed": "The renewal could not be opened right now.",
+      "accepted": "He likes the project. Make your contract offer.",
+      "declined": "He thanked you and turned the job down."
+    },
+    "coachCheckIn": {
+      "title": "Talk with the coach",
+      "prompt": "You asked for the meeting. What do you want to say?",
+      "options": {
+        "backPublicly": "Back him publicly",
+        "moreTime": "Give him more time",
+        "ultimatum": "Demand results in 3 matches",
+        "askNeeds": "Ask what he needs"
+      },
+      "replies": {
+        "backPublicly": "That lets me work in peace.",
+        "moreTime": "Thanks. The team will grow.",
+        "ultimatum": "Message received.",
+        "askNeeds": "Since you ask…"
+      }
+    },
+    "coachPressure": {
+      "title": "Coach under pressure",
+      "prompt": "Three defeats in a row. Do I still have your backing?",
+      "options": {
+        "backPublicly": "Back him publicly",
+        "ultimatum": "Demand results in 3 matches",
+        "evaluate": "Say we will assess it"
+      },
+      "replies": {
+        "backPublicly": "That's what I needed to hear.",
+        "ultimatum": "I'll deliver.",
+        "evaluate": "So I'm hanging by a thread."
+      }
+    },
+    "presidentReview": {
+      "title": "Meeting with the president",
+      "prompt": "Results aren't coming and the fans are restless. What do you tell me?",
+      "options": {
+        "defendCoach": "The coach's work will show",
+        "acceptBlame": "I take responsibility",
+        "blameCoach": "The coach is the problem",
+        "promiseSigning": "I promise reinforcements"
+      },
+      "replies": {
+        "defendCoach": "I hope you're right.",
+        "acceptBlame": "I like people who don't hide.",
+        "blameCoach": "Then fix it.",
+        "promiseSigning": "I'll hold you to it."
+      }
+    },
+    "playerMinutes": {
+      "title": "Player without minutes",
+      "prompt": "I didn't come here to sit on the bench. What happens to me?",
+      "options": {
+        "promise": "You'll get your chance",
+        "allowLeave": "You can leave if you want",
+        "coachDecision": "The coach picks the team"
+      },
+      "replies": {
+        "promise": "I'll hold you to that.",
+        "allowLeave": "At least I was heard.",
+        "coachDecision": "So nobody decides anything."
+      }
+    },
+    "agentThreat": {
+      "title": "Agent wants a renewal",
+      "prompt": "My client's contract is ending and there is interest. Shall we talk?",
+      "options": {
+        "openRenewal": "Open a renewal now",
+        "sellClient": "Listen to offers for him",
+        "notNow": "Not now"
+      },
+      "replies": {
+        "openRenewal": "Great. Send the offer.",
+        "sellClient": "I'll see what comes up.",
+        "notNow": "Then don't complain later."
+      }
+    },
+    "interview": {
+      "title": "Coach interview",
+      "prompt0": "What is the club's project?",
+      "prompt1": "And the squad? What do you think of it?",
+      "prompt2": "What do you expect from me this season?",
+      "options": {
+        "title": "Fight for titles now",
+        "develop": "Develop and add value to players",
+        "rebuild": "Rebuild calmly",
+        "trust": "I trust the current squad",
+        "reinforce": "Reinforce where you ask",
+        "youth": "Make room for the academy",
+        "demand": "Immediate results",
+        "patience": "Progress over the year",
+        "shared": "Targets set together"
+      },
+      "interest": "Coach's interest: {{value}} of 100",
+      "demand": "Asks for {{wage}}"
+    }
+  },
+  "coach": {
+    "subtitle": "He picks the team. You hire, demand and sack.",
+    "profile": "Profile",
+    "trust": "Trust",
+    "requests": "Requests",
+    "requestsEmpty": "No requests from the coach for now.",
+    "staffTitle": "Coaching staff",
+    "manageStaff": "Manage staff",
+    "style": {
+      "possession": "Possession",
+      "counter": "Counter-attack",
+      "pressing": "High press",
+      "direct": "Direct play"
+    },
+    "attrs": {
+      "quality": "Quality",
+      "youthFocus": "Use of youth",
+      "temperament": "Temperament",
+      "rigidity": "Rigidity",
+      "reputation": "Reputation"
+    },
+    "styleLabel": "Style",
+    "formation": "Formation",
+    "age": "Age",
+    "nationality": "Country",
+    "contract": "Contract",
+    "wage": "Wage",
+    "until": "Until {{date}}",
+    "noContract": "No contract",
+    "status": {
+      "open": "Awaiting reply",
+      "accepted": "Promised",
+      "refused": "Turned down",
+      "fulfilled": "Met",
+      "failed": "Not met",
+      "cancelled": "Cancelled"
+    },
+    "deadline": "Due {{date}}",
+    "accept": "Promise to deliver",
+    "refuse": "Say it can't be done",
+    "meet": "Call a meeting",
+    "meetAgain": "Next meeting from {{date}}",
+    "openMeeting": "Open meeting",
+    "ultimatum": "Challenge: {{points}} points in {{matches}} of {{of}} matches (needs {{needed}})",
+    "fire": "Sack {{name}}",
+    "fireTitle": "Sack {{name}}?",
+    "fireBody": "Compensation is {{cost}}. Who steps in as caretaker?",
+    "fireBodyShort": "Compensation is {{cost}}. Board and fans will judge the change.",
+    "interimAssistant": "Assistant coach",
+    "interimYouth": "Academy coach",
+    "noAssistant": "The club has no assistant coach",
+    "interimBanner": "{{name}} is the caretaker. Find a permanent coach.",
+    "noCoach": "The club has no coach.",
+    "candidates": "Candidates",
+    "candidatesHint": "Free agents cost nothing to bring in. Employed coaches cost compensation to their club.",
+    "colName": "Coach",
+    "colClub": "Club",
+    "colRep": "Reputation",
+    "colQuality": "Quality",
+    "colStyle": "Style",
+    "colDemand": "Asks",
+    "colBuyout": "Compensation",
+    "free": "Free",
+    "interview": "Interview",
+    "interviewContinue": "Continue interview",
+    "interviewAccepted": "{{name}} accepted the project. Offer valid until {{date}}.",
+    "interviewDeclined": "{{name}} turned the job down.",
+    "hire": "Hire {{name}}",
+    "hireTitle": "Offer to {{name}}",
+    "wageField": "Weekly wage",
+    "yearsField": "Length",
+    "demandHint": "Asks for {{wage}}; accepts up to 10% less.",
+    "buyoutHint": "Compensation to {{club}}: {{amount}}",
+    "keep": "Keep {{name}}",
+    "noClub": "Take a club to have a coach."
+  },
+  "staff": {
+    "subtitle": "Coaching, medical, analysis and scouting",
+    "areas": {
+      "technical": "Coaching staff",
+      "health": "Medical",
+      "analysis": "Analysis",
+      "scouting": "Scouting"
+    },
+    "roles": {
+      "assistant": "assistant coach",
+      "fitnessCoach": "fitness coach",
+      "goalkeeperCoach": "goalkeeping coach",
+      "doctor": "doctor",
+      "physio": "physio",
+      "psychologist": "psychologist",
+      "analyst": "performance analyst",
+      "headScout": "chief scout"
+    },
+    "roleTitles": {
+      "assistant": "Assistant coach",
+      "fitnessCoach": "Fitness coach",
+      "goalkeeperCoach": "Goalkeeping coach",
+      "doctor": "Doctor",
+      "physio": "Physio",
+      "psychologist": "Psychologist",
+      "analyst": "Performance analyst",
+      "headScout": "Chief scout"
+    },
+    "impact": {
+      "assistant": "{{value}} to coach quality",
+      "goalkeeperCoach": "{{value}} to coach quality",
+      "fitnessCoach": "{{value}} fitness recovery per day",
+      "doctor": "{{value}}% injury time",
+      "physio": "{{value}}% injury time",
+      "psychologist": "{{value}} morale per week",
+      "analyst": "{{value}}% knowledge per match watched",
+      "headScout": "{{value}}-day missions"
+    },
+    "vacant": "Vacant",
+    "vacantHint": "Vacant role: the work gets done badly.",
+    "level": "Level {{value}} of 20",
+    "hire": "Hire",
+    "hireNamed": "Hire {{name}}",
+    "fire": "Release",
+    "fireTitle": "Release {{name}}?",
+    "fireBody": "Releasing costs {{cost}}. The role stays vacant until you hire someone else.",
+    "fireConfirm": "Release {{name}}",
+    "candidatesFor": "Available for {{role}}",
+    "candidatesEmpty": "Nobody available for this role right now.",
+    "wouldNotJoin": "Won't join: club reputation too low",
+    "wageBill": "Staff wages: {{value}}",
+    "years": "Contract of",
+    "later": "Academy, business and media arrive in Phases 4 and 6.",
+    "close": "Close list",
+    "keep": "Keep {{name}}",
+    "noClub": "Take a club to build its staff."
+  },
+  "agent": {
+    "title": "Agent",
+    "size": {
+      "small": "Small agent",
+      "medium": "Mid-size agency",
+      "large": "Major agency"
+    },
+    "relation": "Relationship",
+    "commission": "Commission: {{pct}}% of the fee and first-year wages",
+    "clients_one": "{{count}} client",
+    "clients_other": "{{count}} clients",
+    "reputation": "Reputation {{value}}",
+    "note": "Good relationship: clients are more open and commission is lower."
   }
 }

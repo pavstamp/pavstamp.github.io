@@ -10,8 +10,9 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 | 0 | Fundação | **Concluída** |
 | 1 | Mundo mínimo | **Concluída** |
 | 2 | Mercado | **Concluída** |
-| 3 | Técnico e pessoas | Próxima |
-| 4–8 | — | Pendentes |
+| 3 | Técnico e pessoas | **Concluída** (primeira versão jogável) |
+| 4 | Finanças | Próxima |
+| 5–8 | — | Pendentes |
 
 ## Fase 0 · Fundação
 
@@ -264,6 +265,73 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 - Agentes e pedidos do técnico por posição: entram na Fase 3.
 - Bundle principal cresceu (~900 kB): dividir por rota segue pendente.
 
-## Próximo: Fase 3 · Técnico e pessoas
+## Fase 3 · Técnico e pessoas
 
-Técnico, staff e agentes; mensagens e reuniões. Marco: primeira versão jogável.
+### Feito
+
+- **Save v4** com migração v3→v4 (`initPeople`): atributos do diretor, meta da
+  temporada, estilo/rigidez do técnico, staff, agentes, mensagens, reuniões,
+  pedidos, histórico de relações, promessas, ultimato e entrevistas.
+- **Relações vivas** (presidente, técnico, vestiário, torcida, conselho), de 0 a
+  100 em cinco faixas, com histórico semanal (8 semanas), o que cada um quer agora
+  e o porquê da última mudança. Ganhos e perdas passam pelo atributo do diretor
+  que conversa com aquele grupo (política, comunicação, relacionamento, rede).
+  Presidente em 0 = demissão do diretor.
+- **Gatilhos**: resultado de cada jogo (clássico vale o dobro para a torcida),
+  posição contra a meta, humor do elenco, folha acima do teto, contratações e
+  vendas grandes, troca de técnico, pedidos cumpridos ou não, promessas,
+  revisão do fim da temporada.
+- **Técnico**: perfil (qualidade, uso de jovens, temperamento, rigidez, estilo),
+  confiança, pedidos (contratação por posição, venda, staff) com prazo, reunião
+  (apoiar, dar tempo, cobrar em 3 jogos, ouvir), pressão após 3 derrotas,
+  reclamação pública e pedido de demissão quando a confiança cai muito.
+  Demissão com multa (50% do restante), interino do auxiliar ou da base,
+  entrevista em 3 perguntas, proposta de salário e anos, multa ao clube de origem.
+  IA também demite técnicos ao longo da temporada.
+- **Staff**: 8 cargos em 4 áreas com efeito no jogo (qualidade do técnico,
+  recuperação física, tempo de lesão, moral semanal, conhecimento por jogo
+  visto, dias de missão do olheiro). Contratar entre livres, dispensar com multa.
+- **Agentes**: 40 empresários (pequenos, médios, grandes), comissão sobre taxa e
+  1º ano de salário, relação que muda o interesse dos clientes, oferta de
+  jogadores e ameaça quando o contrato do cliente está no fim.
+- **Reuniões** de presidente, jogador sem minutos (promessa favorece a
+  escalação), empresário e entrevista de técnico, com prazo; ignorar custa.
+- **Mensagens**: caixa de entrada com filtros, não lidas, ação ligada (abrir
+  reunião, aceitar pedido, ver proposta, jogador, empresário). "Continuar" para
+  em mensagem importante.
+- **UI**: telas Mensagens, Técnico e comissão, Funcionários; painéis de Reunião e
+  Empresário; Mesa do diretor com relações vivas, meta e novas pendências;
+  empresário no painel do jogador e comissão na negociação.
+- 46 testes novos (regras, integração e cobertura de textos): 187 no total.
+
+### Decisões
+
+1. **Atributos do diretor começam em 10** (de 1 a 20); crescer com a carreira é da Fase 7.
+2. **Fator de habilidade** `0,75 + atributo/40`: ganhos multiplicam, perdas usam o inverso.
+3. **Meta por expectativa**: título = 1º, vaga continental = 30% da tabela,
+   primeira metade, meio (70%) e escapar = acima da zona de rebaixamento.
+4. **Promessa de minutos** só vale com confiança do técnico ≥ 35: ele dá 12% de
+   preferência na escalação ao prometido por 30 dias e 2 jogos.
+5. **Interino** não pode ser cobrado nem demitido; entrevista só com interino no cargo.
+6. **Aceite do técnico** com interesse ≥ 50 (reputações + respostas); aceita até
+   10% abaixo do que pede.
+7. **Cargo vago** conta como nível 4.
+8. **Comissão** = 3 + ganância × 0,35 − (relação − 50)/10, entre 2% e 10%;
+   empréstimos não pagam comissão.
+9. **Texto do motor** só em chaves e parâmetros (`{date}`, `{money}`, `{key}`);
+   a UI traduz. O interino da base recebe nome do pool fictício.
+10. **Ritmo**: pedidos no máximo 2 abertos, reclamações com intervalo, ofertas de
+    empresário 15% por semana; numa temporada simulada o "Continuar" para cerca
+    de 70 vezes e um diretor passivo pode ser demitido.
+
+### Ainda não feito
+
+- IA tirando funcionários do seu clube; staff de base, comercial e comunicação.
+- Imprensa, notícias e empresário plantando notícia (Fase 6).
+- Crescimento dos atributos do diretor e entrevistas de emprego (Fase 7).
+- Pedidos de estrutura (Fase 6) e efeitos financeiros completos da folha (Fase 4).
+- Virada de temporada segue na Fase 7: a revisão do presidente acontece no fim.
+
+## Próximo: Fase 4 · Finanças
+
+Finanças, patrocínios, bilheteria e orçamento ao longo da temporada (GDD 12).

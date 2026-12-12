@@ -113,6 +113,16 @@ function NegotiationBody({ view: n }: { view: NegotiationView }) {
             <dt>{t('negotiation.wageRoom')}</dt>
             <dd className="num">{t('common.perWeek', { value: money(n.budget.wageRoom) })}</dd>
           </div>
+          {n.agent && n.kind !== 'loan' && (
+            <div>
+              <dt>
+                <button type="button" className={styles.linkButton} onClick={() => open({ kind: 'agent', id: n.agent!.id })}>
+                  {t('negotiation.agentFee')}
+                </button>
+              </dt>
+              <dd className="num">{t('negotiation.agentFeeValue', { pct: n.agent.commissionPct, amount: money(agentEstimate(n)) })}</dd>
+            </div>
+          )}
         </dl>
       </div>
 
@@ -292,4 +302,12 @@ function PlayerStage({ n, money, act }: { n: NegotiationView; money: (v: Cents) 
       </div>
     </div>
   );
+}
+
+/** Comissão estimada: pontos percentuais sobre a taxa e o primeiro ano de salário. */
+function agentEstimate(n: NegotiationView): Cents {
+  const pct = n.agent?.commissionPct ?? 0;
+  const fee = n.kind === 'transfer' ? (n.agreed?.fee ?? n.bid?.fee ?? n.reference.value) : 0;
+  const wage = n.terms?.wageWeekly ?? n.playerCounter?.wageWeekly ?? n.reference.marketWage;
+  return coins.cents(Math.round(((fee + wage * 52) * pct) / 100));
 }

@@ -517,6 +517,7 @@ export class Engine {
       nextMatch,
       pending: this.pending(),
       relations: clubId ? { ...this.world.career.relations } : null,
+      goal: clubId ? this.world.career.goal : null,
       seasonOver: next === null,
       window: this.market.window(),
     };

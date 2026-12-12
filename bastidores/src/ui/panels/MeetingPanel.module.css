@@ -1,0 +1,100 @@
+.thread {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.them,
+.you {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  max-width: 88%;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  line-height: var(--lh-body);
+}
+
+.them {
+  align-self: flex-start;
+  background: var(--surface-2);
+}
+
+.you {
+  align-self: flex-end;
+  border-color: var(--surface-3);
+  background: var(--surface-1);
+}
+
+.who {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  color: var(--text);
+  font: inherit;
+  font-weight: var(--fw-medium);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-in),
+    border-color var(--dur-fast) var(--ease-in);
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--text-3);
+  background: var(--surface-2);
+}
+
+.option:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.effect {
+  display: flex;
+  justify-content: space-between;
+  min-height: 32px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.effect:last-child {
+  border-bottom: 0;
+}
+
+.up {
+  color: var(--pos);
+  font-weight: var(--fw-strong);
+}
+
+.down {
+  color: var(--neg);
+  font-weight: var(--fw-strong);
+}

@@ -220,3 +220,46 @@
 .resultScore {
   font-weight: var(--fw-strong);
 }
+
+.trend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: 20px;
+}
+
+.delta {
+  font-size: var(--fs-meta);
+}
+
+.up {
+  color: var(--pos);
+}
+
+.down {
+  color: var(--neg);
+}
+
+.flat {
+  color: var(--text-3);
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+
+.noteLabel {
+  color: var(--text-3);
+}
+
+.goal {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}

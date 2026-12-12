@@ -1,0 +1,140 @@
+.slot {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.4fr) 112px minmax(96px, auto);
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.slot:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .slot {
+    grid-template-columns: minmax(0, 1fr) 96px;
+  }
+}
+
+.slotRole,
+.holder {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.roleTitle,
+.holderName {
+  font-weight: var(--fw-medium);
+}
+
+.impact,
+.holderMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.vacant {
+  color: var(--warn);
+  font-weight: var(--fw-medium);
+}
+
+.up {
+  color: var(--pos);
+}
+
+.down {
+  color: var(--neg);
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.levelBar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--surface-3);
+}
+
+.levelBar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--text-2);
+}
+
+.slotAction {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.candidates {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+
+.candidatesHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.candidate {
+  display: grid;
+  grid-template-columns: minmax(160px, 1.4fr) 112px minmax(96px, auto) minmax(180px, auto);
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 48px;
+  padding: var(--sp-2) var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.candidateNo {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.hireForm {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.years {
+  width: 88px;
+}
+
+.empty {
+  padding: var(--sp-3) var(--sp-4);
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.note {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+}

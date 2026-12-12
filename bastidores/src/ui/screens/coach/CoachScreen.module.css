@@ -1,0 +1,206 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.banner,
+.bannerWarn {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--info);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.bannerWarn {
+  border-left-color: var(--warn);
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sp-6);
+  padding: var(--sp-4);
+}
+
+@media (max-width: 900px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+}
+
+.kv div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.kv dt {
+  color: var(--text-2);
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+}
+
+.attrs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.attr {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 28px;
+  gap: var(--sp-3);
+  align-items: center;
+}
+
+.attr > span:first-child {
+  color: var(--text-2);
+}
+
+.attr > span:last-child {
+  text-align: right;
+}
+
+.attrBar {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--surface-3);
+}
+
+.attrBar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--text-2);
+}
+
+.requests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 136px auto;
+  gap: var(--sp-4);
+  align-items: center;
+  min-height: 56px;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.request:last-child {
+  border-bottom: 0;
+}
+
+.requestText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.requestActions {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.strong {
+  font-weight: var(--fw-medium);
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.ok {
+  color: var(--pos);
+  font-size: var(--fs-meta);
+}
+
+.bad {
+  color: var(--neg);
+  font-size: var(--fs-meta);
+}
+
+.interview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.interviewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.hireForm {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 120px auto;
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.hireForm > button {
+  margin-top: 22px;
+}
+
+.choice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choiceItem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  cursor: pointer;
+}
+
+.choiceItem input {
+  accent-color: var(--accent);
+}

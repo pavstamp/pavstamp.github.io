@@ -622,7 +622,7 @@ export class PeopleService {
   requestParams(r: CoachRequest): MessageParams {
     const p = r.playerId ? this.world.players[r.playerId] : undefined;
     return {
-      position: { key: `positions.${r.position ?? 'CM'}.long` },
+      position: { key: `positions.long.${r.position ?? 'CM'}` },
       player: p ? this.host.playerName(p) : '',
       role: { key: `staff.roles.${r.staffRole ?? 'assistant'}` },
       deadline: { date: r.deadline },
