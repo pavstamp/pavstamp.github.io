@@ -1,11 +1,11 @@
 import { addDays, gameDate, toYmd, weekday, type GameDate } from '../core/gameDate';
-import { add, cents, scale, splitInstallments, sub, ZERO, type Cents } from '../core/money';
+import { add, cents, scale, splitInstallments, ZERO, type Cents } from '../core/money';
 import type { Rng } from '../core/rng';
 import type { CalendarTemplate } from '../data/schemas';
 import type { CommandMap, DomainEvent, EngineErrorCode } from '../commands/types';
 import { SQUAD_TEMPLATE } from '../people/generate';
 import { ageOn } from '../people/ability';
-import type { Bid, Club, Contract, MatchReport, Negotiation, Offer, Player, Terms, TransferRecord, WorldState } from '../state/world';
+import type { Bid, Club, Contract, Installment, MatchReport, Negotiation, Offer, Player, Terms, TransferRecord, WorldState } from '../state/world';
 import { MAX_SQUAD, MIN_SQUAD, PRECONTRACT_DAYS, RENEWAL_COOLDOWN_DAYS, contractEndFor, daysLeft, installmentDates, releaseCost } from './contracts';
 import {
   REFUSE_INTEREST,
@@ -20,6 +20,7 @@ import {
 import { FULL_KNOWLEDGE, MATCH_KNOWLEDGE, MATCH_KNOWLEDGE_CAP, MAX_MISSIONS, MISSION_COST_CENTS } from './scouting';
 import { expectedWeeklyWage, marketValue } from './valuation';
 import { windowStatus, type WindowStatus } from './windows';
+import type { Treasury } from '../finance/treasury';
 
 /**
  * Mercado (GDD 5.1, 5.2, 5.6, 8.3, 8.5): negociações do seu clube, propostas
@@ -51,6 +52,11 @@ export interface MarketHost {
     missionDays(): number;
     matchKnowledge(): number;
   };
+  /** Finanças (Fase 4): todo pagamento passa pela tesouraria. */
+  readonly treasury: Treasury;
+  payInstallment(i: Installment): void;
+  /** Clube sem transfer ban pode inscrever jogadores novos. */
+  canRegister(clubId: string): boolean;
 }
 
 const fail = (code: EngineErrorCode): MarketResult => ({ ok: false, code });
@@ -174,6 +180,7 @@ export class MarketService {
     if (this.openNegotiationFor(playerId)) return fail('negotiationExists');
     if (this.isPendingMove(playerId)) return fail('negotiationExists');
 
+    if (requested !== 'renewal' && !this.host.canRegister(career)) return fail('transferBan');
     let kind: Negotiation['kind'] = requested;
     if (requested === 'renewal') {
       if (p.clubId !== career) return fail('notOwnPlayer');
@@ -402,14 +409,14 @@ export class MarketService {
   /** Assina: renovação, pré-contrato, livre, compra ou empréstimo. */
   private finalize(n: Negotiation, terms: Terms | null): MarketResult {
     const career = this.careerId as string;
-    const club = this.world.clubs[career] as Club;
     const p = this.world.players[n.playerId] as Player;
     const events: DomainEvent[] = [];
-    if (terms && terms.signingBonus > 0) club.finances.balance = sub(club.finances.balance, terms.signingBonus);
+    if (n.kind !== 'renewal' && !this.host.canRegister(career)) return fail('transferBan');
+    if (terms && terms.signingBonus > 0) this.host.treasury.debit(career, 'bonuses', terms.signingBonus);
     // Comissão do agente (GDD 5.5): sobre a taxa e o primeiro ano de salário.
     if (n.kind !== 'loan') {
       const commission = this.host.people.agentCommission(p, n.agreed?.fee ?? ZERO, terms?.wageWeekly ?? null);
-      if (commission > 0) club.finances.balance = sub(club.finances.balance, commission);
+      if (commission > 0) this.host.treasury.debit(career, 'agentFees', commission);
     }
     const contract = (t: Terms, from: GameDate = this.today): Contract => ({
       wageWeekly: t.wageWeekly,
@@ -504,8 +511,7 @@ export class MarketService {
   }
 
   private pay(from: Club, to: Club, amount: Cents): void {
-    from.finances.balance = sub(from.finances.balance, amount);
-    to.finances.balance = add(to.finances.balance, amount);
+    this.host.treasury.move(from.id, to.id, amount);
   }
 
   /** Empréstimos vão até o fim do ano (fim da temporada brasileira). */
@@ -522,7 +528,7 @@ export class MarketService {
     if (p.loan) return fail('onLoan');
     if (this.host.squadOf(career).length <= MIN_SQUAD) return fail('squadTooSmall');
     const cost = p.contract ? releaseCost(p.contract, this.today) : ZERO;
-    club.finances.balance = sub(club.finances.balance, cost);
+    this.host.treasury.debit(club.id, 'severance', cost);
     const event = this.move(p, null, 'released', null, null);
     p.morale = 50;
     return done([event]);
@@ -537,7 +543,7 @@ export class MarketService {
     if (this.m.missions.some((x) => x.playerId === playerId)) return fail('alreadyScouting');
     if (this.m.missions.length >= MAX_MISSIONS) return fail('scoutsBusy');
     const cost = cents(MISSION_COST_CENTS);
-    club.finances.balance = sub(club.finances.balance, cost);
+    this.host.treasury.debit(club.id, 'operations', cost);
     this.m.missions.push({ playerId, startedOn: this.today, until: addDays(this.today, this.host.people.missionDays()), cost });
     return done([{ type: 'scoutSent', playerId }]);
   }
@@ -611,7 +617,7 @@ export class MarketService {
       for (const i of due) {
         const from = this.club(i.fromClubId);
         const to = this.club(i.toClubId);
-        if (from && to) this.pay(from, to, i.amount);
+        if (from && to) this.host.payInstallment(i);
       }
     }
 
@@ -729,6 +735,7 @@ export class MarketService {
       if (!rng.chance(AI_ACTIVITY)) continue;
       const club = this.world.clubs[clubId] as Club;
       if (this.host.squadOf(clubId).length >= MAX_SQUAD) continue;
+      if (!this.host.canRegister(clubId) || club.finances.balance < 0) continue;
       const role = this.neededRole(clubId);
       if (!role) continue;
       const level = this.squadLevel(clubId);
@@ -770,6 +777,7 @@ export class MarketService {
       const kind: Offer['kind'] = listing?.loan && !listing.transfer ? 'loan' : 'transfer';
       const buyers = Object.values(this.world.clubs).filter((c) => {
         if (c.id === career || this.host.squadOf(c.id).length >= MAX_SQUAD) return false;
+        if (!this.host.canRegister(c.id) || c.finances.balance < 0) return false;
         const level = this.squadLevel(c.id);
         if (p.ability < level - 25 || p.ability > level + 15) return false;
         return kind === 'loan' || c.finances.transferBudget >= p.value * 0.8;

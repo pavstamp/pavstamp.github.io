@@ -238,7 +238,15 @@
     "unknownStaff": "This professional is not available.",
     "roleFilled": "The role is filled. Release the current holder first.",
     "staffRefused": "He won't work for a club with a much lower reputation.",
-    "notOwnStaff": "This professional doesn't work at your club."
+    "notOwnStaff": "This professional doesn't work at your club.",
+    "alreadyCountered": "You already asked this brand for more. Now accept or decline.",
+    "invalidPrice": "That price is outside the allowed range. Adjust it and try again.",
+    "invalidAmount": "Enter an amount within the limit shown.",
+    "loanRefused": "The bank will not approve that amount now. Try a smaller amount or reduce debt.",
+    "unknownLoan": "That loan no longer exists. Refresh the screen.",
+    "notEnoughCash": "Cash does not cover that amount. Wait for new revenue or choose a smaller amount.",
+    "advanceUnavailable": "There is no revenue to bring forward now. It returns with new contracts or next season.",
+    "transferBan": "The club is barred from registering players. Fix the finances to return to the market."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -717,7 +725,14 @@
       "promiseBroken": "Promise to {{player}} broken",
       "seasonMet": "Season target met",
       "seasonClose": "Season target narrowly missed",
-      "seasonMissed": "Season target missed"
+      "seasonMissed": "Season target missed",
+      "wagesLate": "Wages paid late",
+      "transferBan": "Registration ban",
+      "negativeBalance": "Negative balance",
+      "priceRise": "Price rise",
+      "priceCut": "Price cut",
+      "newLoan": "New loan",
+      "debtRepaid": "Debt repaid"
     }
   },
   "market": {
@@ -1145,6 +1160,34 @@
     "seasonMissed": {
       "subject": "Target missed",
       "body": "The club finished {{position}}th, far from the target ({{target}}th). Your position is weak."
+    },
+    "sponsorOffers": {
+      "subject": "Sponsorship offers",
+      "body": "The commercial department received {{count}} offers from interested brands. They expire in three weeks; review them under Sponsors."
+    },
+    "wagesLate": {
+      "subject": "Wages paid late",
+      "body": "Cash did not cover this week's payroll. {{amount}} is still owed. The dressing room knows, and every late week weighs more."
+    },
+    "garnishment": {
+      "subject": "Revenue garnished",
+      "body": "With wages more than two months late, the courts now hold back {{pct}}% of every revenue until the squad is paid."
+    },
+    "ffpWarning": {
+      "subject": "Financial fair play warning",
+      "body": "The club's figures are nearing the fair play limit. Without changes, the club may be barred from registering players."
+    },
+    "transferBan": {
+      "subject": "Club barred from registering players",
+      "body": "The federation has barred the club from registering new players. Reason: {{reason}}. The ban lifts once the situation is resolved."
+    },
+    "banLifted": {
+      "subject": "Registration ban lifted",
+      "body": "The situation is resolved and the club can register players again."
+    },
+    "prizeMoney": {
+      "subject": "League prize money",
+      "body": "The club finished {{position}} and received {{amount}} in prize money. Sponsor bonuses for targets: {{bonus}}."
     }
   },
   "meetings": {
@@ -1426,5 +1469,11 @@
     "clients_other": "{{count}} clients",
     "reputation": "Reputation {{value}}",
     "note": "Good relationship: clients are more open and commission is lower."
+  },
+  "finance": {
+    "ban": {
+      "overdue": "overdue transfer instalments",
+      "ffp": "breach of financial fair play rules"
+    }
   }
 }

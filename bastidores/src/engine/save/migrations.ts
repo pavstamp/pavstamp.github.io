@@ -4,6 +4,7 @@ import { Engine, createWorld } from '../engine';
 import { migrateSave, type MigrateResult, type Migration } from './saveFormat';
 import { initMarket } from '../world/marketInit';
 import { initPeople } from '../world/peopleInit';
+import { initFinance } from '../world/financeInit';
 import type { WorldState } from '../state/world';
 
 /**
@@ -49,11 +50,22 @@ export const migrateV3toV4: Migration = (raw) => {
   return world;
 };
 
+/**
+ * v4 → v5 (Fase 4): entram as finanças — livro-caixa, preços, sócios,
+ * patrocínios, dívida histórica e regras de fair play — geradas da semente.
+ */
+export const migrateV4toV5: Migration = (raw) => {
+  const world = raw as WorldState;
+  initFinance(world);
+  return world;
+};
+
 /** Registro de migrações: a chave N transforma um mundo da versão N na N+1. */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: migrateV1toV2,
   2: migrateV2toV3,
   3: migrateV3toV4,
+  4: migrateV4toV5,
 };
 
 /** Abre um save cru: valida, aplica as migrações e devolve o envelope atual. */

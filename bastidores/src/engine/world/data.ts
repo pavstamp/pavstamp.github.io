@@ -3,6 +3,8 @@ import competitionRaw from '../data/competitions/bra-serie-a.json';
 import clubsRaw from '../data/fictional/clubs-bra-serie-a.json';
 import nationsRaw from '../data/nations.json';
 import simBraRaw from '../data/rules/sim-bra.json';
+import financeBraRaw from '../data/rules/finance-bra.json';
+import ffpRaw from '../data/rules/ffp.json';
 import {
   calendarTemplateSchema,
   clubFileSchema,
@@ -10,11 +12,15 @@ import {
   nationSchema,
   parseDataFile,
   simParamsSchema,
+  financeRulesSchema,
+  ffpRulesSchema,
   type CalendarTemplate,
   type ClubFile,
   type CompetitionFile,
   type NationFile,
   type SimParams,
+  type FinanceRules,
+  type FfpRules,
 } from '../data/schemas';
 
 /**
@@ -27,6 +33,9 @@ export interface GameData {
   readonly competitions: readonly CompetitionFile[];
   readonly calendars: Readonly<Record<string, CalendarTemplate>>;
   readonly simParams: Readonly<Record<string, SimParams>>;
+  /** Regras financeiras por país (código de 3 letras). */
+  readonly financeRules: Readonly<Record<string, FinanceRules>>;
+  readonly ffpRules: readonly FfpRules[];
 }
 
 let cached: GameData | null = null;
@@ -38,6 +47,8 @@ export function loadGameData(): GameData {
   const competition = parseDataFile(competitionFileSchema, competitionRaw, 'competitions/bra-serie-a.json');
   const calendar = parseDataFile(calendarTemplateSchema, calendarRaw, 'calendars/bra-serie-a.json');
   const sim = parseDataFile(simParamsSchema, simBraRaw, 'rules/sim-bra.json');
+  const financeBra = parseDataFile(financeRulesSchema, financeBraRaw, 'rules/finance-bra.json');
+  const ffpRules = parseDataFile(ffpRulesSchema.array(), ffpRaw, 'rules/ffp.json');
   validateReferences(clubs, [competition], nations);
   cached = {
     nations,
@@ -45,6 +56,8 @@ export function loadGameData(): GameData {
     competitions: [competition],
     calendars: { [calendar.id]: calendar },
     simParams: { [sim.id]: sim },
+    financeRules: { [financeBra.nation]: financeBra },
+    ffpRules,
   };
   return cached;
 }

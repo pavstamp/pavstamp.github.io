@@ -54,3 +54,34 @@ export const BRA_SQUAD_NATIONALITIES: readonly (readonly [string, number])[] = [
   ['COL', 3],
   ['PAR', 2],
 ];
+
+/** Marcas fictícias de patrocinadores (dados do mundo, não texto de interface). */
+export const SPONSOR_BRANDS: readonly string[] = [
+  'Banco Horizonte',
+  'Vértice Seguros',
+  'Aurora Telecom',
+  'Nexo Pagamentos',
+  'Construtora Pilar',
+  'Laticínios Serra Alta',
+  'Rápido Sul',
+  'Farmácias Bem Viver',
+  'Cervejaria Tropeiro',
+  'Sigma Energia',
+  'Lume Saúde',
+  'Atlas Logística',
+  'Mercado Vizinho',
+  'Moinho Dourado',
+  'Rota Seguros',
+  'Brasa Combustíveis',
+  'Cooperativa Campo Forte',
+  'Onda Internet',
+  'Doce Lar Imóveis',
+  'Prisma Educação',
+  'Clara Cosméticos',
+  'Vale Verde Alimentos',
+  'Ponte Crédito',
+  'Estrada Pneus',
+];
+
+/** Fornecedoras fictícias de material esportivo. */
+export const KIT_BRANDS: readonly string[] = ['Kanga Sport', 'Vento Esportes', 'Arco Athletic', 'Trilha Sports', 'Fibra', 'Ponta Pé', 'Grama Wear', 'Lince'];

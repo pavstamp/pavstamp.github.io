@@ -26,6 +26,9 @@ import type {
   SeasonStats,
   Terms,
   TransferRecord,
+  IncomeKind,
+  ExpenseKind,
+  SponsorSlot,
 } from '../state/world';
 
 export type { Bid, DealKind, Terms, NegotiationOutcome, OfferStatus, ContractHorizon, ScoutGrade, WindowStatus, StaffArea };
@@ -79,6 +82,18 @@ export interface CommandMap {
   hireCoach: { readonly coachId: string; readonly wageWeekly: Cents; readonly years: number };
   hireStaff: { readonly staffId: string; readonly years: number };
   fireStaff: { readonly staffId: string };
+  /** Preços médios de ingresso, mensalidade do sócio e camisa (só os informados mudam). */
+  setPrices: { readonly ticket?: Cents; readonly membership?: Cents; readonly shirt?: Cents };
+  /** Remaneja orçamento: `toWage` recebe valor de transferências; `toTransfer`, valor semanal da folha. */
+  reallocateBudget: { readonly direction: 'toWage' | 'toTransfer'; readonly amount: Cents };
+  takeLoan: { readonly amount: Cents; readonly months: number };
+  repayLoan: { readonly loanId: string };
+  /** Antecipa as cotas de TV ou de patrocínio que faltam no ano, com desconto. */
+  advanceRevenue: { readonly source: 'tv' | 'sponsor' };
+  acceptSponsor: { readonly offerId: string };
+  /** Pede 10% a mais: a marca topa ou desiste. */
+  counterSponsor: { readonly offerId: string };
+  rejectSponsor: { readonly offerId: string };
 }
 
 export type CommandType = keyof CommandMap;
@@ -133,7 +148,15 @@ export type EngineErrorCode =
   | 'unknownStaff'
   | 'roleFilled'
   | 'staffRefused'
-  | 'notOwnStaff';
+  | 'notOwnStaff'
+  | 'alreadyCountered'
+  | 'invalidPrice'
+  | 'invalidAmount'
+  | 'loanRefused'
+  | 'unknownLoan'
+  | 'notEnoughCash'
+  | 'advanceUnavailable'
+  | 'transferBan';
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -170,7 +193,10 @@ export type DomainEvent =
   | { readonly type: 'requestUpdated'; readonly requestId: string }
   | { readonly type: 'coachChanged'; readonly clubId: string; readonly coachId: string }
   | { readonly type: 'staffChanged'; readonly staffId: string }
-  | { readonly type: 'directorFired'; readonly clubId: string };
+  | { readonly type: 'directorFired'; readonly clubId: string }
+  | { readonly type: 'sponsorSigned'; readonly slot: SponsorSlot }
+  | { readonly type: 'sponsorCountered'; readonly offerId: string; readonly accepted: boolean }
+  | { readonly type: 'loanTaken'; readonly loanId: string };
 
 export type CommandResult =
   | { readonly ok: true; readonly events: readonly DomainEvent[] }
@@ -666,6 +692,116 @@ export interface AgentView {
   readonly clientCount: number;
 }
 
+// --------------------------------------------------------------- finanças
+
+export interface AdvanceQuote {
+  readonly months: number;
+  readonly gross: Cents;
+  readonly net: Cents;
+  readonly discountPct: number;
+}
+
+export interface LoanView {
+  readonly id: string;
+  readonly kind: 'legacy' | 'bank';
+  readonly principal: Cents;
+  readonly outstanding: Cents;
+  readonly monthlyPayment: Cents;
+  readonly annualRatePct: number;
+  readonly endDate: GameDate;
+}
+
+export interface FinanceOverview {
+  readonly balance: Cents;
+  /** Saldo previsto no fim de cada um dos próximos 12 meses. */
+  readonly projection: readonly { readonly month: number; readonly balance: Cents }[];
+  readonly wages: { readonly weekly: Cents; readonly annual: Cents; readonly revenue: Cents; readonly ratio: number; readonly alert: boolean };
+  readonly debt: {
+    readonly total: Cents;
+    readonly loans: Cents;
+    readonly overdue: Cents;
+    readonly arrears: Cents;
+    readonly next: { readonly date: GameDate; readonly amount: Cents; readonly kind: 'loan' | 'installment' } | null;
+  };
+  /** Receitas e despesas dos últimos 12 meses (o atual por último). */
+  readonly months: readonly { readonly month: number; readonly income: Cents; readonly expense: Cents }[];
+  readonly season: {
+    readonly year: number;
+    readonly income: Readonly<Record<IncomeKind, Cents>>;
+    readonly expense: Readonly<Record<ExpenseKind, Cents>>;
+    readonly totalIncome: Cents;
+    readonly totalExpense: Cents;
+  };
+  readonly budget: { readonly transfer: Cents; readonly wageWeekly: Cents; readonly wageBillWeekly: Cents; readonly weeks: number; readonly saleSharePct: number };
+  readonly loans: readonly LoanView[];
+  readonly loanTerms: { readonly maxAmount: Cents; readonly minAmount: Cents; readonly annualRatePct: number; readonly months: readonly number[] };
+  readonly advances: { readonly tv: AdvanceQuote | null; readonly sponsor: AdvanceQuote | null };
+  readonly prices: {
+    readonly ticket: Cents;
+    readonly membership: Cents;
+    readonly shirt: Cents;
+    readonly reference: { readonly ticket: Cents; readonly membership: Cents; readonly shirt: Cents };
+    readonly bounds: { readonly ticket: readonly [Cents, Cents]; readonly membership: readonly [Cents, Cents]; readonly shirt: readonly [Cents, Cents] };
+    readonly attendanceAvg: number | null;
+    readonly expectedAttendance: number;
+    readonly capacity: number;
+    readonly members: number;
+    readonly shirtsMonthly: number;
+    readonly royaltyPct: number;
+  };
+  readonly ffp: {
+    readonly regime: 'bra' | 'uefa' | 'eng';
+    readonly status: 'ok' | 'warning' | 'breach';
+    readonly arrearsDays: number;
+    readonly overdueDays: number;
+    readonly squadCostRatio: number | null;
+    readonly losses: Cents;
+  };
+  readonly restrictions: {
+    readonly transferBan: { readonly since: GameDate; readonly reason: 'overdue' | 'ffp' } | null;
+    readonly garnishPct: number;
+    readonly overdue: readonly { readonly to: ClubRef; readonly amount: Cents; readonly since: GameDate }[];
+  };
+}
+
+export interface SponsorDeal {
+  readonly brand: string;
+  readonly annualValue: Cents;
+  readonly startDate: GameDate;
+  readonly endDate: GameDate;
+  readonly bonus: { readonly position: number; readonly amount: Cents } | null;
+  readonly royaltyPct: number;
+}
+
+export interface SponsorOfferView extends SponsorDeal {
+  readonly id: string;
+  readonly years: number;
+  readonly expiresOn: GameDate;
+  readonly countered: boolean;
+}
+
+export interface SponsorsView {
+  readonly slots: readonly {
+    readonly slot: SponsorSlot;
+    readonly contract: (SponsorDeal & { readonly endingSoon: boolean }) | null;
+    /** Contrato que já começa depois do atual. */
+    readonly next: SponsorDeal | null;
+    readonly offers: readonly SponsorOfferView[];
+    readonly reference: Cents;
+  }[];
+  readonly annualTotal: Cents;
+  readonly shirtsMonthly: number;
+}
+
+export interface LoanQuote {
+  readonly amount: Cents;
+  readonly months: number;
+  readonly annualRatePct: number;
+  readonly monthlyPayment: Cents;
+  readonly totalInterest: Cents;
+  readonly allowed: boolean;
+}
+
 export interface QueryMap {
   summary: { readonly params: object; readonly result: ShellSummary };
   clubOptions: { readonly params: object; readonly result: readonly ClubOption[] };
@@ -693,6 +829,9 @@ export interface QueryMap {
   staff: { readonly params: object; readonly result: StaffOverview | null };
   staffCandidates: { readonly params: { readonly role: StaffRole }; readonly result: readonly StaffView[] };
   agent: { readonly params: { readonly agentId: string }; readonly result: AgentView | null };
+  financeOverview: { readonly params: object; readonly result: FinanceOverview | null };
+  sponsors: { readonly params: object; readonly result: SponsorsView | null };
+  loanQuote: { readonly params: { readonly amount: Cents; readonly months: number }; readonly result: LoanQuote | null };
 }
 
 export type QueryType = keyof QueryMap;

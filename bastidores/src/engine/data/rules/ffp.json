@@ -1,0 +1,5 @@
+[
+  { "regime": "bra", "overdueGraceDays": 30, "arrearsGraceDays": 30 },
+  { "regime": "uefa", "squadCostRatioMax": 0.7, "warningRatio": 0.65 },
+  { "regime": "eng", "lossLimitCents": 10500000000, "warningShare": 0.8 }
+]

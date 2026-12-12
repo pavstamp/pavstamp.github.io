@@ -162,13 +162,15 @@ describe('Engine: efeitos dos jogos', () => {
       calendars: Object.fromEntries(Object.entries(data.calendars).map(([k, v]) => [k, { ...v, transferWindows: [] }])),
     };
     const engine = new Engine(world(), closed);
-    const before = engine.snapshot();
     engine.execute({ type: 'continue' });
     const after = engine.snapshot();
     const f = after.fixtures.find((x) => x.score)!;
     const gate = after.reports[f.id]!.gate;
     expect(gate).toBeGreaterThan(0);
-    expect(after.clubs[f.homeId]!.finances.balance - before.clubs[f.homeId]!.finances.balance).toBeGreaterThanOrEqual(gate);
+    // Toda renda passa pela tesouraria: o livro do mês registra a bilheteria.
+    const ledger = after.finance.clubs[f.homeId]!.ledger;
+    const booked = ledger.reduce((sum, m) => sum + (m.income['gate'] ?? 0), 0);
+    expect(booked).toBe(gate);
   });
 
   it('lesionados ficam fora até a data de volta', () => {

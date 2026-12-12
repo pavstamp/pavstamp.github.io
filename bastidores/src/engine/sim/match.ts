@@ -36,6 +36,8 @@ export interface MatchInput {
   readonly home: TeamInput;
   readonly away: TeamInput;
   readonly params: SimParams;
+  /** Procura (0 a 1) e preço do ingresso vindos das finanças; sem isso, a fórmula antiga. */
+  readonly crowd?: { readonly demand: number; readonly ticketCents: Cents } | undefined;
 }
 
 export interface MatchEffects {
@@ -322,9 +324,14 @@ export function simulateMatch(input: MatchInput, rng: Rng): MatchResult {
   )[0];
 
   const homeClub = input.home.club;
-  const fill = clamp(0.32 + homeClub.reputation / 220 + (input.away.club.reputation - 60) / 400 + rng.normal(0, 0.06), 0.15, 1);
+  // O sorteio acontece sempre, para a sequência do RNG não depender das finanças.
+  const noise = rng.normal(0, 0.06);
+  const crowd = input.crowd;
+  const fill = crowd
+    ? clamp(crowd.demand + noise, 0.05, 1)
+    : clamp(0.32 + homeClub.reputation / 220 + (input.away.club.reputation - 60) / 400 + noise, 0.15, 1);
   const attendance = Math.round(homeClub.stadium.capacity * fill);
-  const ticket = params.ticketPriceCents * (0.6 + homeClub.reputation / 125);
+  const ticket = crowd ? crowd.ticketCents : params.ticketPriceCents * (0.6 + homeClub.reputation / 125);
   const gate: Cents = cents(Math.round((attendance * ticket) / 100) * 100);
   const homePossession = Math.round(possessionSum / BLOCKS);
 

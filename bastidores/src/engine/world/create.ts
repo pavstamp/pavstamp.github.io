@@ -9,6 +9,7 @@ import type { Club, Coach, Competition, Fixture, Player, WorldState } from '../s
 import { loadGameData, type GameData } from './data';
 import { emptyMarket, initMarket } from './marketInit';
 import { initPeople } from './peopleInit';
+import { initFinance } from './financeInit';
 
 /** Início padrão para carreiras no Brasil (GDD 3.2): 2 de janeiro. */
 export const DEFAULT_START = { month: 1, day: 2 } as const;
@@ -154,5 +155,6 @@ export function createWorld({ seed, startYear }: NewWorldOptions, data: GameData
   } as WorldState;
   initMarket(world);
   initPeople(world);
+  initFinance(world, data);
   return world;
 }

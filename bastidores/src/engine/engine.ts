@@ -1,5 +1,5 @@
 import { addDays, type GameDate } from './core/gameDate';
-import { add, ZERO, type Cents } from './core/money';
+import { ZERO, type Cents } from './core/money';
 import { Rng } from './core/rng';
 import type {
   CalendarDay,
@@ -35,6 +35,10 @@ import { PRECONTRACT_DAYS } from './market/contracts';
 import { PeopleService, type PeopleResult } from './people/service';
 import { PeopleViews } from './people/views';
 import { goalPosition } from './people/relations';
+import { FinanceService, type FinanceResult } from './finance/service';
+import { FinanceViews } from './finance/views';
+import { Treasury } from './finance/treasury';
+import { SALE_BUDGET_SHARE } from './market/service';
 
 export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
@@ -73,6 +77,9 @@ export class Engine {
   private readonly marketViews: MarketViews;
   private readonly people: PeopleService;
   private readonly peopleViews: PeopleViews;
+  private readonly treasury: Treasury;
+  private readonly finance: FinanceService;
+  private readonly financeViews: FinanceViews;
 
   constructor(world: WorldState, data: GameData = loadGameData()) {
     this.world = structuredClone(world);
@@ -80,6 +87,11 @@ export class Engine {
     this.data = data;
     this.reindex();
     const engine = this;
+    this.treasury = new Treasury({
+      get world() {
+        return engine.world;
+      },
+    });
     this.market = new MarketService({
       get world() {
         return engine.world;
@@ -98,6 +110,9 @@ export class Engine {
         missionDays: () => this.people.effects(this.world.career.clubId).missionDays,
         matchKnowledge: () => this.people.effects(this.world.career.clubId).matchKnowledge,
       },
+      treasury: this.treasury,
+      payInstallment: (i) => this.finance.payInstallment(i),
+      canRegister: (clubId) => this.finance.canRegister(clubId),
     });
     this.marketViews = new MarketViews({
       get world() {
@@ -125,6 +140,37 @@ export class Engine {
       goalFor: (clubId) => this.goalFor(clubId),
       hasNextFixture: (clubId) => this.nextFixture(clubId) !== null,
       playerName,
+      treasury: this.treasury,
+    });
+    this.finance = new FinanceService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      data: this.data,
+      treasury: this.treasury,
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      playerWageBill: (clubId) => this.market.wageBill(clubId),
+      staffWageBill: (clubId) => this.people.staffWageBill(clubId),
+      positionOf: (clubId) => this.positionOf(clubId),
+      teamsIn: (clubId) => this.leagueOf(clubId)?.clubIds.length ?? Object.keys(this.world.clubs).length,
+      hasNextFixture: (clubId) => this.nextFixture(clubId) !== null,
+      hasPlayed: (clubId) => this.playedFixtures(clubId).length > 0,
+      form: (clubId) => this.form(clubId),
+      starsOf: (p) => starsFor(p.ability),
+      react: (key, delta, reason, params) => this.people.react(key, delta, reason, params),
+      post: (from, key, params, opts) => this.people.post(from, key, params, opts),
+    });
+    this.financeViews = new FinanceViews({
+      get world() {
+        return engine.world;
+      },
+      finance: this.finance,
+      clubRef: (id) => this.clubRef(id),
+      upcoming: (clubId) => this.world.fixtures.filter((f) => !f.score && (f.homeId === clubId || f.awayId === clubId)),
+      saleSharePct: Math.round(SALE_BUDGET_SHARE * 100),
     });
     this.peopleViews = new PeopleViews({
       get world() {
@@ -212,6 +258,22 @@ export class Engine {
         return this.personal(() => this.people.hireStaff(command));
       case 'fireStaff':
         return this.personal(() => this.people.fireStaff(command));
+      case 'setPrices':
+        return this.money(() => this.finance.setPrices(command));
+      case 'reallocateBudget':
+        return this.money(() => this.finance.reallocateBudget(command));
+      case 'takeLoan':
+        return this.money(() => this.finance.takeLoan(command));
+      case 'repayLoan':
+        return this.money(() => this.finance.repayLoan(command));
+      case 'advanceRevenue':
+        return this.money(() => this.finance.advanceRevenue(command));
+      case 'acceptSponsor':
+        return this.money(() => this.finance.acceptSponsor(command));
+      case 'counterSponsor':
+        return this.money(() => this.finance.counterSponsor(command));
+      case 'rejectSponsor':
+        return this.money(() => this.finance.rejectSponsor(command));
     }
   }
 
@@ -233,6 +295,14 @@ export class Engine {
     const events = [...r.events, ...this.people.onMarketEvents(r.events, false)];
     events.push(...this.people.checkFired());
     return { ok: true, events };
+  }
+
+  /** Comando de finanças (preços, empréstimos, patrocínios). */
+  private money(run: () => FinanceResult): CommandResult {
+    if (!this.world.career.clubId) return fail('noCareer');
+    const r = run();
+    if (!r.ok) return fail(r.code);
+    return { ok: true, events: [...r.events, ...this.people.checkFired()] };
   }
 
   query<K extends QueryType>(type: K, params?: QueryParams<K>): QueryMap[K]['result'] {
@@ -264,6 +334,9 @@ export class Engine {
       staff: () => this.peopleViews.staff(),
       staffCandidates: () => this.peopleViews.staffCandidates(p['role'] as never),
       agent: () => this.peopleViews.agent(String(p['agentId'] ?? '')),
+      financeOverview: () => this.financeViews.overview(),
+      sponsors: () => this.financeViews.sponsors(),
+      loanQuote: () => this.financeViews.loanQuote(Number(p['amount'] ?? 0) as Cents, Number(p['months'] ?? 0)),
     };
     const handler = handlers[type];
     if (!handler) throw new Error(`unknown query ${String(type)}`);
@@ -307,7 +380,7 @@ export class Engine {
   private processDay(): { played: Fixture[]; market: DomainEvent[]; people: DomainEvent[] } {
     const today = this.world.date;
     const market = this.market.onDay();
-    const people = [...this.people.onMarketEvents(market, true), ...this.people.onDay()];
+    const people = [...this.people.onMarketEvents(market, true), ...this.people.onDay(), ...this.finance.onDay()];
     const playing = new Set<string>();
     const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
     for (const f of todays) {
@@ -348,13 +421,17 @@ export class Engine {
     const suspendedBefore = new Set(
       [...(this.squads.get(home.id) ?? []), ...(this.squads.get(away.id) ?? [])].filter((p) => p.suspendedMatches > 0).map((p) => p.id),
     );
-    const { report, effects } = simulateMatch({ fixtureId: fixture.id, date: fixture.date, home: team(home), away: team(away), params }, this.rng);
+    const crowd = this.finance.crowdFor(fixture);
+    const { report, effects } = simulateMatch(
+      { fixtureId: fixture.id, date: fixture.date, home: team(home), away: team(away), params, crowd },
+      this.rng,
+    );
 
     const score: [number, number] = [0, 0];
     for (const g of report.goals) score[g.side === 'home' ? 0 : 1]++;
     fixture.score = score;
     this.world.reports[fixture.id] = report;
-    home.finances.balance = add(home.finances.balance, report.gate);
+    this.finance.afterMatch(fixture, report);
 
     // Quem cumpriu suspensão neste jogo.
     for (const id of suspendedBefore) {
@@ -426,7 +503,9 @@ export class Engine {
     if (this.world.career.clubId) return fail('alreadyEmployed');
     if (!this.world.clubs[clubId]) return fail('unknownClub');
     this.world.career.clubId = clubId;
-    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...this.people.onTakeJob(clubId)] };
+    // Propostas de patrocínio antes da boas-vindas: a carta do presidente fica no topo.
+    const money = this.finance.onTakeJob(clubId);
+    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...money, ...this.people.onTakeJob(clubId)] };
   }
 
   // ----------------------------------------------------------- apoio a pessoas
@@ -438,6 +517,34 @@ export class Engine {
   private playedFixtures(clubId: string): Fixture[] {
     const comp = this.leagueOf(clubId);
     return this.world.fixtures.filter((f) => f.score && f.competitionId === comp?.id && (f.homeId === clubId || f.awayId === clubId));
+  }
+
+  /** Posição na liga; antes da estreia, a posição pela reputação. */
+  private positionOf(clubId: string): number {
+    const comp = this.leagueOf(clubId);
+    if (comp && this.playedFixtures(clubId).length > 0) {
+      const s = this.standing(clubId);
+      if (s) return s.position;
+    }
+    const ids = comp?.clubIds ?? Object.keys(this.world.clubs);
+    const byRep = ids
+      .map((id) => this.world.clubs[id])
+      .filter((c): c is Club => !!c)
+      .sort((a, b) => b.reputation - a.reputation || (a.id < b.id ? -1 : 1));
+    return Math.max(1, byRep.findIndex((c) => c.id === clubId) + 1);
+  }
+
+  /** Fase nos últimos cinco jogos: −1 (só derrotas) a 1 (só vitórias). */
+  private form(clubId: string): number {
+    const last = this.playedFixtures(clubId).slice(-5);
+    if (last.length === 0) return 0;
+    let sum = 0;
+    for (const f of last) {
+      const [h, a] = f.score ?? [0, 0];
+      const diff = f.homeId === clubId ? h - a : a - h;
+      sum += Math.sign(diff);
+    }
+    return sum / last.length;
   }
 
   private standing(clubId: string): { position: number; played: number; teams: number } | null {
@@ -541,6 +648,9 @@ export class Engine {
     const coach = coachId ? this.world.coaches[coachId] : undefined;
     const requests = this.world.people.requests.filter((r) => r.status === 'open').length + (coach?.interim ? 1 : 0);
     if (requests) out['coach'] = requests;
+    const money = this.finance.pending(clubId);
+    if (money.finances) out['finances'] = money.finances;
+    if (money.sponsors) out['sponsors'] = money.sponsors;
     return out;
   }
 

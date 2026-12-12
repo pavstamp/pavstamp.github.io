@@ -176,6 +176,62 @@ export const simParamsSchema = z.object({
 });
 export type SimParams = z.infer<typeof simParamsSchema>;
 
+const money = z.number().int().nonnegative();
+const share = z.number().min(0).max(1);
+
+/** Regras financeiras de um país (GDD 6): receitas, custos, dívidas e orçamento. */
+export const financeRulesSchema = z.object({
+  id,
+  nation: z.string().length(3),
+  ffpRegime: z.enum(['bra', 'uefa', 'eng']),
+  /** TV: cota fixa por clube e bolo variável dividido pela posição. */
+  tv: z.object({ fixedPerClubCents: money, variablePoolCents: money }),
+  prizeByPositionCents: z.array(money).min(1),
+  ticket: z.object({ referenceCents: money, minCents: money, maxCents: money, elasticity: z.number().nonnegative() }),
+  membership: z.object({
+    referenceCents: money,
+    minCents: money,
+    maxCents: money,
+    /** Sócios = baseRate × torcida (mil)^exponent. */
+    baseRate: z.number().positive(),
+    exponent: z.number().positive(),
+    elasticity: z.number().nonnegative(),
+    /** Parte da distância até o número-alvo de sócios percorrida por mês. */
+    drift: share,
+  }),
+  merch: z.object({ referenceShirtCents: money, minCents: money, maxCents: money, shirtsPerThousandFans: z.number().nonnegative(), elasticity: z.number().nonnegative() }),
+  sponsorship: z.object({
+    masterBaseCents: money,
+    masterTopCents: money,
+    slotShares: z.record(z.string(), z.number().nonnegative()),
+    royaltyPctMin: z.number().int().min(0).max(50),
+    royaltyPctMax: z.number().int().min(0).max(50),
+  }),
+  operations: z.object({ baseYearCents: money, perSeatYearCents: money, perReputationYearCents: money, travelPerAwayCents: money }),
+  debt: z.object({
+    legacyAnnualBp: z.number().int().nonnegative(),
+    legacyYears: z.number().int().positive(),
+    bankBaseAnnualBp: z.number().int().nonnegative(),
+    bankRiskBp: z.number().int().nonnegative(),
+    financeAttributeBp: z.number().int().nonnegative(),
+    maxRevenueShare: share,
+    overdraftMonthlyBp: z.number().int().nonnegative(),
+    overdraftRevenueShare: share,
+  }),
+  advance: z.object({ discountBp: z.number().int().nonnegative(), financeAttributeBp: z.number().int().nonnegative() }),
+  arrears: z.object({ garnishAfterDays: z.number().int().positive(), garnishPct: z.number().int().min(0).max(100) }),
+  budget: z.object({ reallocationWeeks: z.number().int().positive() }),
+});
+export type FinanceRules = z.infer<typeof financeRulesSchema>;
+
+/** Fair play financeiro (GDD 6.5): parâmetros por região, a conferir nos regulamentos vigentes. */
+export const ffpRulesSchema = z.discriminatedUnion('regime', [
+  z.object({ regime: z.literal('bra'), overdueGraceDays: z.number().int().nonnegative(), arrearsGraceDays: z.number().int().nonnegative() }),
+  z.object({ regime: z.literal('uefa'), squadCostRatioMax: z.number().positive(), warningRatio: z.number().positive() }),
+  z.object({ regime: z.literal('eng'), lossLimitCents: money, warningShare: share }),
+]);
+export type FfpRules = z.infer<typeof ffpRulesSchema>;
+
 /** Modelo de calendário de uma liga: como distribuir as rodadas no ano. */
 export const calendarTemplateSchema = z.object({
   id,

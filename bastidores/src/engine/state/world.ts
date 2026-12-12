@@ -456,6 +456,110 @@ export const peopleSchema = z.object({
 });
 export type PeopleState = z.infer<typeof peopleSchema>;
 
+// ---------------------------------------------------------------- finanças
+
+export const INCOME_KINDS = ['tv', 'prize', 'gate', 'membership', 'sponsorship', 'merchandising', 'transfers', 'financing'] as const;
+export type IncomeKind = (typeof INCOME_KINDS)[number];
+export const EXPENSE_KINDS = [
+  'wages',
+  'staffWages',
+  'transfers',
+  'agentFees',
+  'bonuses',
+  'severance',
+  'operations',
+  'travel',
+  'interest',
+  'debtPrincipal',
+  'fines',
+] as const;
+export type ExpenseKind = (typeof EXPENSE_KINDS)[number];
+
+/** Um mês do livro-caixa: valores em centavos por tipo. `month` = ano × 100 + mês. */
+export const ledgerMonthSchema = z.object({
+  month: z.number().int(),
+  income: z.record(z.string(), money),
+  expense: z.record(z.string(), money),
+});
+export type LedgerMonth = z.infer<typeof ledgerMonthSchema>;
+
+export const SPONSOR_SLOTS = ['master', 'back', 'sleeve', 'shorts', 'naming', 'kit'] as const;
+export type SponsorSlot = (typeof SPONSOR_SLOTS)[number];
+
+/** Bônus por meta: paga `amount` se o clube terminar até `position`. */
+export const sponsorBonusSchema = z.object({ position: z.number().int().positive(), amount: money });
+
+export const sponsorContractSchema = z.object({
+  slot: z.enum(SPONSOR_SLOTS),
+  brand: z.string(),
+  annualValue: money,
+  startDate: date,
+  endDate: date,
+  bonus: sponsorBonusSchema.nullable(),
+  /** Só a fornecedora de material: parte das vendas de camisa que fica com o clube (%). */
+  royaltyPct: z.number().int().min(0).max(50),
+});
+export type SponsorContract = z.infer<typeof sponsorContractSchema>;
+
+export const sponsorOfferSchema = sponsorContractSchema.extend({
+  id: z.string(),
+  years: z.number().int().min(1).max(5),
+  expiresOn: date,
+  /** Já pediu mais uma vez nesta proposta. */
+  countered: z.boolean(),
+});
+export type SponsorOffer = z.infer<typeof sponsorOfferSchema>;
+
+export const LOAN_KINDS = ['legacy', 'bank'] as const;
+export const loanSchema = z.object({
+  id: z.string(),
+  clubId: z.string(),
+  kind: z.enum(LOAN_KINDS),
+  principal: money,
+  outstanding: money,
+  /** Juros ao ano em pontos-base (1% = 100). */
+  annualRateBp: z.number().int().nonnegative(),
+  monthlyPayment: money,
+  startDate: date,
+  endDate: date,
+});
+export type Loan = z.infer<typeof loanSchema>;
+
+/** Receita antecipada: os pagamentos dessa fonte até `until` já foram recebidos. */
+export const advanceSchema = z.object({ clubId: z.string(), source: z.enum(['tv', 'sponsor']), until: date, season: z.number().int() });
+export type Advance = z.infer<typeof advanceSchema>;
+
+export const clubFinanceSchema = z.object({
+  ledger: z.array(ledgerMonthSchema),
+  /** Preço médio do ingresso, mensalidade do sócio e preço da camisa. */
+  prices: z.object({ ticket: money, membership: money, shirt: money }),
+  members: z.number().int().nonnegative(),
+  sponsors: z.array(sponsorContractSchema),
+  /** Salários atrasados (centavos) e desde quando. */
+  arrears: money,
+  arrearsSince: date.nullable(),
+  /** Parcelas de transferência vencidas e não pagas. */
+  overdue: z.array(installmentSchema.extend({ since: date })),
+  /** Penhora: parte da TV e da bilheteria retida pela Justiça (%). */
+  garnishPct: z.number().int().min(0).max(100),
+  transferBan: z.object({ since: date, reason: z.enum(['overdue', 'ffp']) }).nullable(),
+  ffp: z.object({ status: z.enum(['ok', 'warning', 'breach']), checkedOn: date.nullable() }),
+  /** Público da temporada: jogos em casa e soma de torcedores. */
+  attendance: z.object({ season: z.number().int(), matches: z.number().int(), total: z.number().int() }),
+  /** Temporada cuja premiação e bônus já foram pagos. */
+  prizeSeason: z.number().int().nullable(),
+});
+export type ClubFinance = z.infer<typeof clubFinanceSchema>;
+
+export const financeSchema = z.object({
+  seq: z.number().int().nonnegative(),
+  clubs: z.record(z.string(), clubFinanceSchema),
+  loans: z.array(loanSchema),
+  advances: z.array(advanceSchema),
+  offers: z.array(sponsorOfferSchema),
+});
+export type FinanceState = z.infer<typeof financeSchema>;
+
 export const worldStateSchema = z.object({
   seed: z.string().min(1),
   rng: z.tuple([z.number().int(), z.number().int(), z.number().int(), z.number().int()]),
@@ -473,5 +577,6 @@ export const worldStateSchema = z.object({
   staff: z.record(z.string(), staffSchema),
   agents: z.record(z.string(), agentSchema),
   people: peopleSchema,
+  finance: financeSchema,
 });
 export type WorldState = z.infer<typeof worldStateSchema>;

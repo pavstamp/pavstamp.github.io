@@ -238,7 +238,15 @@
     "unknownStaff": "Este profissional não está disponível.",
     "roleFilled": "O cargo já está ocupado. Dispense quem está nele antes.",
     "staffRefused": "Ele não aceita trabalhar num clube de reputação tão menor.",
-    "notOwnStaff": "Este profissional não trabalha no seu clube."
+    "notOwnStaff": "Este profissional não trabalha no seu clube.",
+    "alreadyCountered": "Você já pediu mais a esta marca. Agora é aceitar ou recusar.",
+    "invalidPrice": "Esse preço está fora da faixa permitida. Ajuste e tente de novo.",
+    "invalidAmount": "Informe um valor dentro do limite mostrado.",
+    "loanRefused": "O banco não aprova esse valor agora. Tente um valor menor ou reduza a dívida.",
+    "unknownLoan": "Esse empréstimo não existe mais. Atualize a tela.",
+    "notEnoughCash": "O caixa não cobre esse valor. Espere novas receitas ou escolha um valor menor.",
+    "advanceUnavailable": "Não há receita a antecipar agora. Ela volta com novos contratos ou na próxima temporada.",
+    "transferBan": "O clube está proibido de registrar jogadores. Regularize as finanças para voltar ao mercado."
   },
   "format": {
     "moneyMillions": "€ {{value}} mi",
@@ -717,7 +725,14 @@
       "promiseBroken": "Promessa quebrada a {{player}}",
       "seasonMet": "Meta da temporada cumprida",
       "seasonClose": "Meta da temporada por pouco",
-      "seasonMissed": "Meta da temporada não cumprida"
+      "seasonMissed": "Meta da temporada não cumprida",
+      "wagesLate": "Salários atrasados",
+      "transferBan": "Proibição de registros",
+      "negativeBalance": "Caixa negativo",
+      "priceRise": "Aumento de preços",
+      "priceCut": "Redução de preços",
+      "newLoan": "Novo empréstimo",
+      "debtRepaid": "Dívida quitada"
     }
   },
   "market": {
@@ -1145,6 +1160,34 @@
     "seasonMissed": {
       "subject": "Meta não cumprida",
       "body": "O clube terminou em {{position}}º, longe da meta ({{target}}º). Sua posição ficou fraca."
+    },
+    "sponsorOffers": {
+      "subject": "Propostas de patrocínio",
+      "body": "O departamento comercial recebeu {{count}} propostas de marcas interessadas. Elas vencem em três semanas; avalie em Patrocínios."
+    },
+    "wagesLate": {
+      "subject": "Salários atrasados",
+      "body": "O caixa não cobriu a folha desta semana. Faltam {{amount}}. O vestiário já sabe, e cada semana de atraso pesa mais."
+    },
+    "garnishment": {
+      "subject": "Receitas penhoradas",
+      "body": "Com salários atrasados há mais de dois meses, a Justiça passou a reter {{pct}}% de cada receita até a dívida com o elenco ser quitada."
+    },
+    "ffpWarning": {
+      "subject": "Alerta de fair play financeiro",
+      "body": "Os números do clube se aproximam do limite das regras de fair play. Sem ajuste, o clube pode ser proibido de inscrever jogadores."
+    },
+    "transferBan": {
+      "subject": "Clube proibido de registrar jogadores",
+      "body": "A federação proibiu o clube de inscrever reforços. Motivo: {{reason}}. A punição cai quando a situação for regularizada."
+    },
+    "banLifted": {
+      "subject": "Proibição de registros encerrada",
+      "body": "A situação foi regularizada e o clube voltou a poder inscrever jogadores."
+    },
+    "prizeMoney": {
+      "subject": "Premiação da liga",
+      "body": "O clube terminou em {{position}}º e recebeu {{amount}} de premiação. Bônus de patrocinadores por metas: {{bonus}}."
     }
   },
   "meetings": {
@@ -1426,5 +1469,11 @@
     "clients_other": "{{count}} clientes",
     "reputation": "Reputação {{value}}",
     "note": "Relação boa: clientes mais abertos e comissão menor."
+  },
+  "finance": {
+    "ban": {
+      "overdue": "parcelas de transferência vencidas e não pagas",
+      "ffp": "descumprimento das regras de fair play financeiro"
+    }
   }
 }

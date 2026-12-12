@@ -1,10 +1,11 @@
 import { addDays, gameDate, toYmd, weekday, type GameDate } from '../core/gameDate';
-import { cents, sub, ZERO, type Cents } from '../core/money';
+import { cents, ZERO, type Cents } from '../core/money';
 import type { Rng } from '../core/rng';
 import type { CommandMap, DomainEvent, EngineErrorCode } from '../commands/types';
 import { contractEndFor, releaseCost } from '../market/contracts';
 import { roundWage } from '../market/negotiation';
 import type { MarketService } from '../market/service';
+import type { Treasury } from '../finance/treasury';
 import { ageOn } from './ability';
 import { NAME_POOLS, type NamePool } from '../data/names';
 import { agentFee, agentInterestBonus, commissionPct, NEUTRAL_AGENT } from './agents';
@@ -67,6 +68,7 @@ export interface PeopleHost {
   goalFor(clubId: string): NonNullable<WorldState['career']['goal']>;
   hasNextFixture(clubId: string): boolean;
   playerName(p: Player): string;
+  readonly treasury: Treasury;
 }
 
 export const MESSAGE_LIMIT = 300;
@@ -225,6 +227,11 @@ export class PeopleService {
       for (const m of this.p.messages) m.read = true;
     }
     return done([]);
+  }
+
+  /** Reação vinda de outro serviço (finanças): mesmo caminho das internas. */
+  react(key: RelationKey, delta: number, reason: string, params: MessageParams = {}): void {
+    this.relation(key, delta, reason, params);
   }
 
   private relation(key: RelationKey, delta: number, reason: string, params: MessageParams = {}): void {
@@ -439,7 +446,7 @@ export class PeopleService {
     if (interim === 'assistant' && !assistant) return fail('noAssistant');
 
     const cost = coachReleaseCost(coach, this.today);
-    club.finances.balance = sub(club.finances.balance, cost);
+    this.host.treasury.debit(club.id, 'severance', cost);
     coach.clubId = null;
     coach.contract = null;
     for (const r of this.p.requests) if (isOpen(r) && r.coachId === coach.id) r.status = 'cancelled';
@@ -540,8 +547,7 @@ export class PeopleService {
     const buyout = coachBuyout(coach);
     const oldClub = this.club(coach.clubId);
     if (oldClub && buyout > 0) {
-      club.finances.balance = sub(club.finances.balance, buyout);
-      oldClub.finances.balance = cents(oldClub.finances.balance + buyout);
+      this.host.treasury.move(club.id, oldClub.id, buyout, 'severance', 'transfers');
       oldClub.coachId = null;
       this.aiHireCoach(oldClub);
     }
@@ -729,7 +735,7 @@ export class PeopleService {
     const s = this.world.staff[staffId];
     if (!s || s.clubId !== clubId) return fail('notOwnStaff');
     const cost = s.contract ? releaseCost(s.contract, this.today) : ZERO;
-    club.finances.balance = sub(club.finances.balance, cost);
+    this.host.treasury.debit(club.id, 'severance', cost);
     s.clubId = null;
     s.contract = null;
     this.reindexStaff();
