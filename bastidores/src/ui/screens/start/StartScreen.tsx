@@ -15,8 +15,10 @@ import { useToasts } from '../../stores/toasts';
 import { formatDateMedium, formatPlayTime, formatTimestamp } from '../../format';
 import styles from './StartScreen.module.css';
 
-/** Temporada inicial disponível nos dados fictícios (até a Fase 5: só 2027). */
+/** Ano de início das carreiras (dados de clubes da temporada 2025/26, GDD 4.3). */
 const START_SEASON = 2027;
+const REGIONS = ['bra', 'eur'] as const;
+type Region = (typeof REGIONS)[number];
 
 /** Tela de entrada: carreiras salvas e nova carreira. */
 export function StartScreen() {
@@ -30,6 +32,7 @@ export function StartScreen() {
   const [nameTouched, setNameTouched] = useState(false);
   const [starting, setStarting] = useState(false);
   const [toDelete, setToDelete] = useState<SaveMeta | null>(null);
+  const [region, setRegion] = useState<Region>('bra');
   const nameId = useId();
   const errorId = useId();
 
@@ -65,7 +68,7 @@ export function StartScreen() {
     if (!saveName || starting) return;
     setStarting(true);
     try {
-      const result = await engine().newCareer({ saveName, startYear: START_SEASON });
+      const result = await engine().newCareer({ saveName, startYear: START_SEASON, region });
       if (!result.ok) return fail(result.error);
       const id = await engine().currentSaveId();
       if (id) await enterGame(id, saveName, result.value, true);
@@ -124,11 +127,20 @@ export function StartScreen() {
                     </span>
                   )}
                 </div>
-                <div className={styles.field}>
-                  <span className={styles.fieldLabel}>{t('start.seasonLabel')}</span>
-                  <span className={styles.static}>{t('start.seasonValue', { season: START_SEASON })}</span>
+                <fieldset className={styles.fieldset}>
+                  <legend className={styles.fieldLabel}>{t('start.regionLabel')}</legend>
+                  <div className={styles.regions}>
+                    {REGIONS.map((r) => (
+                      <label key={r} className={styles.region} data-checked={region === r}>
+                        <input type="radio" name="region" value={r} checked={region === r} onChange={() => setRegion(r)} className={styles.radio} />
+                        <span className={styles.regionName}>{t(`start.region.${r}.name`)}</span>
+                        <span className={styles.regionMeta}>{t(`start.region.${r}.start`, { year: START_SEASON })}</span>
+                        <span className={styles.regionMeta}>{t(`start.region.${r}.leagues`)}</span>
+                      </label>
+                    ))}
+                  </div>
                   <span className={styles.hint}>{t('start.seasonHint')}</span>
-                </div>
+                </fieldset>
                 <Button type="submit" variant="primary" disabled={starting} aria-busy={starting}>
                   {starting ? t('start.starting') : t('start.startCareer')}
                 </Button>

@@ -702,7 +702,9 @@ export class Engine {
     }
     return {
       date: this.world.date,
-      season: this.world.season,
+      season: this.world.competitions[this.defaultCompetitionId() ?? '']?.season ?? this.world.season,
+      crossesYear: this.world.competitions[this.defaultCompetitionId() ?? '']?.crossesYear ?? false,
+      region: this.world.region ?? 'bra',
       career: { startDate: this.world.startDate, daysPlayed: this.world.career.daysPlayed },
       club: clubId ? this.clubRef(clubId) : null,
       nextCommitment: next ? { date: next.date, kind: 'match', labelKey: 'commitment.match' } : null,

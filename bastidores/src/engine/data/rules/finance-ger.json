@@ -3,56 +3,56 @@
   "nation": "GER",
   "ffpRegime": "uefa",
   "tv": {
-    "fixedPerClubCents": 3500000000,
-    "variablePoolCents": 80000000000
+    "fixedPerClubCents": 1646400000,
+    "variablePoolCents": 37632000000
   },
   "prizeByPositionCents": [
-    2000000000,
-    1910000000,
-    1820000000,
-    1730000000,
-    1640000000,
-    1550000000,
-    1460000000,
-    1370000000,
-    1280000000,
-    1190000000,
-    1100000000,
-    1010000000,
-    919999999,
-    830000000,
-    740000000,
-    650000000,
-    560000000,
-    470000000,
-    380000000,
-    290000000
+    940800000,
+    898464000,
+    856128000,
+    813792000,
+    771456000,
+    729120000,
+    686784000,
+    644448000,
+    602112000,
+    559776000,
+    517440000,
+    475104000,
+    432768000,
+    390432000,
+    348096000,
+    305760000,
+    263424000,
+    221088000,
+    178752000,
+    136416000
   ],
   "ticket": {
-    "referenceCents": 3500,
-    "minCents": 1166,
-    "maxCents": 28000,
+    "referenceCents": 1450,
+    "minCents": 500,
+    "maxCents": 11750,
     "elasticity": 0.6
   },
   "membership": {
-    "referenceCents": 2500,
-    "minCents": 833,
-    "maxCents": 15000,
+    "referenceCents": 1050,
+    "minCents": 350,
+    "maxCents": 6300,
     "baseRate": 25,
     "exponent": 0.8,
     "elasticity": 0.8,
     "drift": 0.15
   },
   "merch": {
-    "referenceShirtCents": 9000,
-    "minCents": 3000,
-    "maxCents": 18000,
+    "referenceShirtCents": 3800,
+    "minCents": 1300,
+    "maxCents": 7600,
     "shirtsPerThousandFans": 4,
     "elasticity": 1.2
   },
   "sponsorship": {
-    "masterBaseCents": 500000000,
-    "masterTopCents": 5000000000,
+    "masterBaseCents": 235200000,
+    "masterTopCents": 2352000000,
     "slotShares": {
       "master": 1,
       "back": 0.25,
@@ -93,6 +93,6 @@
   },
   "tierScale": [
     1,
-    0.12
+    0.2
   ]
 }

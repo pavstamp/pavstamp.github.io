@@ -393,6 +393,69 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 - Virada de temporada com novas cotas de TV, premiação de copas e renovação de metas.
 - Ligas de outros países com regras próprias de receita (Fase 5).
 
-## Próximo: Fase 5 · Mundo real
+## Fase 5 · Mundo real
 
-Brasil completo + top 5, copas e dados reais em JSON (GDD 12).
+### Feito
+
+- **258 clubes reais** em 13 ligas: Brasil (Séries A, B e C), Inglaterra
+  (Premier League e Championship), Espanha (LaLiga e LaLiga 2), Itália (Serie A
+  e Serie B), Alemanha (Bundesliga e 2. Bundesliga) e França (Ligue 1 e Ligue 2).
+  Os dados ficam em `data/csv/clubs-*.csv`; `npm run data:import` valida cada
+  linha no esquema Zod e gera `src/engine/data/real/clubs-*.json`.
+- **Copas nacionais em mata-mata**: Copa do Brasil, FA Cup, Copa del Rey, Coppa
+  Italia, DFB-Pokal e Coupe de France. Jogo único às quartas, pênaltis no
+  empate, chave na próxima potência de dois com folga para os clubes de maior
+  reputação, sorteio de cada fase quando a anterior termina e prêmio por fase
+  ao vencedor.
+- **Duas regiões de início**: no Brasil a carreira começa em janeiro, na Europa
+  em julho. Cada competição usa a primeira temporada que começa a partir da
+  data inicial; temporadas europeias aparecem como "2027/28".
+- **Elencos gerados por país**: nacionalidades e nomes conforme a liga, com
+  bancos de nomes de 14 países novos. Contratos europeus vencem em 30 de junho.
+  Técnicos, funcionários, agentes e livres saem dos seis países.
+- **Finanças por país e divisão**: regras em `finance-{eng,esp,ita,ger,fra}.json`
+  e escala por divisão (`tierScale`) aplicada a TV, premiação e custo de
+  operação. Inglaterra e UEFA julgam o fair play no fim da temporada da liga.
+- **O mundo fictício continua disponível** (é o padrão dos testes). Saves
+  antigos migram para a **v6** como mundo fictício com início no Brasil.
+- **UI**: escolha da região na tela inicial; escolha de clube com abas por
+  país, seleção de liga e busca em todas as ligas; em Partidas, seletor de
+  competição (as do clube primeiro, depois por país), legenda de acesso e vista
+  de copa (fases, folgas, campeão e pênaltis).
+- **Desempenho**: índices de emprestados, classificação em cache por
+  competição e folha da comissão em lote. Um ano no mundo real leva cerca de 6 s
+  de simulação.
+- 22 testes novos (copas, dados reais, regiões, migração, geração por país,
+  relatórios): 239 no total.
+
+### Decisões
+
+1. **Composições das ligas**: temporada europeia 2025/26 e brasileira 2026. A
+   Série C está em parte aproximada e simplificada para pontos corridos;
+   conferir os regulamentos.
+2. **Fora desta fase**: Série D, estaduais, League One e League Two e as copas
+   continentais.
+3. **Copas em jogo único** às quartas-feiras, sem ida e volta.
+4. **Jogadores continuam gerados**: o CSV traz apenas clubes.
+5. **Dinheiro na escala do jogo**: receitas e salários são proporcionais entre
+   si, não cópias das receitas reais.
+6. **Relatório completo de partida** só nas competições do clube do jogador
+   (sem clube, em todas): o save do mundo real fica em ~9 MB por ano.
+7. **Mercado** (janela e semana da IA) segue o calendário da liga do clube do
+   jogador.
+8. A meta "continental" passou a dizer "Vaga em torneio continental", porque
+   vale para Brasil e Europa.
+9. **Fair play com início na Europa**: clubes pequenos do Brasil podem levar
+   punição durante a pausa da própria liga. Aceito por ora; rever com a virada
+   de temporada.
+
+### Ainda não feito
+
+- Virada de temporada, com acesso e rebaixamento entre divisões (o roadmap não
+  dá fase a ela; entra junto com a Fase 6 ou 7).
+- Janela de transferências por país para os clubes da IA.
+- Divisão do pacote JavaScript (o principal tem ~950 kB).
+
+## Próximo: Fase 6 · Clube vivo
+
+Política, imprensa, torcida, estrutura e base (GDD 12).

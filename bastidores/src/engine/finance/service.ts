@@ -32,6 +32,7 @@ import {
   monthlyShirts,
   nextMembers,
   operationsAnnual,
+  tierScale,
   overdraftLimit,
   priceFactor,
   prizeFor,
@@ -64,6 +65,11 @@ export const OFFERS_PER_SLOT = 2;
 export const COUNTER_RAISE = 1.1;
 /** Royalties de quem não tem fornecedora (%). */
 const NO_KIT_ROYALTY = 5;
+
+/** Anos de amortização de compras e comissões no custo de elenco (fair play UEFA). */
+export const AMORTIZATION_YEARS = 3;
+/** Meses de livro-caixa (uma temporada) antes de julgar o fair play por razão (UEFA, Inglaterra). */
+export const FFP_MIN_MONTHS = 12;
 
 export interface FinanceHost {
   readonly world: WorldState;
@@ -282,7 +288,9 @@ export class FinanceService {
     for (const m of months) {
       for (const [k, v] of Object.entries(m.income)) if (k !== 'financing') revenue += v;
       for (const [k, v] of Object.entries(m.expense)) {
-        if (k === 'wages' || k === 'transfers' || k === 'agentFees') squadCost += v;
+        // Compras e comissões entram amortizadas (contrato médio de três anos), como na UEFA.
+        if (k === 'wages') squadCost += v;
+        else if (k === 'transfers' || k === 'agentFees') squadCost += v / AMORTIZATION_YEARS;
         if (k !== 'debtPrincipal') result -= v;
       }
     }
@@ -291,7 +299,7 @@ export class FinanceService {
     return {
       arrearsDays: f?.arrearsSince != null ? diffDays(this.today, f.arrearsSince) : 0,
       overdueDays: oldestOverdue,
-      squadCost: cents(squadCost),
+      squadCost: cents(Math.round(squadCost)),
       revenue: cents(revenue),
       losses3y: cents(Math.max(0, -result)),
     };
@@ -390,7 +398,7 @@ export class FinanceService {
     this.t.credit(clubId, 'merchandising', merchIncome(this.monthlyShirts(clubId), f.prices.shirt, this.royaltyPct(clubId)));
 
     // Custos do mês.
-    this.t.debit(clubId, 'operations', cents(Math.round(operationsAnnual(rules, club.stadium.capacity, club.reputation) / 12)));
+    this.t.debit(clubId, 'operations', cents(Math.round(operationsAnnual(rules, club.stadium.capacity, club.reputation, this.host.tierOf(clubId)) / 12)));
     for (const loan of this.world.finance.loans.filter((l) => l.clubId === clubId)) this.payLoan(loan);
     this.world.finance.loans = this.world.finance.loans.filter((l) => l.outstanding > 0);
     if (club.finances.balance < 0) this.t.debit(clubId, 'interest', cents(Math.round((-club.finances.balance * rules.debt.overdraftMonthlyBp) / 10_000)));
@@ -433,7 +441,11 @@ export class FinanceService {
 
     const ffpRules = this.host.data.ffpRules.find((r) => r.regime === rules.ffpRegime);
     const before = f.ffp.status;
-    const status = ffpRules ? ffpStatus(ffpRules, this.ffpMetrics(clubId)) : 'ok';
+    // Regras por razão de custos (UEFA, Inglaterra) são julgadas no fim da temporada
+    // da liga, com um ano inteiro de livro-caixa; as do Brasil, todo mês.
+    const settled =
+      rules.ffpRegime === 'bra' || (f.ledger.length >= FFP_MIN_MONTHS && this.host.hasPlayed(clubId) && !this.host.hasNextFixture(clubId));
+    const status = ffpRules && settled ? ffpStatus(ffpRules, this.ffpMetrics(clubId)) : 'ok';
     f.ffp = { status, checkedOn: this.today };
     if (career && status === 'warning' && before === 'ok') {
       events.push(this.host.post('board', 'ffpWarning', {}, { important: true, link: { kind: 'screen', id: 'finances' } }));
@@ -514,7 +526,7 @@ export class FinanceService {
       this.garnished(fixture.homeId, report.gate);
     }
     const away = this.club(fixture.awayId);
-    if (away) this.t.debit(away.id, 'travel', cents(this.rules(away).operations.travelPerAwayCents));
+    if (away) this.t.debit(away.id, 'travel', cents(Math.round(this.rules(away).operations.travelPerAwayCents * Math.sqrt(tierScale(this.rules(away), this.host.tierOf(away.id))))));
   }
 
   /** Prêmio por passar de fase numa copa. */

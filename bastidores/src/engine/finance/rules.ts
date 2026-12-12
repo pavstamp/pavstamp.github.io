@@ -109,9 +109,10 @@ export function sponsorValue(rules: FinanceRules, slot: SponsorSlot, reputation:
 // --------------------------------------------------------------- despesas
 
 /** Manutenção de estádio e CT, administração e base: custo anual. */
-export function operationsAnnual(rules: FinanceRules, capacity: number, reputation: number): Cents {
+export function operationsAnnual(rules: FinanceRules, capacity: number, reputation: number, tier = 1): Cents {
   const o = rules.operations;
-  return round(o.baseYearCents + capacity * o.perSeatYearCents + reputation * o.perReputationYearCents);
+  // Divisões de baixo têm estrutura menor: o custo cai com a raiz da escala da divisão.
+  return round((o.baseYearCents + capacity * o.perSeatYearCents + reputation * o.perReputationYearCents) * Math.sqrt(tierScale(rules, tier)));
 }
 
 // ---------------------------------------------------------------- dívidas

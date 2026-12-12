@@ -1,34 +1,171 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { FixtureView, StandingView } from '../../../engine';
+import type { CompetitionRef, CompetitionView, FixtureView, StandingView } from '../../../engine';
 import { IconButton } from '../../components/Button';
 import { Crest } from '../../components/Crest';
 import { DataTable, columnHelper, type Columns } from '../../components/DataTable';
-import { Panel, Screen, ScreenHeader, Section } from '../../components/Screen';
+import { Field, Select } from '../../components/Field';
+import { EmptyState, Panel, Screen, ScreenHeader, Section } from '../../components/Screen';
 import { iconProps } from '../../components/icons';
 import { useEngineQuery } from '../../hooks/useEngineQuery';
 import { usePanel } from '../../stores/panel';
 import { useSession } from '../../stores/session';
-import { formatDateShort } from '../../format';
+import { formatDateShort, seasonLabel } from '../../format';
 import styles from './MatchesScreen.module.css';
 
 const col = columnHelper<StandingView>();
 const num = (v: number) => <span className="num">{v}</span>;
 
-/** Partidas: classificação da liga e rodadas, com súmula no painel lateral. */
+/** Partidas: escolha da competição; liga com classificação e rodadas, copa por fases. */
 export function MatchesScreen() {
   const { t } = useTranslation();
-  const clubId = useSession((s) => s.summary?.club?.id ?? null);
-  const competition = useEngineQuery('competition', {});
-  const fixtures = useEngineQuery('fixtures', {});
-  const openPanel = usePanel((s) => s.open);
+  const [compId, setCompId] = useState<string | undefined>(undefined);
+  const competitions = useEngineQuery('competitions', {});
+  const competition = useEngineQuery('competition', compId ? { competitionId: compId } : {});
   const [round, setRound] = useState<number | null>(null);
 
   // Abre na rodada atual; segue a rodada atual enquanto o jogador não navegar.
   useEffect(() => {
     if (competition && round === null) setRound(competition.currentRound);
   }, [competition, round]);
+
+  if (!competition || !competitions) return null;
+  const shown = Math.min(round ?? competition.currentRound, competition.rounds);
+  const season = seasonLabel(competition.season, competition.crossesYear);
+
+  return (
+    <Screen>
+      <ScreenHeader
+        title={t('nav.items.matches')}
+        subtitle={
+          competition.type === 'cup'
+            ? t('matches.subtitleCup', { competition: competition.name, season, count: competition.cupRounds[0] ? competition.cupRounds.length : 0 })
+            : t('matches.subtitle', { competition: competition.name, season, round: competition.currentRound, rounds: competition.rounds })
+        }
+        actions={
+          <CompetitionPicker
+            items={competitions}
+            value={competition.id}
+            onChange={(id) => {
+              setCompId(id);
+              setRound(null);
+            }}
+          />
+        }
+      />
+      {competition.type === 'cup' ? (
+        <CupView competition={competition} round={shown} onRound={setRound} />
+      ) : (
+        <LeagueView competition={competition} round={shown} onRound={setRound} />
+      )}
+    </Screen>
+  );
+}
+
+/** Seletor de competições, agrupado por país. */
+function CompetitionPicker({ items, value, onChange }: { items: readonly CompetitionRef[]; value: string; onChange: (id: string) => void }) {
+  const { t } = useTranslation();
+  if (items.length < 2) return null;
+  const groups: { nation: string; items: CompetitionRef[] }[] = [];
+  for (const c of items) {
+    const key = c.mine ? 'mine' : c.nation;
+    const g = groups.find((x) => x.nation === key);
+    if (g) g.items.push(c);
+    else groups.push({ nation: key, items: [c] });
+  }
+  return (
+    <Field label={t('matches.competitionLabel')} className={styles.picker}>
+      {(id) => (
+        <Select id={id} value={value} onChange={(e) => onChange(e.target.value)}>
+          {groups.map((g) => (
+            <optgroup key={g.nation} label={g.nation === 'mine' ? t('matches.myCompetitions') : t(`nation.${g.nation}`)}>
+              {g.items.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </Select>
+      )}
+    </Field>
+  );
+}
+
+function RoundNav({ round, total, label, onRound }: { round: number; total: number; label: string; onRound: (r: number) => void }) {
+  const { t } = useTranslation();
+  return (
+    <span className={styles.roundNav}>
+      <IconButton variant="ghost" label={t('common.prevRound')} icon={<ChevronLeft {...iconProps} />} disabled={round <= 1} onClick={() => onRound(round - 1)} />
+      <span className={`${styles.roundLabel} num`}>{label}</span>
+      <IconButton variant="ghost" label={t('common.nextRound')} icon={<ChevronRight {...iconProps} />} disabled={round >= total} onClick={() => onRound(round + 1)} />
+    </span>
+  );
+}
+
+/** Copa: uma fase por vez, com folgas da primeira fase e campeão. */
+function CupView({ competition, round, onRound }: { competition: CompetitionView; round: number; onRound: (r: number) => void }) {
+  const { t } = useTranslation();
+  const clubId = useSession((s) => s.summary?.club?.id ?? null);
+  const openPanel = usePanel((s) => s.open);
+  const current = competition.cupRounds.find((r) => r.round === round);
+  if (!current) return null;
+  return (
+    <div className={styles.layout}>
+      <Section
+        id="cup-round"
+        label={t(`cup.round.${current.key}`)}
+        aside={<RoundNav round={round} total={competition.rounds} label={t('cup.roundOf', { n: round, total: competition.rounds })} onRound={onRound} />}
+      >
+        <Panel>
+          {current.fixtures.length === 0 ? (
+            <EmptyState text={t('cup.notDrawn', { date: formatDateShort(current.date, t) })} />
+          ) : (
+            <ul className={styles.fixtures}>
+              {current.fixtures.map((f) => (
+                <FixtureRow key={f.id} fixture={f} highlight={f.home.id === clubId || f.away.id === clubId} onOpen={() => openPanel({ kind: 'match', id: f.id })} />
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </Section>
+      <Section id="cup-info" label={t('cup.infoTitle')}>
+        <Panel>
+          <dl className={styles.cupFacts}>
+            <div className={styles.cupFact}>
+              <dt>{t('cup.champion')}</dt>
+              <dd>{competition.champion ? competition.champion.name : t('cup.undecided')}</dd>
+            </div>
+            <div className={styles.cupFact}>
+              <dt>{t('cup.format')}</dt>
+              <dd>{t('cup.formatValue')}</dd>
+            </div>
+          </dl>
+          {round === 1 && competition.byes.length > 0 && (
+            <div className={styles.byes}>
+              <p className={styles.byesTitle}>{t('cup.byes', { count: competition.byes.length })}</p>
+              <ul className={styles.byeList}>
+                {competition.byes.map((c) => (
+                  <li key={c.id} className={styles.byeItem}>
+                    <Crest initials={c.shortName} color={c.primaryColor} secondary={c.secondaryColor} size={18} />
+                    <span className={styles.clubName}>{c.popularName}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </Panel>
+      </Section>
+    </div>
+  );
+}
+
+function LeagueView({ competition, round, onRound }: { competition: CompetitionView; round: number; onRound: (r: number) => void }) {
+  const { t } = useTranslation();
+  const clubId = useSession((s) => s.summary?.club?.id ?? null);
+  const fixtures = useEngineQuery('fixtures', { competitionId: competition.id });
+  const openPanel = usePanel((s) => s.open);
 
   const columns = useMemo<Columns<StandingView>>(
     () => [
@@ -68,17 +205,12 @@ export function MatchesScreen() {
     [t],
   );
 
-  if (!competition || !fixtures) return null;
-  const shown = round ?? competition.currentRound;
-  const roundFixtures = fixtures.filter((f) => f.round === shown);
+  if (!fixtures) return null;
+  const roundFixtures = fixtures.filter((f) => f.round === round);
+  const zones = new Set(competition.standings.map((r) => r.zone).filter(Boolean));
 
   return (
-    <Screen>
-      <ScreenHeader
-        title={t('nav.items.matches')}
-        subtitle={t('matches.subtitle', { competition: competition.name, season: competition.season, round: competition.currentRound, rounds: competition.rounds })}
-      />
-      <div className={styles.layout}>
+    <div className={styles.layout}>
         <Section id="standings" label={t('matches.standings')}>
           <Panel>
             <DataTable
@@ -92,21 +224,16 @@ export function MatchesScreen() {
             />
           </Panel>
           <p className={styles.legend}>
-            <span className={styles.legendTitle}>{t('matches.zones.title')}</span>
-            <span className={styles.legendRelegation}>{t('matches.zones.relegation')}</span>
+            {zones.has('title') && <span className={styles.legendTitle}>{t('matches.zones.title')}</span>}
+            {zones.has('promotion') && <span className={styles.legendPromotion}>{t('matches.zones.promotion')}</span>}
+            {zones.has('relegation') && <span className={styles.legendRelegation}>{t('matches.zones.relegation')}</span>}
           </p>
         </Section>
 
         <Section
           id="fixtures"
           label={t('matches.fixtures')}
-          aside={
-            <span className={styles.roundNav}>
-              <IconButton variant="ghost" label={t('common.prevRound')} icon={<ChevronLeft {...iconProps} />} disabled={shown <= 1} onClick={() => setRound(shown - 1)} />
-              <span className={`${styles.roundLabel} num`}>{t('common.roundOf', { n: shown, total: competition.rounds })}</span>
-              <IconButton variant="ghost" label={t('common.nextRound')} icon={<ChevronRight {...iconProps} />} disabled={shown >= competition.rounds} onClick={() => setRound(shown + 1)} />
-            </span>
-          }
+          aside={<RoundNav round={round} total={competition.rounds} label={t('common.roundOf', { n: round, total: competition.rounds })} onRound={onRound} />}
         >
           <Panel>
             <ul className={styles.fixtures}>
@@ -116,8 +243,7 @@ export function MatchesScreen() {
             </ul>
           </Panel>
         </Section>
-      </div>
-    </Screen>
+    </div>
   );
 }
 
@@ -137,6 +263,7 @@ function Form({ form }: { form: readonly ('W' | 'D' | 'L')[] }) {
 export function FixtureRow({ fixture, highlight, onOpen }: { fixture: FixtureView; highlight: boolean; onOpen: () => void }) {
   const { t } = useTranslation();
   const played = fixture.score !== null;
+  const pens = fixture.penalties;
   const body = (
     <>
       <span className={`${styles.date} num`}>{formatDateShort(fixture.date, t)}</span>
@@ -144,7 +271,10 @@ export function FixtureRow({ fixture, highlight, onOpen }: { fixture: FixtureVie
         <span className={styles.teamName}>{fixture.home.popularName}</span>
         <Crest initials={fixture.home.shortName} color={fixture.home.primaryColor} secondary={fixture.home.secondaryColor} size={20} />
       </span>
-      <span className={`${styles.score} num`}>{played ? `${fixture.score?.[0]} – ${fixture.score?.[1]}` : t('common.vs')}</span>
+      <span className={`${styles.score} num`}>
+        {played ? `${fixture.score?.[0]} – ${fixture.score?.[1]}` : t('common.vs')}
+        {pens && <span className={styles.pens}>{t('cup.penalties', { home: pens[0], away: pens[1] })}</span>}
+      </span>
       <span className={styles.team}>
         <Crest initials={fixture.away.shortName} color={fixture.away.primaryColor} secondary={fixture.away.secondaryColor} size={20} />
         <span className={styles.teamName}>{fixture.away.popularName}</span>
@@ -153,7 +283,7 @@ export function FixtureRow({ fixture, highlight, onOpen }: { fixture: FixtureVie
   );
   return (
     <li className={[styles.fixture, highlight && styles.mine].filter(Boolean).join(' ')}>
-      {played ? (
+      {played && fixture.hasReport ? (
         <button type="button" className={styles.fixtureButton} onClick={onOpen} aria-label={t('matches.openReport', { home: fixture.home.name, away: fixture.away.name })}>
           {body}
         </button>

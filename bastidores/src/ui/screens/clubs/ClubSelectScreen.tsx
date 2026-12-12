@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import type { ClubOption } from '../../../engine';
 import { Button } from '../../components/Button';
 import { Crest } from '../../components/Crest';
+import { Field, Select, TextInput } from '../../components/Field';
+import { Tabs } from '../../components/Tabs';
 import { DataTable, columnHelper, type Columns } from '../../components/DataTable';
 import { EmptyState, Panel, Screen, ScreenHeader, Section } from '../../components/Screen';
 import { Stars } from '../../components/Stars';
@@ -11,11 +13,16 @@ import { useEngineQuery } from '../../hooks/useEngineQuery';
 import { useGameActions } from '../../hooks/useGameActions';
 import { useSession } from '../../stores/session';
 import { useToasts } from '../../stores/toasts';
-import { formatMoney } from '../../format';
+import { formatMoney, seasonLabel } from '../../format';
 import styles from './ClubSelectScreen.module.css';
 
 const col = columnHelper<ClubOption>();
 const DIFFICULTY_ORDER = ['easy', 'normal', 'hard', 'veryHard'];
+/** Ordem dos países no filtro: o da região escolhida vem primeiro. */
+const NATION_ORDER = ['BRA', 'ENG', 'ESP', 'ITA', 'GER', 'FRA'];
+
+/** Texto sem acentos e em minúsculas, para a busca. */
+const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /** Escolha de clube no início da carreira: tabela à esquerda, ficha à direita. */
 export function ClubSelectScreen() {
@@ -24,11 +31,28 @@ export function ClubSelectScreen() {
   const summary = useSession((s) => s.summary);
   const busy = useSession((s) => s.busy);
   const clubs = useEngineQuery('clubOptions', {});
-  const competition = useEngineQuery('competition', {});
+  const competitions = useEngineQuery('competitions', {});
   const { takeJob } = useGameActions();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [nationPick, setNationPick] = useState<string | null>(null);
+  const [leaguePick, setLeaguePick] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
   const money = (v: ClubOption['balance']) => formatMoney(v, t, i18n.language);
   const selected = clubs?.find((c) => c.id === selectedId) ?? null;
+
+  const nations = useMemo(() => {
+    const present = new Set((clubs ?? []).map((c) => c.nation));
+    const first = summary?.region === 'eur' ? 'ENG' : 'BRA';
+    return NATION_ORDER.filter((n) => present.has(n)).sort((a, b) => Number(b === first) - Number(a === first));
+  }, [clubs, summary?.region]);
+  const nation = nationPick && nations.includes(nationPick) ? nationPick : (nations[0] ?? 'BRA');
+  const leagues = (competitions ?? []).filter((c) => c.type === 'league' && c.nation === nation).sort((a, b) => a.tier - b.tier);
+  const league = leagues.find((l) => l.id === leaguePick) ?? leagues[0];
+  const query = fold(search.trim());
+  // A busca procura em todas as ligas; sem busca, a liga escolhida.
+  const visible = (clubs ?? []).filter((c) =>
+    query ? fold(`${c.name} ${c.popularName} ${c.city}`).includes(query) : c.leagueId === (league?.id ?? c.leagueId),
+  );
 
   const columns = useMemo<Columns<ClubOption>>(
     () => [
@@ -73,7 +97,7 @@ export function ClubSelectScreen() {
     <Screen>
       <ScreenHeader
         title={t('clubSelect.title')}
-        subtitle={t('clubSelect.subtitle', { competition: competition?.name ?? '', season: summary.season, count: clubs?.length ?? 20 })}
+        subtitle={t('clubSelect.subtitle', { count: clubs?.length ?? 0 })}
         actions={
           <Button variant="ghost" onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'home' } })}>
             {t('clubSelect.unemployed')}
@@ -82,9 +106,42 @@ export function ClubSelectScreen() {
       />
       <div className={styles.layout}>
         <Panel>
+          <div className={styles.filters}>
+            {nations.length > 1 && (
+              <Tabs
+                items={nations.map((n) => ({ id: n, label: t(`nation.${n}`) }))}
+                value={nation}
+                onChange={(n) => {
+                  setNationPick(n);
+                  setLeaguePick(null);
+                  setSearch('');
+                }}
+                label={t('clubSelect.nationLabel')}
+              />
+            )}
+            <div className={styles.filterRow}>
+              {leagues.length > 0 && (
+                <Field label={t('clubSelect.leagueLabel')} className={styles.leagueField}>
+                  {(id) => (
+                    <Select id={id} value={league?.id ?? ''} onChange={(e) => setLeaguePick(e.target.value)} disabled={query !== ''}>
+                      {leagues.map((l) => (
+                        <option key={l.id} value={l.id}>
+                          {t('clubSelect.leagueOption', { league: l.name, season: seasonLabel(l.season, l.crossesYear) })}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                </Field>
+              )}
+              <Field label={t('clubSelect.searchLabel')} hint={t('clubSelect.searchHint')} className={styles.searchField}>
+                {(id) => <TextInput id={id} type="search" value={search} onChange={(e) => setSearch(e.target.value)} autoComplete="off" />}
+              </Field>
+            </div>
+          </div>
           {clubs && (
             <DataTable
-              data={clubs}
+              data={visible}
+              empty={<EmptyState text={t('clubSelect.noResults', { query: search.trim() })} />}
               columns={columns}
               label={t('clubSelect.tableLabel')}
               getRowId={(c) => c.id}
@@ -126,7 +183,7 @@ function ClubDetail({ club, money, onTake, busy }: { club: ClubOption; money: (v
         <Crest initials={club.shortName} color={club.primaryColor} secondary={club.secondaryColor} size={48} />
         <div>
           <p className={`${styles.cardName} display`}>{club.name}</p>
-          <p className={styles.cardCity}>{[club.city, club.state].filter(Boolean).join(' · ')}</p>
+          <p className={styles.cardCity}>{[club.city, club.state, club.leagueName].filter(Boolean).join(' · ')}</p>
         </div>
       </div>
       <dl className={styles.facts}>

@@ -3,56 +3,56 @@
   "nation": "ENG",
   "ffpRegime": "eng",
   "tv": {
-    "fixedPerClubCents": 9000000000,
-    "variablePoolCents": 140000000000
+    "fixedPerClubCents": 2721600000,
+    "variablePoolCents": 42336000000
   },
   "prizeByPositionCents": [
-    4000000000,
-    3820000000,
-    3640000000,
-    3460000000,
-    3280000000,
-    3100000000,
-    2920000000,
-    2740000000,
-    2560000000,
-    2380000000,
-    2200000000,
-    2020000000,
-    1839999999,
-    1660000000,
-    1480000000,
-    1300000000,
-    1120000000,
-    940000000,
-    760000000,
-    580000000
+    1209600000,
+    1155168000,
+    1100736000,
+    1046304000,
+    991872000,
+    937440000,
+    883008000,
+    828576000,
+    774144000,
+    719712000,
+    665280000,
+    610848000,
+    556416000,
+    501984000,
+    447552000,
+    393120000,
+    338688000,
+    284256000,
+    229824000,
+    175392000
   ],
   "ticket": {
-    "referenceCents": 5500,
-    "minCents": 1833,
-    "maxCents": 44000,
+    "referenceCents": 1500,
+    "minCents": 500,
+    "maxCents": 11900,
     "elasticity": 0.6
   },
   "membership": {
-    "referenceCents": 3000,
-    "minCents": 1000,
-    "maxCents": 18000,
+    "referenceCents": 800,
+    "minCents": 250,
+    "maxCents": 4850,
     "baseRate": 25,
     "exponent": 0.8,
     "elasticity": 0.8,
     "drift": 0.15
   },
   "merch": {
-    "referenceShirtCents": 8000,
-    "minCents": 2666,
-    "maxCents": 16000,
+    "referenceShirtCents": 2200,
+    "minCents": 700,
+    "maxCents": 4300,
     "shirtsPerThousandFans": 4,
     "elasticity": 1.2
   },
   "sponsorship": {
-    "masterBaseCents": 800000000,
-    "masterTopCents": 7000000000,
+    "masterBaseCents": 241920000,
+    "masterTopCents": 2116800000,
     "slotShares": {
       "master": 1,
       "back": 0.25,
@@ -93,6 +93,6 @@
   },
   "tierScale": [
     1,
-    0.08
+    0.2
   ]
 }

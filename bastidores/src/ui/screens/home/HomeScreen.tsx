@@ -21,7 +21,7 @@ import { useEngineQuery } from "../../hooks/useEngineQuery";
 import { useGameActions } from "../../hooks/useGameActions";
 import { usePanel } from "../../stores/panel";
 import { useSession } from "../../stores/session";
-import { formatDateLong, formatDateShort, formatMoney } from "../../format";
+import { formatDateLong, formatDateShort, formatMoney, seasonLabel } from "../../format";
 import { RelationCard } from "./RelationCard";
 import styles from "./HomeScreen.module.css";
 
@@ -69,10 +69,10 @@ export function HomeScreen() {
   const subtitle = summary.club
     ? t("screens.home.subtitleClub", {
         club: summary.club.name,
-        season: summary.season,
+        season: seasonLabel(summary.season, summary.crossesYear),
         day,
       })
-    : t("screens.home.subtitleUnemployed", { season: summary.season, day });
+    : t("screens.home.subtitleUnemployed", { season: seasonLabel(summary.season, summary.crossesYear), day });
   const played = (fixtures ?? [])
     .filter((f) => f.score)
     .slice(-LAST_RESULTS)

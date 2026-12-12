@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "data:import": "node scripts/import-csv.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

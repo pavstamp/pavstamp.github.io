@@ -59,3 +59,8 @@ export function formatPlayTime(ms: number, t: TFunction): string {
 export function formatTimestamp(epochMs: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'short', timeStyle: 'short' }).format(epochMs);
 }
+
+/** Temporada como aparece no jogo: 2027 no Brasil, 2027/28 na Europa. */
+export function seasonLabel(season: number, crossesYear: boolean): string {
+  return crossesYear ? `${season}/${String((season + 1) % 100).padStart(2, '0')}` : String(season);
+}

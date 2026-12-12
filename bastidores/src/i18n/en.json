@@ -168,9 +168,7 @@
     "saveNameLabel": "Save name",
     "saveNameDefault": "Career {{n}}",
     "saveNameRequired": "Name the save so you can find it later.",
-    "seasonLabel": "Starting season",
-    "seasonValue": "{{season}} · starts on 2 January",
-    "seasonHint": "After creating it you can choose a club or start without one.",
+    "seasonHint": "The whole world exists in both options; the region sets the start date and where club selection opens. After creating, you pick a club or start unemployed.",
     "startCareer": "Start career",
     "starting": "Building the world…",
     "savesTitle": "Saved careers",
@@ -189,7 +187,20 @@
     "deleteCareerNamed": "Delete career “{{name}}”",
     "confirmDeleteTitle": "Delete “{{name}}”?",
     "confirmDeleteBody": "The save and all its progress disappear from this browser. This cannot be undone.",
-    "keepCareer": "Keep career"
+    "keepCareer": "Keep career",
+    "regionLabel": "Where to start",
+    "region": {
+      "bra": {
+        "name": "Brazil",
+        "start": "Starts on 2 January {{year}}",
+        "leagues": "Séries A, B and C · Copa do Brasil"
+      },
+      "eur": {
+        "name": "Europe",
+        "start": "Starts on 1 July {{year}}",
+        "leagues": "England, Spain, Italy, Germany and France"
+      }
+    }
   },
   "toast": {
     "saved": "Career saved · {{date}}",
@@ -397,7 +408,7 @@
   },
   "expectation": {
     "title": "Challenge for the title",
-    "continental": "Reach the Libertadores",
+    "continental": "Qualify for continental football",
     "topHalf": "Top half",
     "midTable": "Mid-table",
     "survival": "Avoid relegation"
@@ -417,7 +428,7 @@
   },
   "clubSelect": {
     "title": "Choose a club",
-    "subtitle": "{{competition}} · {{season}} season · {{count}} clubs. You join as director of football.",
+    "subtitle": "{{count}} clubs in 13 leagues. You take over as director of football.",
     "unemployed": "Start without a club",
     "tableLabel": "Available clubs",
     "col": {
@@ -444,7 +455,13 @@
     },
     "take": "Join {{club}}",
     "pick": "Pick a club from the list to see details.",
-    "taken": "Contract signed: you now run football at {{club}}"
+    "taken": "Contract signed: you now run football at {{club}}",
+    "nationLabel": "Country",
+    "leagueLabel": "League",
+    "leagueOption": "{{league}} · {{season}}",
+    "searchLabel": "Search club",
+    "searchHint": "Name or city, across all leagues",
+    "noResults": "No club found for “{{query}}”."
   },
   "squad": {
     "subtitle": "{{coach}} · {{formation}} · {{count}} players",
@@ -503,10 +520,14 @@
     },
     "zones": {
       "title": "Leader",
-      "relegation": "Relegation zone"
+      "relegation": "Relegation zone",
+      "promotion": "Promotion"
     },
     "notPlayed": "To play",
-    "openReport": "Open match report for {{home}} v {{away}}"
+    "openReport": "Open match report for {{home}} v {{away}}",
+    "subtitleCup": "{{competition}} · season {{season}} · single-leg knockout",
+    "competitionLabel": "Competition",
+    "myCompetitions": "My club"
   },
   "calendar": {
     "subtitle": "Your club's matches this month. Pick a day to simulate up to it.",
@@ -1673,5 +1694,34 @@
     "reject": "Decline",
     "counterAccepted": "{{brand}} agreed to pay more.",
     "counterRefused": "{{brand}} refused and withdrew the offer."
+  },
+  "nation": {
+    "BRA": "Brazil",
+    "ENG": "England",
+    "ESP": "Spain",
+    "ITA": "Italy",
+    "GER": "Germany",
+    "FRA": "France"
+  },
+  "cup": {
+    "round": {
+      "final": "Final",
+      "semi": "Semi-final",
+      "quarter": "Quarter-final",
+      "last16": "Round of 16",
+      "last32": "Round of 32",
+      "last64": "Round of 64",
+      "last128": "Round of 128"
+    },
+    "roundOf": "Round {{n}} of {{total}}",
+    "notDrawn": "Drawn when the previous round ends · games on {{date}}",
+    "infoTitle": "The cup",
+    "champion": "Champion",
+    "undecided": "To be decided",
+    "format": "Format",
+    "formatValue": "Single leg · penalties on a draw",
+    "byes_one": "{{count}} club goes straight to the second round",
+    "byes_other": "{{count}} clubs go straight to the second round",
+    "penalties": "pens {{home}}–{{away}}"
   }
 }

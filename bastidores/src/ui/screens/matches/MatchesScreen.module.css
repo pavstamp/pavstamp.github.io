@@ -33,6 +33,10 @@
   box-shadow: inset 2px 0 0 var(--pos);
 }
 
+.zone_promotion {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
 .zone_relegation {
   box-shadow: inset 2px 0 0 var(--neg);
 }
@@ -45,6 +49,7 @@
 }
 
 .legendTitle,
+.legendPromotion,
 .legendRelegation {
   display: inline-flex;
   align-items: center;
@@ -52,6 +57,7 @@
 }
 
 .legendTitle::before,
+.legendPromotion::before,
 .legendRelegation::before {
   width: 8px;
   height: 8px;
@@ -65,6 +71,10 @@
 
 .legendRelegation::before {
   background: var(--neg);
+}
+
+.legendPromotion::before {
+  background: var(--accent);
 }
 
 .form {
@@ -185,4 +195,65 @@ button.fixtureButton:focus-visible {
 .score {
   font-weight: var(--fw-strong);
   text-align: center;
+}
+
+.picker {
+  min-width: 220px;
+}
+
+.pens {
+  display: block;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-regular);
+}
+
+.cupFacts {
+  margin: 0;
+}
+
+.cupFact {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  min-height: var(--row-h);
+  align-items: center;
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.cupFact dt {
+  color: var(--text-2);
+}
+
+.cupFact dd {
+  margin: 0;
+  text-align: right;
+}
+
+.byes {
+  padding: var(--sp-4);
+}
+
+.byesTitle {
+  margin-bottom: var(--sp-3);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.byeList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.byeItem {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
 }

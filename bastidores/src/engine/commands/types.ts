@@ -225,6 +225,10 @@ export interface NextMatch {
 export interface ShellSummary {
   readonly date: GameDate;
   readonly season: number;
+  /** Temporada da liga atravessa o ano (Europa: 2027/28). */
+  readonly crossesYear: boolean;
+  /** Onde a carreira começou: filtra a escolha de clube. */
+  readonly region: 'bra' | 'eur';
   readonly career: { readonly startDate: GameDate; readonly daysPlayed: number };
   readonly club: ClubRef | null;
   /** Próximo compromisso (jogo, prazo); null quando não há nada marcado. */

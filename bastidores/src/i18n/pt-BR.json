@@ -168,9 +168,7 @@
     "saveNameLabel": "Nome do save",
     "saveNameDefault": "Carreira {{n}}",
     "saveNameRequired": "Dê um nome ao save para encontrá-lo depois.",
-    "seasonLabel": "Temporada inicial",
-    "seasonValue": "{{season}} · começa em 2 de janeiro",
-    "seasonHint": "Depois de criar, você escolhe um clube ou começa sem clube.",
+    "seasonHint": "O mundo inteiro existe nas duas opções; a região define a data de início e onde a escolha de clube abre. Depois de criar, você escolhe um clube ou começa sem clube.",
     "startCareer": "Começar carreira",
     "starting": "Preparando o mundo…",
     "savesTitle": "Carreiras salvas",
@@ -189,7 +187,20 @@
     "deleteCareerNamed": "Excluir carreira “{{name}}”",
     "confirmDeleteTitle": "Excluir “{{name}}”?",
     "confirmDeleteBody": "O save e todo o progresso dele somem deste navegador. Não dá para desfazer.",
-    "keepCareer": "Manter carreira"
+    "keepCareer": "Manter carreira",
+    "regionLabel": "Onde começar",
+    "region": {
+      "bra": {
+        "name": "Brasil",
+        "start": "Começa em 2 de janeiro de {{year}}",
+        "leagues": "Séries A, B e C · Copa do Brasil"
+      },
+      "eur": {
+        "name": "Europa",
+        "start": "Começa em 1º de julho de {{year}}",
+        "leagues": "Inglaterra, Espanha, Itália, Alemanha e França"
+      }
+    }
   },
   "toast": {
     "saved": "Carreira salva · {{date}}",
@@ -397,7 +408,7 @@
   },
   "expectation": {
     "title": "Brigar pelo título",
-    "continental": "Vaga na Libertadores",
+    "continental": "Vaga em torneio continental",
     "topHalf": "Primeira metade",
     "midTable": "Meio de tabela",
     "survival": "Escapar do rebaixamento"
@@ -417,7 +428,7 @@
   },
   "clubSelect": {
     "title": "Escolha um clube",
-    "subtitle": "{{competition}} · temporada {{season}} · {{count}} clubes. Você assume como diretor de futebol.",
+    "subtitle": "{{count}} clubes em 13 ligas. Você assume como diretor de futebol.",
     "unemployed": "Começar sem clube",
     "tableLabel": "Clubes disponíveis",
     "col": {
@@ -444,7 +455,13 @@
     },
     "take": "Assumir o {{club}}",
     "pick": "Escolha um clube na lista para ver os detalhes.",
-    "taken": "Contrato assinado: você agora dirige o futebol de {{club}}"
+    "taken": "Contrato assinado: você agora dirige o futebol de {{club}}",
+    "nationLabel": "País",
+    "leagueLabel": "Liga",
+    "leagueOption": "{{league}} · {{season}}",
+    "searchLabel": "Buscar clube",
+    "searchHint": "Nome ou cidade, em todas as ligas",
+    "noResults": "Nenhum clube encontrado para “{{query}}”."
   },
   "squad": {
     "subtitle": "{{coach}} · {{formation}} · {{count}} jogadores",
@@ -503,10 +520,14 @@
     },
     "zones": {
       "title": "Líder",
-      "relegation": "Zona de rebaixamento"
+      "relegation": "Zona de rebaixamento",
+      "promotion": "Acesso"
     },
     "notPlayed": "A jogar",
-    "openReport": "Ver súmula de {{home}} x {{away}}"
+    "openReport": "Ver súmula de {{home}} x {{away}}",
+    "subtitleCup": "{{competition}} · temporada {{season}} · mata-mata em jogo único",
+    "competitionLabel": "Competição",
+    "myCompetitions": "Do meu clube"
   },
   "calendar": {
     "subtitle": "Jogos do seu clube no mês. Escolha um dia para simular até ele.",
@@ -1673,5 +1694,34 @@
     "reject": "Recusar",
     "counterAccepted": "{{brand}} aceitou pagar mais.",
     "counterRefused": "{{brand}} não aceitou e retirou a proposta."
+  },
+  "nation": {
+    "BRA": "Brasil",
+    "ENG": "Inglaterra",
+    "ESP": "Espanha",
+    "ITA": "Itália",
+    "GER": "Alemanha",
+    "FRA": "França"
+  },
+  "cup": {
+    "round": {
+      "final": "Final",
+      "semi": "Semifinal",
+      "quarter": "Quartas de final",
+      "last16": "Oitavas de final",
+      "last32": "Fase de 32",
+      "last64": "Fase de 64",
+      "last128": "Fase de 128"
+    },
+    "roundOf": "Fase {{n}} de {{total}}",
+    "notDrawn": "Sorteio quando a fase anterior acabar · jogos em {{date}}",
+    "infoTitle": "A copa",
+    "champion": "Campeão",
+    "undecided": "A definir",
+    "format": "Formato",
+    "formatValue": "Jogo único · pênaltis no empate",
+    "byes_one": "{{count}} clube entra direto na segunda fase",
+    "byes_other": "{{count}} clubes entram direto na segunda fase",
+    "penalties": "pên. {{home}}–{{away}}"
   }
 }

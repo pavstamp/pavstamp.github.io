@@ -56,7 +56,7 @@ const EURO = 100;
  * O teto salarial é ajustado depois à folha gerada.
  */
 export function derivedFinances(file: Pick<ClubFile, 'reputation' | 'nation' | 'model'>): NonNullable<ClubFile['finances']> {
-  const base = 2_000_000 * Math.exp((file.reputation - 60) / 9);
+  const base = Math.max(800_000, 2_000_000 * Math.exp((file.reputation - 60) / 9));
   const round = (v: number) => Math.round(v / 100_000) * 100_000 * EURO;
   const debtShare = file.nation === 'BRA' ? (file.model === 'association' ? 1.6 : 0.9) : 0.6;
   return {
