@@ -1,0 +1,120 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-6);
+  border-left: 1px solid var(--line);
+}
+
+.tile:first-child {
+  border-left: 0;
+}
+
+.tile dt {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-8) var(--sp-6);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .slots,
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tile {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tile:first-child {
+    border-top: 0;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.deal,
+.offer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.card > :last-child,
+.offers > .offer:last-child {
+  border-bottom: 0;
+}
+
+.dealHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-3);
+}
+
+.brand {
+  font-weight: var(--fw-medium);
+}
+
+.label {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.meta {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.warn {
+  color: var(--warn);
+  font-size: var(--fs-meta);
+}
+
+.vacant {
+  margin: 0;
+  padding: var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+}
+
+.offers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface-1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+}

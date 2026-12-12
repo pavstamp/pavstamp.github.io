@@ -83,7 +83,16 @@
       "pendingCoach_other": "{{count}} coach requests awaiting reply",
       "pendingCoachAction": "View coach",
       "goal": "Target: {{goal}} (top {{position}})",
-      "relationsOpen": "See details for {{role}}"
+      "relationsOpen": "See details for {{role}}",
+      "financeTitle": "Finances",
+      "financeProjected": "Projected balance in 12 months",
+      "financeOpen": "Open finances",
+      "pendingFinances_one": "{{count}} financial issue needs attention",
+      "pendingFinances_other": "{{count}} financial issues need attention",
+      "pendingFinancesAction": "View finances",
+      "pendingSponsors_one": "{{count}} sponsorship offer awaiting a reply",
+      "pendingSponsors_other": "{{count}} sponsorship offers awaiting a reply",
+      "pendingSponsorsAction": "View sponsors"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -1474,6 +1483,195 @@
     "ban": {
       "overdue": "overdue transfer instalments",
       "ffp": "breach of financial fair play rules"
+    },
+    "subtitle": "Season {{year}} · figures in euros · projection from today",
+    "subtitleNoClub": "Cash, revenue, costs, debt and fair play",
+    "noClub": "Finances appear once you take over a club.",
+    "pct": "{{value}}%",
+    "income": {
+      "tv": "TV rights",
+      "prize": "Prize money",
+      "gate": "Gate receipts",
+      "membership": "Memberships",
+      "sponsorship": "Sponsorship",
+      "merchandising": "Shirts (royalties)",
+      "transfers": "Player sales",
+      "financing": "Loans received"
+    },
+    "expense": {
+      "wages": "Squad wages",
+      "staffWages": "Coaching and staff wages",
+      "transfers": "Player purchases",
+      "agentFees": "Agent fees",
+      "bonuses": "Signing bonuses",
+      "severance": "Severance",
+      "operations": "Club operations",
+      "travel": "Travel",
+      "interest": "Interest and discounts",
+      "debtPrincipal": "Debt repayment",
+      "fines": "Fines"
+    },
+    "tiles": {
+      "balance": "Cash balance",
+      "result": "{{year}} result to date",
+      "wageRatio": "Wages ÷ revenue (alert above 70%)",
+      "wageRatioHint": "{{wages}} a year ÷ {{revenue}} recurring revenue",
+      "debt": "Total debt",
+      "next": {
+        "loan": "Next payment: {{amount}} on {{date}}",
+        "installment": "Next transfer instalment: {{amount}} on {{date}}"
+      }
+    },
+    "banner": {
+      "ban": "Club barred from registering players since {{date}}: {{reason}}. Fix it to return to the market.",
+      "arrears": "Wages owed: {{amount}}. Every unpaid week lowers squad morale.",
+      "garnish": "Revenue garnished: {{pct}}% of every receipt pays the wages owed.",
+      "overdue": "{{amount}} instalment to {{club}} overdue since {{date}}."
+    },
+    "chart": {
+      "barsTitle": "Revenue and costs · last 12 months",
+      "lineTitle": "Projected balance · next 12 months",
+      "lineHint": "Excludes future purchases and sales",
+      "income": "Revenue",
+      "expense": "Costs",
+      "negativeFrom": "Cash turns negative in {{month}} if nothing changes",
+      "positive": "Cash ends {{month}} at {{amount}} if nothing changes",
+      "barsLabel": "Revenue of {{income}} and costs of {{expense}} over the last 12 months",
+      "lineLabel": "Projected balance of {{amount}} at the end of {{month}}"
+    },
+    "season": {
+      "title": "Season {{year}}",
+      "income": "Revenue",
+      "expense": "Costs",
+      "colKind": "Source",
+      "colValue": "Amount",
+      "colShare": "% of total",
+      "total": "Total"
+    },
+    "debt": {
+      "title": "Debt",
+      "empty": "No debt right now.",
+      "arrears": "Wages owed",
+      "arrearsHint": "Paid first, as soon as money comes in",
+      "overdue": "Overdue instalment to {{club}}",
+      "overdueHint": "Overdue since {{date}} · after 30 days it triggers a transfer ban",
+      "kind": {
+        "legacy": "Club legacy debt",
+        "bank": "Bank loan"
+      },
+      "loanMeta": "{{rate}}% a year · {{payment}}/month · until {{date}}",
+      "repay": "Repay {{amount}}"
+    },
+    "advance": {
+      "title": "Revenue advances",
+      "tv": "TV share",
+      "sponsor": "Sponsorship",
+      "meta": "{{months}} months ({{gross}}) at a {{pct}}% discount",
+      "unavailable": "Nothing to bring forward this season",
+      "do": {
+        "tv": "Advance TV money",
+        "sponsor": "Advance sponsorship"
+      }
+    },
+    "ffp": {
+      "title": {
+        "bra": "Financial fair play · Brazil",
+        "uefa": "Financial fair play · UEFA",
+        "eng": "Financial fair play · England"
+      },
+      "status": {
+        "ok": "Compliant",
+        "warning": "On alert",
+        "breach": "In breach"
+      },
+      "wages": "Wages paid on time",
+      "installments": "Instalments to other clubs",
+      "onTime": "Met",
+      "lateDays_one": "{{count}} day late",
+      "lateDays_other": "{{count}} days late",
+      "squadCost": "Squad cost ÷ revenue",
+      "losses": "Losses over 3 seasons",
+      "rule": {
+        "bra": "Wages or instalments more than 30 days late lead to a transfer ban until settled.",
+        "uefa": "Squad cost may not exceed 70% of revenue.",
+        "eng": "Combined losses over three seasons may not exceed the league limit."
+      }
+    },
+    "budget": {
+      "title": "Budget",
+      "transfer": "Transfer budget",
+      "wage": "Wage ceiling",
+      "bill": "Current squad wages",
+      "saleShare": "{{pct}}% of every sale goes back to the transfer budget.",
+      "direction": "Move",
+      "toWage": "Transfers → wages",
+      "toTransfer": "Wages → transfers",
+      "amountTransfer": "Amount of transfer budget",
+      "amountWeekly": "Weekly amount of wage ceiling",
+      "hint": "€{{weeks}} of transfer budget equals €1 a week of wage ceiling.",
+      "previewToWage": "The wage ceiling rises {{weekly}} a week.",
+      "previewToTransfer": "The transfer budget rises {{total}}.",
+      "submit": "Move budget"
+    },
+    "prices": {
+      "title": "Prices",
+      "ticket": "Average ticket",
+      "membership": "Monthly membership",
+      "shirt": "Official shirt",
+      "hint": "Reference {{ref}} · between {{lo}} and {{hi}}",
+      "attendance": "Crowd (average, expected, capacity)",
+      "attendanceValue": "{{avg}} · {{expected}} · {{capacity}}",
+      "members": "Members",
+      "shirts": "Shirts a month",
+      "shirtsValue_one": "{{n}} · {{pct}}% royalties",
+      "shirtsValue_other": "{{n}} · {{pct}}% royalties",
+      "note": "Higher prices earn more per fan but keep fans away. Rises above 10% anger the supporters.",
+      "submit": "Save prices"
+    },
+    "loan": {
+      "title": "Bank loan",
+      "rate": "{{rate}}% a year",
+      "limit": "The bank lends between {{min}} and {{max}}. Payments are taken on the 1st of each month.",
+      "blocked": "The bank will not lend now: debt is already at the limit for this revenue.",
+      "amount": "Amount",
+      "months": "Term",
+      "monthsOption_one": "{{count}} month",
+      "monthsOption_other": "{{count}} months",
+      "quote_one": "{{count}} payment of {{payment}} · {{interest}} total interest",
+      "quote_other": "{{count}} payments of {{payment}} · {{interest}} total interest",
+      "submit": "Take loan"
     }
+  },
+  "sponsors": {
+    "subtitle": "Contracts by slot, offers and targets",
+    "noClub": "Sponsors appear once you take over a club.",
+    "annualTotal": "Annual contract value",
+    "openOffers": "Open offers",
+    "shirts": "Shirts sold a month",
+    "slot": {
+      "master": "Main (front of shirt)",
+      "back": "Back of shirt",
+      "sleeve": "Sleeve",
+      "shorts": "Shorts",
+      "naming": "Stadium naming rights",
+      "kit": "Kit supplier"
+    },
+    "reference": "Reference {{amount}}/year",
+    "perYear": "{{amount}}/year",
+    "period": "{{from}} to {{to}}",
+    "bonus": "{{amount}} bonus for finishing {{position}} or higher",
+    "royalty": "{{pct}}% shirt royalties",
+    "endingSoon": "Ends {{date}}: renewal offers arrive on the 1st",
+    "vacant": "Slot available. Offers arrive on the 1st of each month.",
+    "next": "Next contract",
+    "offersFor": "Offers for {{slot}}",
+    "offerMeta_one": "{{count}} year · expires {{date}}",
+    "offerMeta_other": "{{count}} years · expires {{date}}",
+    "countered": "already raised",
+    "accept": "Sign with {{brand}}",
+    "counter": "Ask for 10% more",
+    "reject": "Decline",
+    "counterAccepted": "{{brand}} agreed to pay more.",
+    "counterRefused": "{{brand}} refused and withdrew the offer."
   }
 }

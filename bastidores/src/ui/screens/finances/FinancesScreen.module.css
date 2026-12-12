@@ -1,0 +1,365 @@
+/* Faixa de indicadores (como no protótipo): uma moldura, divisórias finas. */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-4) var(--sp-6);
+  border-left: 1px solid var(--line);
+  min-width: 0;
+}
+
+.tile:first-child {
+  border-left: 0;
+}
+
+.tile dt {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.tile dd {
+  margin: 0;
+  font-size: 24px;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+}
+
+.tileHint {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+@media (max-width: 900px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tile:nth-child(3) {
+    border-left: 0;
+  }
+  .tile:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+.pos {
+  color: var(--pos);
+}
+.neg {
+  color: var(--neg);
+}
+.warn {
+  color: var(--warn);
+}
+
+.banners {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.bannerNeg,
+.bannerWarn {
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--warn);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+}
+
+.bannerNeg {
+  border-left-color: var(--neg);
+}
+
+/* Gráficos */
+.charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+}
+
+@media (max-width: 1000px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chartBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-2);
+}
+
+.chartTitle {
+  font-weight: var(--fw-medium);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.keyIncome,
+.keyExpense {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--text);
+}
+
+.keyExpense {
+  margin-left: var(--sp-2);
+  background: var(--warn);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.grid {
+  stroke: var(--line);
+}
+
+.zero {
+  stroke: var(--text-3);
+}
+
+.tick {
+  fill: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.barIncome {
+  fill: var(--text);
+}
+
+.barExpense {
+  fill: var(--warn);
+}
+
+.line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.dot {
+  fill: var(--text);
+}
+
+.dotNeg {
+  fill: var(--neg);
+}
+
+/* Colunas */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+/* Tabela da temporada */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  height: var(--row-h);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-weight: var(--fw-regular);
+  white-space: nowrap;
+}
+
+.table thead th {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-weight: var(--fw-medium);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom-color: var(--text-3);
+}
+
+.table tfoot th,
+.table tfoot td {
+  border-bottom: 0;
+  font-weight: var(--fw-medium);
+}
+
+.table .end {
+  text-align: right;
+}
+
+.dim th,
+.dim td {
+  color: var(--text-3);
+}
+
+/* Listas (dívidas, antecipações) */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0 var(--sp-4);
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.itemHead,
+.itemFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.meta {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.warnMeta {
+  color: var(--warn);
+  font-size: var(--fs-meta);
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.kv div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.kv div:last-child {
+  border-bottom: 0;
+}
+
+.kv dt {
+  color: var(--text-2);
+}
+
+.kv dd {
+  margin: 0;
+  text-align: right;
+}
+
+.note {
+  margin: 0;
+  padding: 0 var(--sp-4) var(--sp-4);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.form .note {
+  padding: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+.formRow3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-3);
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .formRow,
+  .formRow3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.quote {
+  margin: 0;
+  padding: var(--sp-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+/* Lista solta dentro do painel (fair play) */
+.padded {
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.scroll {
+  overflow-x: auto;
+}

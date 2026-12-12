@@ -332,6 +332,67 @@ Pedido: deixar a interface mais sólida, tirar sinais de "slop" e trocar a fonte
 - Pedidos de estrutura (Fase 6) e efeitos financeiros completos da folha (Fase 4).
 - Virada de temporada segue na Fase 7: a revisão do presidente acontece no fim.
 
-## Próximo: Fase 4 · Finanças
+## Fase 4 · Finanças
 
-Finanças, patrocínios, bilheteria e orçamento ao longo da temporada (GDD 12).
+### Feito
+
+- **Tesouraria e livro-caixa**: todo dinheiro passa por um único caminho
+  (`finance/treasury.ts`) e fica registrado por mês e por tipo (8 receitas,
+  11 despesas). Mercado (taxas, luvas, comissões, rescisões, olheiros,
+  parcelas) e pessoas (multas e rescisões de técnico e staff) usam a tesouraria.
+- **Ciclo do caixa**: salários de elenco, técnico e staff toda segunda; no dia 1,
+  TV (fixa + variável pela posição), patrocínios, sócios, camisas (royalties),
+  operação do clube, parcelas de empréstimo e juros do cheque especial;
+  bilheteria a cada jogo em casa (procura pela reputação, adversário, humor da
+  torcida, fase, clássico e preço) e viagem para o visitante; premiação e bônus
+  de patrocínio no fim da liga.
+- **Crise**: sem caixa, salário atrasa (moral, vestiário e conselho reagem);
+  após 60 dias, penhora de 25% das receitas. Parcela de transferência sem caixa
+  fica vencida e é cobrada todo dia; mais de 30 dias gera transfer ban.
+- **Fair play** com três regimes: Brasil (salários e parcelas em dia), UEFA
+  (custo do elenco ÷ receita) e Inglaterra (prejuízo de 3 temporadas). Violação
+  gera transfer ban; regularizar libera.
+- **Comandos do diretor**: preços de ingresso, sócio e camisa; remanejar verba
+  entre transferências e salários; empréstimo bancário (limite e juros pela
+  receita, dívida e atributo de finanças); quitação; antecipação de TV e
+  patrocínios com desconto; propostas de patrocínio por espaço (aceitar, pedir
+  10% a mais, recusar).
+- **Mundo**: cada clube nasce com preços, sócios, patrocínios por espaço e
+  dívida histórica (JSON de regras `finance-bra.json` e `ffp.json`, marcas
+  fictícias). IA renova master e material esportivo sozinha.
+- **Save v5** com migração v4 → v5 (finanças geradas da semente).
+- **UI**: tela Finanças (faixa de indicadores, receitas × despesas dos últimos
+  12 meses e saldo projetado em visx, temporada por tipo, dívidas, orçamento,
+  preços, empréstimo, antecipações, fair play e avisos de restrição); tela
+  Patrocínios (contratos, próximos contratos e propostas por espaço); Mesa do
+  diretor com resumo financeiro e pendências de finanças e patrocínios.
+- 30 testes novos (regras e integração): 217 no total.
+
+### Decisões
+
+1. **Salário é custo bruto** (já com encargos); não há folha separada de impostos.
+2. **Ingresso com preço médio único**, sem setores nem preço por jogo.
+3. **Receita recorrente** (TV, premiação esperada, patrocínios, sócios, camisas e
+   bilheteria esperada, sem vendas) é a base da relação folha ÷ receita, do
+   limite do banco (30%) e do cheque especial (8%).
+4. **O banco debita as parcelas sozinho** no dia 1; não há inadimplência de empréstimo.
+5. **Antecipação**: uma por fonte e por temporada, até dezembro.
+6. **Pedir mais em patrocínio**: chance pela negociação do diretor e pela torcida;
+   se a marca recusa, ela retira a proposta.
+7. **Fora desta fase**: recuperação judicial, aportes de dono/SAF, exclusividade
+   de patrocínio e perda de pontos. Parâmetros de UEFA e Inglaterra são
+   aproximados e em euro.
+8. **Calibração** (temporada simulada): o clube do jogador começa com folha ÷
+   receita em ~80%; os clubes da IA fecham a temporada entre +€1 mi e +€45 mi,
+   porque ainda gastam pouco no mercado. Revisar quando entrarem a virada de
+   temporada e as copas, que mudam receitas e o calendário sem jogos.
+
+### Ainda não feito
+
+- Estrutura e obras (estádio, CT) e o custo delas (Fase 6).
+- Virada de temporada com novas cotas de TV, premiação de copas e renovação de metas.
+- Ligas de outros países com regras próprias de receita (Fase 5).
+
+## Próximo: Fase 5 · Mundo real
+
+Brasil completo + top 5, copas e dados reais em JSON (GDD 12).

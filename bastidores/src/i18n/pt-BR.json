@@ -83,7 +83,16 @@
       "pendingCoach_other": "{{count}} pedidos do técnico esperando resposta",
       "pendingCoachAction": "Ver técnico",
       "goal": "Meta: {{goal}} (até {{position}}º)",
-      "relationsOpen": "Ver detalhes de {{role}}"
+      "relationsOpen": "Ver detalhes de {{role}}",
+      "financeTitle": "Finanças",
+      "financeProjected": "Saldo projetado em 12 meses",
+      "financeOpen": "Abrir finanças",
+      "pendingFinances_one": "{{count}} problema financeiro pedindo atenção",
+      "pendingFinances_other": "{{count}} problemas financeiros pedindo atenção",
+      "pendingFinancesAction": "Ver finanças",
+      "pendingSponsors_one": "{{count}} proposta de patrocínio esperando resposta",
+      "pendingSponsors_other": "{{count}} propostas de patrocínio esperando resposta",
+      "pendingSponsorsAction": "Ver patrocínios"
     },
     "placeholder": {
       "comingIn": "Chega na Fase {{phase}} · {{phaseName}}"
@@ -1474,6 +1483,195 @@
     "ban": {
       "overdue": "parcelas de transferência vencidas e não pagas",
       "ffp": "descumprimento das regras de fair play financeiro"
+    },
+    "subtitle": "Temporada {{year}} · valores em euro · projeção a partir de hoje",
+    "subtitleNoClub": "Caixa, receitas, despesas, dívidas e fair play",
+    "noClub": "As finanças aparecem quando você assumir um clube.",
+    "pct": "{{value}}%",
+    "income": {
+      "tv": "Direitos de TV",
+      "prize": "Premiação",
+      "gate": "Bilheteria",
+      "membership": "Sócio-torcedor",
+      "sponsorship": "Patrocínios",
+      "merchandising": "Camisas (royalties)",
+      "transfers": "Venda de jogadores",
+      "financing": "Empréstimos recebidos"
+    },
+    "expense": {
+      "wages": "Salários do elenco",
+      "staffWages": "Salários de comissão e staff",
+      "transfers": "Compra de jogadores",
+      "agentFees": "Comissões de agentes",
+      "bonuses": "Luvas",
+      "severance": "Rescisões",
+      "operations": "Operação do clube",
+      "travel": "Viagens",
+      "interest": "Juros e descontos",
+      "debtPrincipal": "Amortização de dívida",
+      "fines": "Multas"
+    },
+    "tiles": {
+      "balance": "Saldo em caixa",
+      "result": "Resultado de {{year}} até hoje",
+      "wageRatio": "Folha ÷ receita (alerta acima de 70%)",
+      "wageRatioHint": "{{wages}} por ano ÷ {{revenue}} de receita recorrente",
+      "debt": "Dívida total",
+      "next": {
+        "loan": "Próxima parcela: {{amount}} em {{date}}",
+        "installment": "Próxima parcela de transferência: {{amount}} em {{date}}"
+      }
+    },
+    "banner": {
+      "ban": "Clube proibido de registrar jogadores desde {{date}}: {{reason}}. Regularize para voltar ao mercado.",
+      "arrears": "Salários atrasados: {{amount}}. Cada semana sem pagar derruba a moral do elenco.",
+      "garnish": "Receitas penhoradas: {{pct}}% de cada entrada paga os salários atrasados.",
+      "overdue": "Parcela de {{amount}} ao {{club}} vencida desde {{date}}."
+    },
+    "chart": {
+      "barsTitle": "Receitas e despesas · últimos 12 meses",
+      "lineTitle": "Saldo projetado · próximos 12 meses",
+      "lineHint": "Sem compras e vendas futuras",
+      "income": "Receitas",
+      "expense": "Despesas",
+      "negativeFrom": "O caixa fica negativo em {{month}} se nada mudar",
+      "positive": "O caixa termina {{month}} com {{amount}} se nada mudar",
+      "barsLabel": "Receitas de {{income}} e despesas de {{expense}} nos últimos 12 meses",
+      "lineLabel": "Saldo projetado de {{amount}} no fim de {{month}}"
+    },
+    "season": {
+      "title": "Temporada {{year}}",
+      "income": "Receitas",
+      "expense": "Despesas",
+      "colKind": "Origem",
+      "colValue": "Valor",
+      "colShare": "% do total",
+      "total": "Total"
+    },
+    "debt": {
+      "title": "Dívidas",
+      "empty": "Nenhuma dívida no momento.",
+      "arrears": "Salários atrasados",
+      "arrearsHint": "Pagos primeiro, assim que entrar dinheiro",
+      "overdue": "Parcela vencida ao {{club}}",
+      "overdueHint": "Vencida desde {{date}} · após 30 dias gera transfer ban",
+      "kind": {
+        "legacy": "Dívida histórica do clube",
+        "bank": "Empréstimo bancário"
+      },
+      "loanMeta": "{{rate}}% ao ano · {{payment}}/mês · até {{date}}",
+      "repay": "Quitar {{amount}}"
+    },
+    "advance": {
+      "title": "Antecipação de receitas",
+      "tv": "Cota de TV",
+      "sponsor": "Patrocínios",
+      "meta": "{{months}} meses ({{gross}}) com {{pct}}% de desconto",
+      "unavailable": "Nada a antecipar nesta temporada",
+      "do": {
+        "tv": "Antecipar TV",
+        "sponsor": "Antecipar patrocínios"
+      }
+    },
+    "ffp": {
+      "title": {
+        "bra": "Fair play financeiro · Brasil",
+        "uefa": "Fair play financeiro · UEFA",
+        "eng": "Fair play financeiro · Inglaterra"
+      },
+      "status": {
+        "ok": "Em dia",
+        "warning": "Em alerta",
+        "breach": "Em violação"
+      },
+      "wages": "Salários em dia",
+      "installments": "Parcelas a outros clubes",
+      "onTime": "Cumprido",
+      "lateDays_one": "{{count}} dia de atraso",
+      "lateDays_other": "{{count}} dias de atraso",
+      "squadCost": "Custo do elenco ÷ receita",
+      "losses": "Prejuízo em 3 temporadas",
+      "rule": {
+        "bra": "Salários ou parcelas atrasados por mais de 30 dias levam a transfer ban até a regularização.",
+        "uefa": "O custo do elenco não pode passar de 70% da receita.",
+        "eng": "O prejuízo somado de três temporadas não pode passar do limite da liga."
+      }
+    },
+    "budget": {
+      "title": "Orçamento",
+      "transfer": "Verba para transferências",
+      "wage": "Teto salarial",
+      "bill": "Folha atual do elenco",
+      "saleShare": "{{pct}}% de cada venda volta para a verba de transferências.",
+      "direction": "Remanejar",
+      "toWage": "Transferências → salários",
+      "toTransfer": "Salários → transferências",
+      "amountTransfer": "Valor da verba de transferências",
+      "amountWeekly": "Valor por semana do teto salarial",
+      "hint": "€ {{weeks}} de verba de transferências valem € 1 por semana no teto salarial.",
+      "previewToWage": "O teto salarial sobe {{weekly}} por semana.",
+      "previewToTransfer": "A verba de transferências sobe {{total}}.",
+      "submit": "Remanejar orçamento"
+    },
+    "prices": {
+      "title": "Preços",
+      "ticket": "Ingresso médio",
+      "membership": "Mensalidade do sócio",
+      "shirt": "Camisa oficial",
+      "hint": "Referência {{ref}} · entre {{lo}} e {{hi}}",
+      "attendance": "Público (média, esperado, capacidade)",
+      "attendanceValue": "{{avg}} · {{expected}} · {{capacity}}",
+      "members": "Sócios",
+      "shirts": "Camisas por mês",
+      "shirtsValue_one": "{{n}} · royalties de {{pct}}%",
+      "shirtsValue_other": "{{n}} · royalties de {{pct}}%",
+      "note": "Preço alto rende mais por pessoa e afasta torcedor. Aumento acima de 10% irrita a torcida.",
+      "submit": "Salvar preços"
+    },
+    "loan": {
+      "title": "Empréstimo bancário",
+      "rate": "{{rate}}% ao ano",
+      "limit": "O banco libera entre {{min}} e {{max}}. A parcela sai no dia 1 de cada mês.",
+      "blocked": "O banco não libera crédito agora: a dívida já está no limite da receita.",
+      "amount": "Valor",
+      "months": "Prazo",
+      "monthsOption_one": "{{count}} mês",
+      "monthsOption_other": "{{count}} meses",
+      "quote_one": "{{count}} parcela de {{payment}} · {{interest}} de juros no total",
+      "quote_other": "{{count}} parcelas de {{payment}} · {{interest}} de juros no total",
+      "submit": "Pedir empréstimo"
     }
+  },
+  "sponsors": {
+    "subtitle": "Contratos por espaço, propostas e metas",
+    "noClub": "Os patrocínios aparecem quando você assumir um clube.",
+    "annualTotal": "Valor anual dos contratos",
+    "openOffers": "Propostas abertas",
+    "shirts": "Camisas vendidas por mês",
+    "slot": {
+      "master": "Master (peito)",
+      "back": "Costas",
+      "sleeve": "Manga",
+      "shorts": "Calção",
+      "naming": "Naming rights do estádio",
+      "kit": "Material esportivo"
+    },
+    "reference": "Referência {{amount}}/ano",
+    "perYear": "{{amount}}/ano",
+    "period": "{{from}} a {{to}}",
+    "bonus": "Bônus de {{amount}} terminando até o {{position}}º",
+    "royalty": "Royalties de {{pct}}% nas camisas",
+    "endingSoon": "Termina em {{date}}: propostas de renovação chegam no dia 1",
+    "vacant": "Espaço livre. Propostas chegam no dia 1 de cada mês.",
+    "next": "Próximo contrato",
+    "offersFor": "Propostas para {{slot}}",
+    "offerMeta_one": "{{count}} ano · vence {{date}}",
+    "offerMeta_other": "{{count}} anos · vence {{date}}",
+    "countered": "valor já reajustado",
+    "accept": "Assinar com {{brand}}",
+    "counter": "Pedir mais 10%",
+    "reject": "Recusar",
+    "counterAccepted": "{{brand}} aceitou pagar mais.",
+    "counterRefused": "{{brand}} não aceitou e retirou a proposta."
   }
 }

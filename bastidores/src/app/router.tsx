@@ -21,6 +21,8 @@ import { ScoutingScreen } from '../ui/screens/scouting/ScoutingScreen';
 import { InboxScreen } from '../ui/screens/inbox/InboxScreen';
 import { CoachScreen } from '../ui/screens/coach/CoachScreen';
 import { StaffScreen } from '../ui/screens/staff/StaffScreen';
+import { FinancesScreen } from '../ui/screens/finances/FinancesScreen';
+import { SponsorsScreen } from '../ui/screens/sponsors/SponsorsScreen';
 import { Toaster } from '../ui/components/Toaster';
 import { useSession } from '../ui/stores/session';
 
@@ -91,6 +93,10 @@ const screenRoute = createRoute({
         return <CoachScreen />;
       case 'staff':
         return <StaffScreen />;
+      case 'finances':
+        return <FinancesScreen />;
+      case 'sponsors':
+        return <SponsorsScreen />;
       default:
         return <PlaceholderScreen key={screen} id={screen} />;
     }

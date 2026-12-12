@@ -263,3 +263,45 @@
   color: var(--text-2);
   font-size: var(--fs-meta);
 }
+
+/* Resumo de finanças */
+.money {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4);
+}
+
+.money div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.money div:last-child {
+  border-bottom: 0;
+}
+
+.money dt {
+  color: var(--text-2);
+}
+
+.money dd {
+  margin: 0;
+}
+
+.moneyFoot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--sp-2) var(--sp-2);
+}
+
+.neg {
+  color: var(--neg);
+}
+
+.warn {
+  color: var(--warn);
+}
