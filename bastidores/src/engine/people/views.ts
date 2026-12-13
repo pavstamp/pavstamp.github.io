@@ -313,7 +313,7 @@ export class PeopleViews {
     if (!a) return null;
     const relation = this.ctx.people.agentRelation(id);
     const clients = Object.values(this.world.players)
-      .filter((p) => p.agentId === id)
+      .filter((p) => p.agentId === id && !p.retired)
       .sort((x, y) => y.ability - x.ability);
     return {
       id,

@@ -40,9 +40,9 @@ export const SCREEN_IDS = [
   'sponsors',
   'facilities',
   'staff',
+  'profile',
   'board',
   'fans',
-  'profile',
 ] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
@@ -70,9 +70,9 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'sponsors', group: 'business', icon: Handshake, phase: 4 },
   { id: 'facilities', group: 'business', icon: Building2, phase: 6 },
   { id: 'staff', group: 'business', icon: BriefcaseBusiness, phase: 3 },
+  { id: 'profile', group: 'career', icon: IdCard, phase: 7 },
   { id: 'board', group: 'career', icon: Landmark, phase: 6 },
   { id: 'fans', group: 'career', icon: Megaphone, phase: 6 },
-  { id: 'profile', group: 'career', icon: IdCard, phase: 7 },
 ];
 
 export function screenPath(id: ScreenId): `/game/${ScreenId}` {

@@ -71,6 +71,8 @@ export interface PlayerGenContext {
   readonly nextId: () => string;
   /** País da liga do clube (nacionalidades e nomes); sem ele, o Brasil. */
   readonly nation?: string | undefined;
+  /** Idade fixa (jovens da virada de temporada); sem ela, sorteada. */
+  readonly age?: number | undefined;
 }
 
 /** Fim de contrato: 31/12 de um ano entre o atual e +4. */
@@ -97,7 +99,7 @@ export function generatePlayer(ctx: PlayerGenContext, role: Position): Player {
   const { rng, today } = ctx;
   const nationality = rng.weighted(SQUAD_NATIONALITIES[ctx.nation ?? 'BRA'] ?? BRA_SQUAD_NATIONALITIES);
   const pool = NAME_POOLS[nationality] ?? NAME_POOLS['BRA']!;
-  const age = pickAge(rng);
+  const age = ctx.age ?? pickAge(rng);
   const birthDate = addDays(today, -(age * 365 + rng.int(0, 364)));
 
   // Habilidade-alvo pela reputação do clube; jovens começam mais baixos.

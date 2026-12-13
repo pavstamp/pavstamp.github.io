@@ -28,6 +28,8 @@ import { YouthScreen } from '../ui/screens/youth/YouthScreen';
 import { FacilitiesScreen } from '../ui/screens/facilities/FacilitiesScreen';
 import { BoardScreen } from '../ui/screens/board/BoardScreen';
 import { FansScreen } from '../ui/screens/fans/FansScreen';
+import { ProfileScreen } from '../ui/screens/profile/ProfileScreen';
+import { NewCareerScreen } from '../ui/screens/newCareer/NewCareerScreen';
 import { Toaster } from '../ui/components/Toaster';
 import { useSession } from '../ui/stores/session';
 
@@ -45,6 +47,8 @@ const rootRoute = createRootRoute({
 });
 
 const startRoute = createRoute({ getParentRoute: () => rootRoute, path: '/', component: StartScreen });
+/** Criação do diretor e opções da nova carreira. */
+const newCareerRoute = createRoute({ getParentRoute: () => rootRoute, path: '/new', component: NewCareerScreen });
 
 /** Área do jogo: exige carreira aberta no worker. */
 const gameRoute = createRoute({
@@ -112,13 +116,15 @@ const screenRoute = createRoute({
         return <BoardScreen />;
       case 'fans':
         return <FansScreen />;
+      case 'profile':
+        return <ProfileScreen />;
       default:
         return <PlaceholderScreen key={screen} id={screen} />;
     }
   },
 });
 
-const routeTree = rootRoute.addChildren([startRoute, gameRoute.addChildren([gameIndexRoute, clubSelectRoute, screenRoute])]);
+const routeTree = rootRoute.addChildren([startRoute, newCareerRoute, gameRoute.addChildren([gameIndexRoute, clubSelectRoute, screenRoute])]);
 
 // Hash: funciona servido de qualquer pasta estática e, depois, no Tauri.
 export const router = createRouter({ routeTree, history: createHashHistory(), defaultPreload: 'intent' });

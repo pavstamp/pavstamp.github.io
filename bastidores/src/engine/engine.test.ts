@@ -20,7 +20,9 @@ describe('Engine: tempo e comandos', () => {
   it('advanceDays move a data e resume o avanço num evento', () => {
     const engine = new Engine(world());
     const result = engine.execute({ type: 'advanceDays', days: 30 });
-    expect(result).toMatchObject({ ok: true, events: [{ type: 'advanced', from: gameDate(2027, 1, 2), to: gameDate(2027, 2, 1) }] });
+    expect(result.ok && result.events[0]).toMatchObject({ type: 'advanced', from: gameDate(2027, 1, 2), to: gameDate(2027, 2, 1) });
+    // Sem clube, só chegam mensagens da carreira (propostas de emprego).
+    expect(result.ok && result.events.every((e) => e.type === 'advanced' || e.type === 'message' || e.type === 'jobOffered')).toBe(true);
     expect(toIso(engine.date)).toBe('2027-02-01');
     expect(engine.snapshot().career.daysPlayed).toBe(30);
   });
@@ -34,12 +36,13 @@ describe('Engine: tempo e comandos', () => {
     expect(toIso(engine.date)).toBe('2027-01-02');
   });
 
-  it('continue sem clube para no primeiro dia com jogos', () => {
+  it('continue sem clube anda no máximo uma semana', () => {
     const engine = new Engine(world());
-    const first = engine.query('summary').nextMatch!;
+    const start = engine.date;
     const result = engine.execute({ type: 'continue' });
-    expect(engine.date).toBe(first.date);
-    expect(result.ok && result.events.filter((e) => e.type === 'matchPlayed').length).toBeGreaterThan(0);
+    expect(result.ok).toBe(true);
+    expect(engine.date - start).toBeGreaterThan(0);
+    expect(engine.date - start).toBeLessThanOrEqual(7);
   });
 
   it('continue com clube para logo depois do jogo do clube', () => {
@@ -77,19 +80,32 @@ describe('Engine: tempo e comandos', () => {
     expect(engine.query('summary')).toMatchObject({ club: { id: 'aurora' }, relations: { president: 50 } });
   });
 
-  it('a temporada inteira termina e continue passa a responder seasonOver', () => {
+  it('a temporada inteira termina e o continue leva à temporada nova', () => {
     const engine = new Engine(world());
     engine.execute({ type: 'takeJob', clubId: 'cerrado' });
     let guard = 0;
     while (engine.query('summary').nextMatch && guard++ < 300) engine.execute({ type: 'continue' });
-    expect(engine.execute({ type: 'continue' })).toEqual({ ok: false, error: { code: 'seasonOver' } });
-    engine.execute({ type: 'advanceDays', days: 40 });
+    expect(engine.query('summary').seasonOver).toBe(true);
+    // Os outros jogos da última rodada ainda podem estar por vir.
+    engine.execute({ type: 'advanceDays', days: 20 });
     const table = engine.query('competition', {})!;
     expect(table.standings.every((r) => r.played === 38)).toBe(true);
     expect(table.standings[0]!.zone).toBe('title');
     expect(table.standings.filter((r) => r.zone === 'relegation')).toHaveLength(4);
     const totals = table.standings.reduce((s, r) => s + r.goalsFor - r.goalsAgainst, 0);
     expect(totals).toBe(0);
+    // Fora de temporada, o Continuar anda até a virada (ou uma novidade).
+    let started = false;
+    for (let i = 0; !started && i < 40; i++) {
+      const r = engine.execute({ type: 'continue' });
+      started = r.ok && r.events.some((e) => e.type === 'seasonStarted');
+    }
+    expect(started).toBe(true);
+    expect(toIso(engine.date)).toBe('2028-01-01');
+    const next = engine.query('competition', {})!;
+    expect(next.season).toBe(2028);
+    expect(next.standings.every((r) => r.played === 0)).toBe(true);
+    expect(engine.query('summary').nextMatch).not.toBeNull();
   });
 
   it('o motor não altera o objeto de mundo recebido', () => {
@@ -162,7 +178,7 @@ describe('Engine: efeitos dos jogos', () => {
       calendars: Object.fromEntries(Object.entries(data.calendars).map(([k, v]) => [k, { ...v, transferWindows: [] }])),
     };
     const engine = new Engine(world(), closed);
-    engine.execute({ type: 'continue' });
+    engine.execute({ type: 'advanceTo', date: engine.query('summary').nextMatch!.date });
     const after = engine.snapshot();
     const f = after.fixtures.find((x) => x.score)!;
     const gate = after.reports[f.id]!.gate;

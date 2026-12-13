@@ -139,6 +139,7 @@ export class MarketViews {
     const q = params.text ? normalize(params.text.trim()) : '';
     const rows: MarketPlayerRow[] = [];
     for (const p of Object.values(this.world.players)) {
+      if (p.retired) continue;
       if (!params.includeOwn && career && p.clubId === career) continue;
       if (params.clubId === 'free' ? p.clubId !== null : params.clubId && p.clubId !== params.clubId) continue;
       if (params.position && !p.positions.includes(params.position)) continue;

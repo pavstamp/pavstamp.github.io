@@ -183,7 +183,7 @@ export class MarketService {
     if (!career) return fail('noCareer');
     const buyer = this.world.clubs[career] as Club;
     const p = this.world.players[playerId];
-    if (!p) return fail('unknownPlayer');
+    if (!p || p.retired) return fail('unknownPlayer');
     if (this.openNegotiationFor(playerId)) return fail('negotiationExists');
     if (this.isPendingMove(playerId)) return fail('negotiationExists');
 
@@ -783,7 +783,7 @@ export class MarketService {
       const wageRoom = club.finances.wageBudgetWeekly - this.wageBill(clubId);
       let pick: { p: Player; fee: Cents } | null = null;
       for (const p of Object.values(this.world.players)) {
-        if (p.positions[0] !== role || p.clubId === clubId || p.loan || this.isPendingMove(p.id)) continue;
+        if (p.positions[0] !== role || p.clubId === clubId || p.loan || p.retired || this.isPendingMove(p.id)) continue;
         if (career && p.clubId === career) continue;
         if (p.ability < level - 3 || p.ability > level + 20) continue;
         if (p.clubId && this.host.squadOf(p.clubId).length <= MIN_SQUAD) continue;

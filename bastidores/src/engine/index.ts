@@ -12,3 +12,7 @@ export { Engine, createWorld, MAX_ADVANCE_DAYS, starsFor, type NewWorldOptions }
 export * from './save/saveFormat';
 export { MIGRATIONS, openSave } from './save/migrations';
 export { DATASETS, REGIONS, type Dataset, type Region } from './state/world';
+export { InvalidDirectorError } from './world/create';
+export type { DirectorInput } from './career/init';
+export { MIN_DIRECTOR_AGE, MAX_DIRECTOR_AGE, NAME_MAX } from './career/init';
+export { BACKGROUND_RULES, FREE_POINTS, FREE_BASE, FREE_CAP, INTERVIEW_QUESTIONS, REPUTATION_MARGIN, COURSES } from './career/director';

@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useFindClub } from '../../hooks/useFindClub';
 import { useTranslation } from 'react-i18next';
 import {
   POSITIONS,
@@ -32,7 +32,7 @@ const STAR_STEPS = [0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5] as const;
 
 export function MarketScreen() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
+  const findClub = useFindClub();
   const status = useEngineQuery('marketStatus', {});
   const [tab, setTab] = useState<Tab>('search');
   const money = (v: Cents) => formatMoney(v, t, i18n.language);
@@ -42,7 +42,7 @@ export function MarketScreen() {
       <Screen>
         <ScreenHeader title={t('nav.items.market')} />
         <Panel>
-          <EmptyState text={t('market.noClub')} action={<Button onClick={() => void navigate({ to: '/game/club-select' })}>{t('squad.noClubAction')}</Button>} />
+          <EmptyState text={t('market.noClub')} action={<Button onClick={findClub.go}>{findClub.label}</Button>} />
         </Panel>
       </Screen>
     );

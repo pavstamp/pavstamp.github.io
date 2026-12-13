@@ -425,7 +425,7 @@ describe('save v7', () => {
     delete v6.life;
     const r = openSave({ format: SAVE_FORMAT_ID, formatVersion: 6, world: v6 });
     if (!r.ok) throw new Error(`${r.error} ${r.detail ?? ''}`);
-    expect(r.envelope.formatVersion).toBe(7);
+    expect(r.envelope.formatVersion).toBe(8);
     expect(r.migratedFrom).toBe(6);
     const reopened = new Engine(r.envelope.world);
     const w = reopened.snapshot();

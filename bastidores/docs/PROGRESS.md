@@ -14,7 +14,8 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 | 4 | Finanças | **Concluída** |
 | 5 | Mundo real | **Concluída** (com elencos reais) |
 | 6 | Clube vivo | **Concluída** |
-| 7–8 | — | Pendentes |
+| 7 | Carreira | **Concluída** |
+| 8 | Polimento | Pendente |
 
 ## Fase 0 · Fundação
 
@@ -592,4 +593,78 @@ vazia e imprensa; a diretoria e a torcida nascem na carreira aberta).
   orçamento).
 - Oferta de compra da SAF e mudança de dono.
 - Obras e evolução de base nos clubes da IA além da evolução semanal.
+- Divisão do pacote JavaScript (o principal tem ~1 MB).
+
+## Fase 7 · Carreira
+
+Diretor criado pelo jogador, reputação, cursos, vagas, entrevistas,
+propostas, demissão e virada de temporada (GDD 3). Save passa para a versão
+8; saves da versão 7 migram sozinhos (o diretor ganha um perfil sorteado com
+reputação 50 e a opção "ignorar reputação" ligada, para não travar quem já
+jogava).
+
+### Feito
+
+- **Virada de temporada** (`engine/season/`): cada país vira no dia seguinte
+  ao fim da sua liga (Brasil em 1º de janeiro, Europa em 1º de julho).
+  Classificação final vai para o histórico; sobem e descem tantos clubes
+  quanto o menor entre as vagas de rebaixamento de cima e de acesso de baixo;
+  reputação dos clubes acompanha o resultado; tabelas e copas novas são
+  montadas; estatísticas, cartões e suspensões zeram; jogadores a partir dos
+  33 anos se aposentam (chance cresce com a idade, menor para craques);
+  clubes da IA completam o elenco com jovens gerados até 24 jogadores; a verba
+  de contratações é a base do clube mais 15% do caixa positivo.
+- **Diretor** (`engine/career/director.ts`): nome, apelido, nascimento,
+  nacionalidade e trajetória (ex-jogador, ex-agente, executivo, analista, sem
+  experiência). A trajetória define os 7 atributos, a reputação inicial, as
+  economias e como elenco, torcida e diretoria recebem o diretor; "sem
+  experiência" distribui 14 pontos livres (cada atributo até 15).
+- **Atributos sobem com o uso**: negociar, receber relatórios, conduzir
+  reuniões e coletivas, aprovar no conselho, eleições, patrocínios,
+  empréstimos, anúncios e trocas de técnico dão experiência ao atributo
+  ligado; o próximo ponto pede 6 + nível. Seis cursos pagos do próprio bolso
+  (€ 9 mil a € 25 mil, 30 a 75 dias, alguns exigem reputação) dão pontos
+  fixos.
+- **Reputação**: limita os clubes (até a reputação do diretor + 25); cumprir a
+  meta da temporada dá +3, errar −1 ou −3; título +8 (primeira divisão) ou +4,
+  copa +4, acesso +4, rebaixamento −6; demitido −5, pedir demissão −1.
+- **Emprego**: salário semanal pelo tamanho do clube (para as economias),
+  contrato de 2 anos com aviso de renovação 120 dias antes (renova se o
+  presidente confia). Vagas abrem quando a IA demite (mais em quem ficou
+  abaixo do esperado) e ao acaso; candidatura com entrevista de 3 perguntas
+  cujas respostas pesam conforme o perfil do presidente, mais comunicação e
+  folga de reputação; resposta em 3 a 7 dias; no máximo 3 candidaturas; um
+  ano de espera para voltar a um clube que deixou. Clubes também convidam
+  direto (mais quando desempregado). Entrevista com clube estando empregado
+  pode vazar e irritar o presidente.
+- **Telas**: nova carreira em duas etapas (diretor; temporada e opções),
+  escolha de clube com coluna de acesso e bloqueio, Meu perfil (propostas,
+  candidaturas com entrevista, vagas, currículo, atributos com experiência e
+  cursos, pedir demissão). Botões "Escolher clube" levam às vagas depois do
+  primeiro emprego; Mesa do diretor mostra propostas pendentes.
+- 21 testes novos (`engine/career/career.test.ts`, `engine/season/season.test.ts`).
+  Simulação de duas temporadas no mundo real: ~9 s por temporada no Node,
+  elencos entre 18 e 36 jogadores, nenhum erro.
+
+### Decisões
+
+1. **Salário do diretor** não sai do caixa do clube: vai só para as economias
+   dele, que pagam cursos.
+2. **Nacionalidades do diretor**: só os 6 países jogáveis.
+3. **Opções da GDD 3.4** além de "ignorar reputação" (dificuldade, ligas
+   ativas, lesões, nomes fictícios) ficaram de fora.
+4. **Oferta de compra da SAF** continua pendente.
+5. **Jogos e súmulas da temporada anterior** são apagados na virada; fica o
+   histórico de classificações.
+6. **Aposentados** continuam no save marcados como aposentados (somem de
+   buscas, mercado e agentes), para não quebrar históricos.
+7. **`world.season`** acompanha o país do clube do diretor (ou o da região,
+   quando desempregado).
+8. **Primeiro emprego** é livre (dentro da reputação); depois, só por vagas e
+   convites.
+
+### Ainda não feito
+
+- Oferta de compra da SAF e mudança de dono.
+- Editor de dados, inglês completo e app desktop (Fase 8).
 - Divisão do pacote JavaScript (o principal tem ~1 MB).

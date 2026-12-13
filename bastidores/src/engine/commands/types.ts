@@ -39,6 +39,12 @@ import type {
   PresidentProfile,
   SocialPost,
   WorkKind,
+  Background,
+  CourseId,
+  DirectorAttribute,
+  LeaveReason,
+  ApplicationStatus,
+  JobOfferStatus,
 } from '../state/world';
 
 export type { Bid, DealKind, Terms, NegotiationOutcome, OfferStatus, ContractHorizon, ScoutGrade, WindowStatus, StaffArea };
@@ -114,6 +120,15 @@ export interface CommandMap {
   supportCandidate: { readonly candidateId: string | null };
   /** "Here we go": anuncia nas redes uma contratação recente. */
   announceSigning: { readonly playerId: string };
+  /** Candidatura a uma vaga aberta (Fase 7). */
+  applyJob: { readonly clubId: string };
+  /** Resposta à pergunta atual da entrevista. */
+  answerInterview: { readonly applicationId: string; readonly answer: string };
+  withdrawApplication: { readonly applicationId: string };
+  respondJobOffer: { readonly offerId: string; readonly accept: boolean };
+  /** Pedir demissão do clube atual. */
+  resign: object;
+  startCourse: { readonly courseId: CourseId };
 }
 
 export type CommandType = keyof CommandMap;
@@ -186,7 +201,20 @@ export type EngineErrorCode =
   | 'noCampaign'
   | 'unknownCandidate'
   | 'alreadyDecided'
-  | 'notAnnounceable';
+  | 'notAnnounceable'
+  | 'reputationTooLow'
+  | 'applyInstead'
+  | 'noVacancy'
+  | 'alreadyApplied'
+  | 'tooManyApplications'
+  | 'recentlyLeft'
+  | 'unknownApplication'
+  | 'applicationClosed'
+  | 'unknownJobOffer'
+  | 'courseDone'
+  | 'courseActive'
+  | 'unknownCourse'
+  | 'invalidDirector';
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -233,7 +261,11 @@ export type DomainEvent =
   | { readonly type: 'workCompleted'; readonly workId: string }
   | { readonly type: 'youthPromoted'; readonly playerId: string }
   | { readonly type: 'electionHeld'; readonly incumbentWon: boolean }
-  | { readonly type: 'announced'; readonly playerId: string; readonly likes: number; readonly income: Cents };
+  | { readonly type: 'announced'; readonly playerId: string; readonly likes: number; readonly income: Cents }
+  | { readonly type: 'seasonStarted'; readonly nation: string; readonly season: number }
+  | { readonly type: 'jobOffered'; readonly offerId: string }
+  | { readonly type: 'directorLeft'; readonly clubId: string; readonly reason: LeaveReason }
+  | { readonly type: 'attributeUp'; readonly attribute: DirectorAttribute };
 
 export type CommandResult =
   | { readonly ok: true; readonly events: readonly DomainEvent[] }
@@ -278,6 +310,8 @@ export interface ShellSummary {
   readonly goal: { readonly expectation: ExpectationKey; readonly position: number } | null;
   readonly seasonOver: boolean;
   readonly window: WindowStatus;
+  /** Diretor (Fase 7): nome, reputação e se ainda escolhe o primeiro clube. */
+  readonly director: { readonly name: string; readonly reputation: number; readonly firstJob: boolean; readonly jobOffers: number };
 }
 
 export type ExpectationKey = 'title' | 'continental' | 'topHalf' | 'midTable' | 'survival';
@@ -303,6 +337,8 @@ export interface ClubOption extends ClubRef {
   readonly leagueId: string;
   readonly leagueName: string;
   readonly tier: number;
+  /** A reputação do diretor alcança o clube (GDD 3.3). */
+  readonly available: boolean;
 }
 
 export interface SquadRow {
@@ -1029,6 +1065,101 @@ export interface FansView {
   readonly protestRisk: boolean;
 }
 
+// ------------------------------------------------------------ carreira (Fase 7)
+
+export interface DirectorAttributeView {
+  readonly key: DirectorAttribute;
+  readonly value: number;
+  readonly xp: number;
+  readonly next: number;
+}
+
+export interface StintView {
+  readonly club: ClubRef;
+  readonly from: GameDate;
+  readonly to: GameDate | null;
+  readonly reason: LeaveReason | null;
+  readonly seasons: readonly { readonly season: number; readonly competition: string; readonly position: number; readonly target: number }[];
+  readonly honours: readonly { readonly kind: 'league' | 'cup' | 'promotion' | 'relegation'; readonly competition: string; readonly season: number }[];
+}
+
+export interface CourseView {
+  readonly id: CourseId;
+  readonly gains: readonly { readonly attribute: DirectorAttribute; readonly points: number }[];
+  readonly cost: Cents;
+  readonly days: number;
+  readonly minReputation: number;
+  readonly status: 'available' | 'done' | 'active' | 'locked' | 'tooExpensive' | 'busy';
+  readonly endsOn: GameDate | null;
+}
+
+export interface ProfileView {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly nickname: string | null;
+  readonly age: number;
+  readonly birthDate: GameDate;
+  readonly nationality: string;
+  readonly background: Background;
+  readonly reputation: number;
+  readonly publicRep: number;
+  /** Maior reputação de clube que aceita o diretor. */
+  readonly reachRep: number;
+  readonly ignoreReputation: boolean;
+  readonly attributes: readonly DirectorAttributeView[];
+  readonly savings: Cents;
+  readonly club: ClubRef | null;
+  readonly contract: { readonly wageWeekly: Cents; readonly endDate: GameDate } | null;
+  readonly history: readonly StintView[];
+  readonly courses: readonly CourseView[];
+  readonly titles: number;
+}
+
+export interface VacancyView {
+  readonly club: ClubRef;
+  readonly leagueName: string;
+  readonly tier: number;
+  readonly reputation: number;
+  readonly presidentProfile: PresidentProfile;
+  readonly wageWeekly: Cents;
+  readonly closesOn: GameDate;
+  readonly canApply: boolean;
+  readonly blocked: EngineErrorCode | null;
+}
+
+export interface ApplicationView {
+  readonly id: string;
+  readonly club: ClubRef;
+  readonly status: ApplicationStatus;
+  readonly createdOn: GameDate;
+  readonly decideOn: GameDate | null;
+  /** Pergunta atual (só durante a entrevista). */
+  readonly question: string | null;
+  readonly step: number;
+  readonly steps: number;
+  readonly options: readonly string[];
+  readonly presidentProfile: PresidentProfile;
+}
+
+export interface JobOfferView {
+  readonly id: string;
+  readonly club: ClubRef;
+  readonly leagueName: string;
+  readonly reputation: number;
+  readonly wageWeekly: Cents;
+  readonly years: number;
+  readonly expiresOn: GameDate;
+  readonly approach: boolean;
+  readonly status: JobOfferStatus;
+}
+
+export interface JobsView {
+  readonly vacancies: readonly VacancyView[];
+  readonly applications: readonly ApplicationView[];
+  readonly offers: readonly JobOfferView[];
+  readonly maxApplications: number;
+}
+
 export interface QueryMap {
   summary: { readonly params: object; readonly result: ShellSummary };
   clubOptions: { readonly params: object; readonly result: readonly ClubOption[] };
@@ -1065,6 +1196,8 @@ export interface QueryMap {
   facilities: { readonly params: object; readonly result: FacilitiesView | null };
   board: { readonly params: object; readonly result: BoardView | null };
   fans: { readonly params: object; readonly result: FansView | null };
+  profile: { readonly params: object; readonly result: ProfileView };
+  jobs: { readonly params: object; readonly result: JobsView };
 }
 
 export type QueryType = keyof QueryMap;

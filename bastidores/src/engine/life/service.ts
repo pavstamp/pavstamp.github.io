@@ -341,6 +341,14 @@ export class LifeService {
     ];
   }
 
+  /** Temporada nova: metas desejadas e expectativas da torcida renovadas. */
+  newSeason(): void {
+    const club = this.careerClub();
+    if (!club) return;
+    this.setGoals(club);
+    this.setExpectations(club);
+  }
+
   private setupClub(club: Club): void {
     const life = this.life;
     life.politics = initialPolitics(this.rng, club, this.today);
@@ -500,6 +508,7 @@ export class LifeService {
       return f;
     };
     for (const p of Object.values(this.world.players)) {
+      if (p.retired) continue;
       const age = ageOn(p.birthDate, today);
       const f = p.clubId ? factorOf(p.clubId) : { training: 0.7, youthFocus: 10, played: 0 };
       const playtime = f.played > 0 ? p.stats.minutes / (f.played * 90) : 0.5;

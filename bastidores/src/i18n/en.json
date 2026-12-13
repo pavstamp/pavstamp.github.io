@@ -66,7 +66,7 @@
       "pendingChooseClub": "Choose a club to run",
       "pendingNow": "Now",
       "pendingChooseAction": "See clubs",
-      "seasonOver": "The season is over. Season rollover arrives in Phase 7.",
+      "seasonOver": "The club’s season is over. Continue takes you to the start of the next one.",
       "openMatch": "Open report",
       "viewSquad": "View squad",
       "pendingMarket_one": "{{count}} negotiation or offer awaiting your reply",
@@ -93,7 +93,9 @@
       "pendingSponsors_one": "{{count}} sponsorship offer awaiting a reply",
       "pendingSponsors_other": "{{count}} sponsorship offers awaiting a reply",
       "pendingSponsorsAction": "View sponsors",
-      "newsTitle": "Latest news"
+      "newsTitle": "Latest news",
+      "pendingFindJob": "Find a job: open vacancies and offers",
+      "pendingFindAction": "See vacancies"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -201,7 +203,9 @@
         "start": "Starts on 1 July {{year}}",
         "leagues": "England, Spain, Italy, Germany and France"
       }
-    }
+    },
+    "newCareerText": "Create the director, choose where to start and take over a club or look for work.",
+    "newCareerCta": "Create director"
   },
   "toast": {
     "saved": "Career saved · {{date}}",
@@ -277,7 +281,20 @@
     "noCampaign": "There is no election campaign under way.",
     "unknownCandidate": "This candidate is not running.",
     "alreadyDecided": "You have already taken a side in this election.",
-    "notAnnounceable": "Only signings from the last three weeks can be announced, once."
+    "notAnnounceable": "Only signings from the last three weeks can be announced, once.",
+    "reputationTooLow": "Your reputation does not reach that yet.",
+    "applyInstead": "From now on, clubs only through vacancies and offers in My profile.",
+    "noVacancy": "That club is not looking for a director.",
+    "alreadyApplied": "You are already in that club’s process.",
+    "tooManyApplications": "At most three applications at a time.",
+    "recentlyLeft": "You left that club less than a year ago.",
+    "unknownApplication": "Application not found.",
+    "applicationClosed": "That application is already closed.",
+    "unknownJobOffer": "Job offer not found.",
+    "courseDone": "You already took that course.",
+    "courseActive": "Finish the current course before starting another.",
+    "unknownCourse": "Unknown course.",
+    "invalidDirector": "Check the director details."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -448,7 +465,8 @@
       "squad": "Squad",
       "budget": "Budget",
       "wageBill": "Wages/wk",
-      "difficulty": "Difficulty"
+      "difficulty": "Difficulty",
+      "access": "Access"
     },
     "detail": {
       "stadium": "Stadium",
@@ -472,7 +490,14 @@
     "leagueOption": "{{league}} · {{season}}",
     "searchLabel": "Search club",
     "searchHint": "Name or city, across all leagues",
-    "noResults": "No club found for “{{query}}”."
+    "noResults": "No club found for “{{query}}”.",
+    "reachSubtitle": "Your reputation ({{rep}}) reaches clubs up to {{reach}}. Bigger clubs come with time.",
+    "reachAll": "Ignore reputation is on: every club accepts you.",
+    "reachable": "Available",
+    "outOfReach": "Out of reach",
+    "outOfReachHint": "Your reputation does not reach this club yet. Start smaller or apply for vacancies later.",
+    "notFirstJob": "After your first job, clubs come through vacancies and offers.",
+    "unemployedHint": "Without a club, you apply for open vacancies in My profile."
   },
   "squad": {
     "subtitle": "{{coach}} · {{formation}} · {{count}} players",
@@ -499,7 +524,8 @@
     "suspended_one": "Suspended for {{count}} match",
     "suspended_other": "Suspended for {{count}} matches",
     "noClubText": "Without a club there is no squad to run.",
-    "noClubAction": "Choose a club"
+    "noClubAction": "Choose a club",
+    "noClubFind": "See vacancies"
   },
   "matches": {
     "subtitle": "{{competition}} · {{season}} season · round {{round}} of {{rounds}}",
@@ -788,7 +814,9 @@
       "electionNew": "New president: {{winner}}",
       "electionSupport": "Public support for {{candidate}}",
       "fanProtest": "Fan protest",
-      "announcement": "{{player}} announced online"
+      "announcement": "{{player}} announced online",
+      "background": "Your background: {{background}}",
+      "jobHunting": "Interview at {{club}}"
     }
   },
   "market": {
@@ -1068,11 +1096,15 @@
       "agent": "Agent",
       "player": "Player",
       "staff": "Staff",
-      "market": "Market"
+      "market": "Market",
+      "career": "Career"
     },
     "toast_one": "{{count}} new message",
     "toast_other": "{{count}} new messages",
-    "fired": "You were sacked. Pick a new club when you are ready."
+    "fired": "You were sacked. Pick a new club when you are ready.",
+    "toastJobs_one": "{{count}} job offer",
+    "toastJobs_other": "{{count}} job offers",
+    "seasonStarted": "A new season has begun"
   },
   "messages": {
     "welcome": {
@@ -1080,8 +1112,8 @@
       "body": "The board is counting on you. This season's target is {{goal}}: finish no lower than {{position}}th. The coach, the squad and the fans will judge every decision you make."
     },
     "fired": {
-      "subject": "Sacked by {{club}}",
-      "body": "The president lost confidence in your work and ended your contract. You are free to take another club."
+      "subject": "{{club}} ended your contract",
+      "body": "The president lost faith in your work and ended the contract. Look for vacancies and offers in My profile."
     },
     "offerReceived": {
       "subject": "Offer for {{player}}",
@@ -1333,6 +1365,64 @@
       "pressCrisis": {
         "subject": "Press: crisis",
         "body": "After the losing run, the press wants to hear from you."
+      }
+    },
+    "attributeUp": {
+      "subject": "{{attribute}} rose to {{value}}",
+      "body": "Day-to-day practice pays off: {{attribute}} is now {{value}}."
+    },
+    "resigned": {
+      "subject": "You left {{club}}",
+      "body": "Your resignation was accepted. Look for vacancies and offers in My profile."
+    },
+    "movedOn": {
+      "subject": "Farewell to {{club}}",
+      "body": "You accepted the offer from {{next}} and left {{club}}."
+    },
+    "jobHunting": {
+      "subject": "The president heard about your interview at {{club}}",
+      "body": "News of your interview at {{club}} reached the board. The president did not like it at all."
+    },
+    "jobOffer": {
+      "subject": "{{club}} want you as director",
+      "body": "The interview went well. {{club}} offer {{wage}} a week and a two-year contract. Answer within 10 days, in My profile."
+    },
+    "jobRejected": {
+      "subject": "{{club}} chose someone else",
+      "body": "The club thanked you for the talk but went with another candidate."
+    },
+    "jobApproach": {
+      "subject": "Approach from {{club}}",
+      "body": "The {{club}} president got in touch: {{wage}} a week and a two-year contract. Answer within 10 days, in My profile."
+    },
+    "courseDone": {
+      "subject": "Course completed: {{course}}",
+      "body": "Certificate in hand. The course points now count in your attributes."
+    },
+    "directorRenewed": {
+      "subject": "Contract renewed until {{until}}",
+      "body": "The president is pleased and extended your contract at {{club}} until {{until}}, with a 10% raise."
+    },
+    "directorNotRenewed": {
+      "subject": "Your contract will not be renewed",
+      "body": "The president said your contract at {{club}} ends on {{until}} and will not be extended. Good results until then help you find the next club."
+    },
+    "contractEnded": {
+      "subject": "Contract with {{club}} ended",
+      "body": "Your contract is over and you left the club. Look for vacancies and offers in My profile."
+    },
+    "newSeason": {
+      "same": {
+        "subject": "New season: {{league}}",
+        "body": "Transfer budget for the year: {{budget}}. Board target: {{goal}}, {{position}}th place or better. Retirements in the squad: {{retired}}."
+      },
+      "promoted": {
+        "subject": "Promoted! New season in {{league}}",
+        "body": "The club went up. Transfer budget for the year: {{budget}}. Board target: {{goal}}, {{position}}th place or better. Retirements in the squad: {{retired}}."
+      },
+      "relegated": {
+        "subject": "Relegated: new season in {{league}}",
+        "body": "The club went down. Transfer budget for the year: {{budget}}. Board target: {{goal}}, {{position}}th place or better. Retirements in the squad: {{retired}}."
       }
     }
   },
@@ -2243,5 +2333,215 @@
         "3": "Everyone at the training ground on Sunday"
       }
     }
+  },
+  "profile": {
+    "subtitle": "Your record, reputation, contract and the market for directors.",
+    "attr": {
+      "negotiation": "Negotiation",
+      "talent": "Talent evaluation",
+      "finance": "Financial management",
+      "relationships": "Relationships",
+      "communication": "Communication",
+      "politics": "Politics",
+      "network": "Network"
+    },
+    "attrHint": {
+      "negotiation": "Fees paid and received, clauses obtained",
+      "talent": "Accuracy of reports and displayed potential",
+      "finance": "Loan interest, cost efficiency",
+      "relationships": "Morale of coach, squad and staff",
+      "communication": "Press and fan reactions",
+      "politics": "Support from president and council",
+      "network": "Agents who answer, players offered"
+    },
+    "background": {
+      "exPlayer": "Former player",
+      "exAgent": "Former agent",
+      "executive": "Business executive",
+      "analyst": "Data analyst",
+      "none": "No experience"
+    },
+    "backgroundHint": {
+      "exPlayer": "Known by the squad and the press, weak with money.",
+      "exAgent": "Contacts and strong negotiation; fans are wary.",
+      "executive": "Strong on budget and sponsorship, weak at judging players.",
+      "analyst": "Spots talent early but has little reputation.",
+      "none": "Starts from scratch, with free points to spend."
+    },
+    "director": "Director",
+    "ageNation": "{{age}} years · {{nation}}",
+    "reputation": "Professional reputation",
+    "reach": "Clubs up to reputation {{value}}",
+    "reachAll": "No reputation limit",
+    "publicRep": "Public image {{value}}",
+    "contract": "Contract",
+    "noContract": "No club",
+    "wage": "{{value}} a week until {{date}}",
+    "savings": "Savings {{value}}",
+    "titles_one": "{{count}} trophy",
+    "titles_other": "{{count}} trophies",
+    "attributesTitle": "Attributes",
+    "attributesAside": "Rise with use and with courses",
+    "xp": "{{xp}} of {{next}} to the next point",
+    "max": "Maximum",
+    "coursesTitle": "Courses",
+    "coursesAside": "Paid out of your pocket, one at a time",
+    "courses": {
+      "media": {
+        "name": "Media and communication"
+      },
+      "scouting": {
+        "name": "Performance analysis"
+      },
+      "law": {
+        "name": "Sports law"
+      },
+      "management": {
+        "name": "Football management"
+      },
+      "leadership": {
+        "name": "Team leadership"
+      },
+      "network": {
+        "name": "International network"
+      }
+    },
+    "gain": "+{{points}} {{attribute}}",
+    "courseCost": "{{cost}} · {{days}} days",
+    "courseStatus": {
+      "done": "Completed",
+      "active": "In progress until {{date}}",
+      "locked": "Requires reputation {{value}}",
+      "tooExpensive": "Not enough savings",
+      "busy": "One course at a time",
+      "available": "Available"
+    },
+    "startCourse": "Take course",
+    "historyTitle": "Record",
+    "historyEmpty": "No clubs yet.",
+    "current": "Current",
+    "period": "{{from}} – {{to}}",
+    "reasons": {
+      "fired": "Sacked",
+      "resigned": "Resigned",
+      "contractEnded": "Contract ended",
+      "moved": "Moved clubs"
+    },
+    "seasonLine": "{{season}} · {{competition}}: {{position}}th (target {{target}}th)",
+    "honours": {
+      "league": "Champions: {{competition}} {{season}}",
+      "cup": "Winners: {{competition}} {{season}}",
+      "promotion": "Promotion: {{competition}} {{season}}",
+      "relegation": "Relegation: {{competition}} {{season}}"
+    },
+    "offersTitle": "Job offers",
+    "offerMeta": "{{league}} · reputation {{rep}}",
+    "offerTerms": "{{wage}} a week · {{years}} years",
+    "offerExpires": "Answer by {{date}}",
+    "approach": "Approach",
+    "acceptOffer": "Accept offer",
+    "rejectOffer": "Decline",
+    "moveTitle": "Swap {{club}} for {{next}}?",
+    "moveBody": "You leave your current club and take over the new one. Open negotiations are closed.",
+    "moveConfirm": "Sign with {{next}}",
+    "moveCancel": "Stay at the club",
+    "applicationsTitle": "Applications",
+    "applicationsAside": "{{count}} of {{max}} in progress",
+    "applicationsEmpty": "No applications. Pick a vacancy below.",
+    "appStatus": {
+      "interview": "Interview in progress",
+      "waiting": "Answer by {{date}}",
+      "offered": "Offer received",
+      "rejected": "Turned down",
+      "withdrawn": "Withdrawn"
+    },
+    "continueInterview": "Continue interview",
+    "withdraw": "Withdraw application",
+    "vacanciesTitle": "Open vacancies",
+    "vacanciesEmpty": "No club is looking for a director right now. New vacancies open during the season.",
+    "vacancyMeta": "{{league}} · reputation {{rep}} · {{profile}} president",
+    "vacancyTerms": "{{wage}} a week · until {{date}}",
+    "apply": "Apply",
+    "blocked": {
+      "reputationTooLow": "Out of reach",
+      "alreadyApplied": "In process",
+      "tooManyApplications": "Application limit",
+      "recentlyLeft": "Left recently",
+      "alreadyEmployed": "Your club",
+      "noVacancy": "Vacancy closed",
+      "unknownClub": "Unavailable"
+    },
+    "interview": {
+      "title": "Interview at {{club}}",
+      "step": "Question {{n}} of {{total}} · {{profile}} president",
+      "later": "Answer later",
+      "questions": {
+        "project": "What is your plan for the club?",
+        "budget": "How do you see the budget?",
+        "coach": "What about the current coach?"
+      },
+      "options": {
+        "titlesNow": "Fight for trophies now",
+        "youth": "Bet on the academy",
+        "stability": "Put the house in order first",
+        "bigNames": "Bring in big names",
+        "needMoney": "I need investment",
+        "withinMeans": "I work with what there is",
+        "sellToBuy": "Sell to buy",
+        "keepCoach": "Keep and back him",
+        "bringOwn": "Bring someone I trust",
+        "evaluate": "Assess in the first months"
+      }
+    },
+    "resign": "Resign",
+    "resignTitle": "Resign from {{club}}?",
+    "resignBody": "You will be without a club and your reputation drops a little. Open negotiations are closed.",
+    "resignConfirm": "Resign",
+    "resignCancel": "Stay at the club",
+    "toast": {
+      "applied": "Application sent to {{club}}.",
+      "interviewDone": "Interview done. The answer comes in a few days.",
+      "courseStarted": "Course started: {{course}}.",
+      "signed": "Contract signed with {{club}}.",
+      "resigned": "You left {{club}}."
+    },
+    "savingsLabel": "Savings"
+  },
+  "newCareer": {
+    "title": "New career",
+    "steps": {
+      "director": "Director",
+      "options": "Season and options"
+    },
+    "stepLabel": "Step {{n}} of {{total}}: {{name}}",
+    "identity": "Identity",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "nickname": "Nickname (optional)",
+    "nicknameHint": "Shown in the game instead of the full name.",
+    "birthDate": "Date of birth",
+    "birthHint": "Between {{min}} and {{max}} years old when the career starts.",
+    "nationality": "Nationality",
+    "required": "Fill in this field.",
+    "ageInvalid": "Use a date between {{min}} and {{max}} years ago.",
+    "background": "Background",
+    "backgroundHint": "Sets the attributes, starting reputation and how squad, fans and board receive you.",
+    "reputation": "Reputation {{value}}",
+    "savings": "Savings {{value}}",
+    "reach": "Clubs up to reputation {{value}}",
+    "freePoints": "Free points",
+    "freeLeft_one": "{{count}} point to spend",
+    "freeLeft_other": "{{count}} points to spend",
+    "freeCap": "Each attribute goes up to {{cap}}.",
+    "increase": "Increase {{attribute}}",
+    "decrease": "Decrease {{attribute}}",
+    "attributes": "Starting attributes",
+    "next": "Continue to options",
+    "back": "Back to director",
+    "cancel": "Back to start",
+    "ignoreReputation": "Ignore reputation",
+    "ignoreHint": "Any club accepts you from the start. Without this option, reputation limits the choice.",
+    "create": "Create career",
+    "summary": "{{name}} · {{background}} · reputation {{rep}}"
   }
 }

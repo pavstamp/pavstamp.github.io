@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useFindClub } from '../../hooks/useFindClub';
 import { useTranslation } from 'react-i18next';
 import type { Cents, ContractHorizon, ContractRow } from '../../../engine';
 import { Button } from '../../components/Button';
@@ -20,7 +20,7 @@ const HORIZONS: readonly ContractHorizon[] = ['sixMonths', 'oneYear', 'twoYears'
 /** Contratos do elenco (GDD 5.2): linha do tempo de vencimentos, renovações e listas. */
 export function ContractsScreen() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
+  const findClub = useFindClub();
   const rows = useEngineQuery('contracts', {});
   const status = useEngineQuery('marketStatus', {});
   const openPanel = usePanel((s) => s.open);
@@ -81,7 +81,7 @@ export function ContractsScreen() {
       <Screen>
         <ScreenHeader title={t('nav.items.contracts')} />
         <Panel>
-          <EmptyState text={t('market.noClub')} action={<Button onClick={() => void navigate({ to: '/game/club-select' })}>{t('squad.noClubAction')}</Button>} />
+          <EmptyState text={t('market.noClub')} action={<Button onClick={findClub.go}>{findClub.label}</Button>} />
         </Panel>
       </Screen>
     );

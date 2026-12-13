@@ -11,7 +11,7 @@ import {
 } from '../data/schemas';
 
 /**
- * Estado completo do mundo, versão 7 do save. Os tipos saem dos esquemas
+ * Estado completo do mundo, versão 8 do save. Os tipos saem dos esquemas
  * Zod, então o que o save valida é exatamente o que o motor usa.
  */
 const date = z.number().int().transform((n) => n as GameDate);
@@ -71,6 +71,8 @@ export const playerSchema = z.object({
   sellOn: z.object({ clubId: z.string(), pct: z.number().int().min(0).max(50) }).nullable(),
   /** Agente que representa o jogador (GDD 5.5), ou nenhum. */
   agentId: z.string().nullable(),
+  /** Aposentado (Fase 7): fica no mundo só para o histórico. */
+  retired: z.boolean().optional(),
 });
 export type Player = z.infer<typeof playerSchema>;
 
@@ -194,6 +196,49 @@ export type DirectorAttribute = (typeof DIRECTOR_ATTRIBUTES)[number];
 
 export const EXPECTATIONS = ['title', 'continental', 'topHalf', 'midTable', 'survival'] as const;
 
+/** Trajetória anterior do diretor (GDD 3.1). */
+export const BACKGROUNDS = ['exPlayer', 'exAgent', 'executive', 'analyst', 'none'] as const;
+export type Background = (typeof BACKGROUNDS)[number];
+export const COURSE_IDS = ['management', 'scouting', 'media', 'leadership', 'network', 'law'] as const;
+export type CourseId = (typeof COURSE_IDS)[number];
+export const LEAVE_REASONS = ['fired', 'resigned', 'contractEnded', 'moved'] as const;
+export type LeaveReason = (typeof LEAVE_REASONS)[number];
+
+/** Uma passagem por um clube no currículo do diretor. */
+export const stintSchema = z.object({
+  clubId: z.string(),
+  from: date,
+  to: date.nullable(),
+  reason: z.enum(LEAVE_REASONS).nullable(),
+  /** Temporadas avaliadas: posição final contra a meta. */
+  seasons: z.array(z.object({ season: z.number().int(), competitionId: z.string(), position: z.number().int(), target: z.number().int() })),
+  /** Títulos e acessos: chave de i18n + competição + temporada. */
+  honours: z.array(z.object({ kind: z.enum(['league', 'cup', 'promotion', 'relegation']), competitionId: z.string(), season: z.number().int() })),
+});
+export type Stint = z.infer<typeof stintSchema>;
+
+/** Quem é o diretor (Fase 7): identidade, reputação, contrato e currículo. */
+export const directorProfileSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  nickname: z.string().nullable(),
+  birthDate: date,
+  nationality: nationCode,
+  background: z.enum(BACKGROUNDS),
+  /** Reputação profissional, 0 a 100: limita os clubes que o aceitam. */
+  reputation: pct,
+  /** Experiência acumulada por atributo: ao bater o limite, sobe um ponto. */
+  xp: z.record(z.string(), z.number().int().nonnegative()),
+  savings: money,
+  contract: z.object({ wageWeekly: money, endDate: date, renewalDecided: z.boolean() }).nullable(),
+  history: z.array(stintSchema),
+  course: z.object({ id: z.enum(COURSE_IDS), endsOn: date }).nullable(),
+  coursesDone: z.array(z.enum(COURSE_IDS)),
+  /** Opção da carreira (GDD 3.3): qualquer clube aceita o diretor. */
+  ignoreReputation: z.boolean(),
+});
+export type DirectorProfile = z.infer<typeof directorProfileSchema>;
+
 export const careerSchema = z.object({
   clubId: z.string().nullable(),
   daysPlayed: z.number().int().nonnegative(),
@@ -206,6 +251,7 @@ export const careerSchema = z.object({
   /** Meta da diretoria para a temporada: posição mínima na liga. */
   goal: z.object({ expectation: z.enum(EXPECTATIONS), position: z.number().int().positive() }).nullable(),
   hiredOn: date.nullable(),
+  profile: directorProfileSchema,
 });
 export type CareerState = z.infer<typeof careerSchema>;
 
@@ -370,7 +416,7 @@ export const messageParamSchema = z.union([
 export type MessageParam = z.infer<typeof messageParamSchema>;
 export type MessageParams = Record<string, MessageParam>;
 
-export const MESSAGE_SENDERS = ['coach', 'president', 'board', 'agent', 'player', 'staff', 'market'] as const;
+export const MESSAGE_SENDERS = ['coach', 'president', 'board', 'agent', 'player', 'staff', 'market', 'career'] as const;
 export type MessageSender = (typeof MESSAGE_SENDERS)[number];
 export const MESSAGE_LINKS = ['meeting', 'request', 'offer', 'negotiation', 'player', 'agent', 'coach', 'screen'] as const;
 
@@ -776,6 +822,69 @@ export const lifeSchema = z.object({
 });
 export type LifeState = z.infer<typeof lifeSchema>;
 
+// --------------------------------------------------------- carreira (Fase 7)
+
+export const APPLICATION_STATUSES = ['interview', 'waiting', 'offered', 'rejected', 'withdrawn'] as const;
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+export const JOB_OFFER_STATUSES = ['pending', 'accepted', 'rejected', 'expired'] as const;
+export type JobOfferStatus = (typeof JOB_OFFER_STATUSES)[number];
+
+/** Clube procurando diretor. */
+export const vacancySchema = z.object({ clubId: z.string(), openedOn: date, closesOn: date });
+export type Vacancy = z.infer<typeof vacancySchema>;
+
+/** Candidatura do diretor a uma vaga, com entrevista em três perguntas. */
+export const applicationSchema = z.object({
+  id: z.string(),
+  clubId: z.string(),
+  createdOn: date,
+  status: z.enum(APPLICATION_STATUSES),
+  answers: z.array(z.string()),
+  /** Respostas avaliadas: 0 a 100. */
+  fit: z.number().int(),
+  decideOn: date.nullable(),
+});
+export type Application = z.infer<typeof applicationSchema>;
+
+/** Proposta de emprego: de uma entrevista aprovada ou um convite direto. */
+export const jobOfferSchema = z.object({
+  id: z.string(),
+  clubId: z.string(),
+  createdOn: date,
+  expiresOn: date,
+  wageWeekly: money,
+  years: z.number().int().min(1).max(4),
+  status: z.enum(JOB_OFFER_STATUSES),
+  /** Convite sem candidatura. */
+  approach: z.boolean(),
+});
+export type JobOffer = z.infer<typeof jobOfferSchema>;
+
+export const jobsSchema = z.object({
+  seq: z.number().int().nonnegative(),
+  vacancies: z.array(vacancySchema),
+  applications: z.array(applicationSchema),
+  offers: z.array(jobOfferSchema),
+});
+export type JobsState = z.infer<typeof jobsSchema>;
+
+/** Temporada encerrada de um país: classificação final e campeões. */
+export const seasonRecordSchema = z.object({
+  nation: nationCode,
+  season: z.number().int(),
+  crossesYear: z.boolean(),
+  leagues: z.array(z.object({ competitionId: z.string(), name: z.string(), tier: z.number().int(), order: z.array(z.string()) })),
+  cups: z.array(z.object({ competitionId: z.string(), name: z.string(), championId: z.string().nullable() })),
+});
+export type SeasonRecord = z.infer<typeof seasonRecordSchema>;
+
+export const historySchema = z.object({
+  seasons: z.array(seasonRecordSchema),
+  /** Aposentados (nome e clube), para o diretor saber quem saiu. */
+  retired: z.number().int().nonnegative(),
+});
+export type HistoryState = z.infer<typeof historySchema>;
+
 export const DATASETS = ['real', 'fictional'] as const;
 export type Dataset = (typeof DATASETS)[number];
 export const REGIONS = ['bra', 'eur'] as const;
@@ -804,5 +913,7 @@ export const worldStateSchema = z.object({
   people: peopleSchema,
   finance: financeSchema,
   life: lifeSchema,
+  jobs: jobsSchema,
+  history: historySchema,
 });
 export type WorldState = z.infer<typeof worldStateSchema>;

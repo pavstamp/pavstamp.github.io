@@ -257,6 +257,24 @@ export function HomeScreen() {
                       </Button>
                     </div>
                   ) : null}
+                  {summary.pending["profile"] ? (
+                    <div className={styles.pendingRow}>
+                      <span className={styles.deadline}>
+                        {t("screens.home.pendingNow")}
+                      </span>
+                      <span>{t("screens.home.pendingFindJob")}</span>
+                      <Button
+                        onClick={() =>
+                          void navigate({
+                            to: "/game/$screen",
+                            params: { screen: "profile" },
+                          })
+                        }
+                      >
+                        {t("screens.home.pendingFindAction")}
+                      </Button>
+                    </div>
+                  ) : null}
                   {summary.pending["contracts"] ? (
                     <div className={styles.pendingRow}>
                       <span className={styles.deadline}>
@@ -294,12 +312,25 @@ export function HomeScreen() {
                   <span className={styles.deadline}>
                     {t("screens.home.pendingNow")}
                   </span>
-                  <span>{t("screens.home.pendingChooseClub")}</span>
+                  <span>
+                    {summary.director.firstJob
+                      ? t("screens.home.pendingChooseClub")
+                      : t("screens.home.pendingFindJob")}
+                  </span>
                   <Button
                     variant="primary"
-                    onClick={() => void navigate({ to: "/game/club-select" })}
+                    onClick={() =>
+                      void (summary.director.firstJob
+                        ? navigate({ to: "/game/club-select" })
+                        : navigate({
+                            to: "/game/$screen",
+                            params: { screen: "profile" },
+                          }))
+                    }
                   >
-                    {t("screens.home.pendingChooseAction")}
+                    {summary.director.firstJob
+                      ? t("screens.home.pendingChooseAction")
+                      : t("screens.home.pendingFindAction")}
                   </Button>
                 </div>
               )}

@@ -334,9 +334,10 @@ describe('consequências', () => {
     const w = e.snapshot();
     expect(w.career.clubId).toBeNull();
     expect(w.people.messages.at(-1)).toMatchObject({ key: 'fired', important: true });
-    // Pode assumir outro clube e começar do zero.
-    ok(e.execute({ type: 'takeJob', clubId: 'aurora' }));
-    expect(e.snapshot().career.relations.president).toBe(50);
+    // Depois do primeiro emprego, só por vaga ou proposta; o currículo registra a demissão.
+    expect(e.execute({ type: 'takeJob', clubId: 'aurora' })).toMatchObject({ ok: false, error: { code: 'applyInstead' } });
+    expect(w.career.profile.history.at(-1)).toMatchObject({ reason: 'fired' });
+    expect(w.jobs.vacancies.some((v) => v.clubId === snap.career.clubId)).toBe(true);
   });
 
   it('uma temporada inteira: avaliação da diretoria, pedidos e reuniões aparecem', () => {

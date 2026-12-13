@@ -32,6 +32,7 @@ export function ClubSelectScreen() {
   const busy = useSession((s) => s.busy);
   const clubs = useEngineQuery('clubOptions', {});
   const competitions = useEngineQuery('competitions', {});
+  const profile = useEngineQuery('profile', {});
   const { takeJob } = useGameActions();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [nationPick, setNationPick] = useState<string | null>(null);
@@ -64,21 +65,32 @@ export function ClubSelectScreen() {
             <span className={styles.clubName}>{c.getValue()}</span>
           </span>
         ),
-        meta: { width: 'minmax(190px, 1.6fr)' },
+        meta: { width: 'minmax(150px, 1.4fr)' },
       }),
       col.accessor('reputation', {
         header: () => t('clubSelect.col.expectation'),
         cell: (c) => t(`expectation.${c.row.original.expectation}`),
-        meta: { width: 'minmax(132px, 1fr)' },
+        meta: { width: 'minmax(108px, 1fr)' },
       }),
       col.accessor('squadLevel', { header: () => t('clubSelect.col.squad'), cell: (c) => <Stars value={c.getValue()} />, meta: { width: '56px' } }),
       col.accessor('transferBudget', { header: () => t('clubSelect.col.budget'), cell: (c) => <span className="num">{money(c.getValue())}</span>, meta: { width: '80px', align: 'end' } }),
       col.accessor('wageBillWeekly', { header: () => t('clubSelect.col.wageBill'), cell: (c) => <span className="num">{money(c.getValue())}</span>, meta: { width: '80px', align: 'end' } }),
+      col.accessor((r) => Number(r.available), {
+        id: 'access',
+        header: () => t('clubSelect.col.access'),
+        cell: (c) =>
+          c.row.original.available ? (
+            <span className={styles.diff_easy}>{t('clubSelect.reachable')}</span>
+          ) : (
+            <span className={styles.locked}>{t('clubSelect.outOfReach')}</span>
+          ),
+        meta: { width: '104px' },
+      }),
       col.accessor((r) => DIFFICULTY_ORDER.indexOf(r.difficulty), {
         id: 'difficulty',
         header: () => t('clubSelect.col.difficulty'),
         cell: (c) => <span className={styles[`diff_${c.row.original.difficulty}`]}>{t(`difficulty.${c.row.original.difficulty}`)}</span>,
-        meta: { width: '92px' },
+        meta: { width: '84px' },
       }),
     ],
     [t, i18n.language],
@@ -97,9 +109,21 @@ export function ClubSelectScreen() {
     <Screen>
       <ScreenHeader
         title={t('clubSelect.title')}
-        subtitle={t('clubSelect.subtitle', { count: clubs?.length ?? 0 })}
+        subtitle={
+          !summary.director.firstJob
+            ? t('clubSelect.notFirstJob')
+            : profile && !profile.ignoreReputation
+              ? t('clubSelect.reachSubtitle', { rep: profile.reputation, reach: profile.reachRep })
+              : profile?.ignoreReputation
+                ? t('clubSelect.reachAll')
+                : t('clubSelect.subtitle', { count: clubs?.length ?? 0 })
+        }
         actions={
-          <Button variant="ghost" onClick={() => void navigate({ to: '/game/$screen', params: { screen: 'home' } })}>
+          <Button
+            variant="ghost"
+            title={t('clubSelect.unemployedHint')}
+            onClick={() => void navigate({ to: '/game/$screen', params: { screen: summary.director.firstJob ? 'home' : 'profile' } })}
+          >
             {t('clubSelect.unemployed')}
           </Button>
         }
@@ -153,7 +177,7 @@ export function ClubSelectScreen() {
         <Section id="club-detail" label={t('clubSelect.detail.title')} className={styles.detail}>
           <Panel>
             {selected ? (
-              <ClubDetail club={selected} money={money} onTake={() => void onTake(selected)} busy={busy} />
+              <ClubDetail club={selected} money={money} onTake={() => void onTake(selected)} busy={busy || !summary.director.firstJob} />
             ) : (
               <EmptyState text={t('clubSelect.pick')} />
             )}
@@ -195,7 +219,8 @@ function ClubDetail({ club, money, onTake, busy }: { club: ClubOption; money: (v
         ))}
       </dl>
       <div className={styles.cardFoot}>
-        <Button variant="primary" onClick={onTake} disabled={busy}>
+        {!club.available && <p className={styles.lockNote}>{t('clubSelect.outOfReachHint')}</p>}
+        <Button variant="primary" onClick={onTake} disabled={busy || !club.available}>
           {t('clubSelect.take', { club: club.shortName })}
         </Button>
       </div>

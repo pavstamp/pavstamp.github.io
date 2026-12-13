@@ -12,6 +12,8 @@ import {
   type ShellSummary,
   type Dataset,
   type Region,
+  type DirectorInput,
+  InvalidDirectorError,
 } from '../engine';
 import type { SaveMeta } from '../persistence/db';
 import type { SaveRepository } from '../persistence/saveRepository';
@@ -29,6 +31,8 @@ export interface NewCareerInput {
   readonly region?: Region;
   /** Banco de dados (padrão: o mundo real; os testes usam o fictício). */
   readonly dataset?: Dataset;
+  /** Criação do diretor (Fase 7). */
+  readonly director?: DirectorInput;
 }
 
 export type HostResult<T> = { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: EngineErrorCode };
@@ -80,7 +84,13 @@ export function createEngineHost({ repo, clock = () => Date.now(), newId, newSee
     listSaves: () => repo.list(),
 
     async newCareer(input) {
-      const world = createWorld({ seed: input.seed ?? makeSeed(), startYear: input.startYear, dataset: input.dataset ?? 'real', region: input.region ?? 'bra' });
+      let world;
+      try {
+        world = createWorld({ seed: input.seed ?? makeSeed(), startYear: input.startYear, dataset: input.dataset ?? 'real', region: input.region ?? 'bra', ...(input.director ? { director: input.director } : {}) });
+      } catch (e) {
+        if (e instanceof InvalidDirectorError) return { ok: false, error: 'invalidDirector' };
+        throw e;
+      }
       session = {
         engine: new Engine(world),
         saveId: makeId(),

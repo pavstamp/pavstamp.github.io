@@ -6,6 +6,7 @@ import { initMarket } from '../world/marketInit';
 import { initPeople } from '../world/peopleInit';
 import { initFinance } from '../world/financeInit';
 import { initLife } from '../world/lifeInit';
+import { initCareer } from '../career/init';
 import type { WorldState } from '../state/world';
 
 /**
@@ -83,6 +84,16 @@ export const migrateV6toV7: Migration = (raw) => {
   return world;
 };
 
+/**
+ * v7 → v8 (Fase 7): perfil do diretor (sorteado, sem limite de reputação,
+ * já que o clube foi escolhido antes), vagas abertas e histórico vazio.
+ */
+export const migrateV7toV8: Migration = (raw) => {
+  const world = raw as WorldState;
+  initCareer(world);
+  return world;
+};
+
 /** Registro de migrações: a chave N transforma um mundo da versão N na N+1. */
 export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   1: migrateV1toV2,
@@ -91,6 +102,7 @@ export const MIGRATIONS: Readonly<Record<number, Migration>> = {
   4: migrateV4toV5,
   5: migrateV5toV6,
   6: migrateV6toV7,
+  7: migrateV7toV8,
 };
 
 /** Abre um save cru: valida, aplica as migrações e devolve o envelope atual. */

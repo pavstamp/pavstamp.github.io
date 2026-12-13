@@ -284,6 +284,12 @@ export class PeopleService {
     const clubId = this.careerId;
     if (!clubId || this.world.career.relations.president > 0) return [];
     const club = this.world.clubs[clubId] as Club;
+    this.vacate();
+    return [this.post('president', 'fired', { club: club.name }, { important: true }), { type: 'directorFired', clubId }];
+  }
+
+  /** O diretor deixa o clube: pendências, negociações e listas se encerram. */
+  vacate(): void {
     const career = this.world.career;
     career.clubId = null;
     career.goal = null;
@@ -302,7 +308,12 @@ export class PeopleService {
     for (const o of market.offers) if (o.status === 'pending') o.status = 'withdrawn';
     market.listings = {};
     market.missions = [];
-    return [this.post('president', 'fired', { club: club.name }, { important: true }), { type: 'directorFired', clubId }];
+  }
+
+  /** Temporada nova no clube do diretor: meta nova da diretoria. */
+  newSeason(): void {
+    const clubId = this.careerId;
+    if (clubId) this.world.career.goal = this.host.goalFor(clubId);
   }
 
   // -------------------------------------------------------------- reuniões
@@ -1129,7 +1140,7 @@ export class PeopleService {
     const top = [...squad].sort((a, b) => b.ability - a.ability).slice(0, 16);
     const level = top.length ? top.reduce((s, p) => s + p.ability, 0) / top.length : 100;
     const clients = Object.values(this.world.players).filter((p) => {
-      if (!p.agentId || p.clubId === clubId || p.loan) return false;
+      if (!p.agentId || p.clubId === clubId || p.loan || p.retired) return false;
       if (this.agentRelation(p.agentId) < 45) return false;
       if (p.ability < level - 8 || p.ability > level + 25) return false;
       return !p.clubId || (p.contract !== null && p.contract.endDate - this.today < 365);

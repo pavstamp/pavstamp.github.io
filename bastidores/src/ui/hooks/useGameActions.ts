@@ -51,6 +51,9 @@ export function useGameActions() {
       const important = result.events.filter((e) => e.type === 'message' && e.important).length;
       if (important) toasts.push(t('inbox.toast', { count: important }), 'neutral');
       if (result.events.some((e) => e.type === 'directorFired')) toasts.push(t('inbox.fired'), 'neg');
+      const jobOffers = result.events.filter((e) => e.type === 'jobOffered').length;
+      if (jobOffers) toasts.push(t('inbox.toastJobs', { count: jobOffers }), 'pos');
+      if (result.events.some((e) => e.type === 'seasonStarted')) toasts.push(t('inbox.seasonStarted'), 'neutral');
     }
 
     /** Depois de um jogo do clube, a súmula abre sozinha no painel lateral. */

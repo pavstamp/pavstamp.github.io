@@ -12,6 +12,9 @@ import { emptyMarket, initMarket } from './marketInit';
 import { initPeople } from './peopleInit';
 import { initFinance } from './financeInit';
 import { initLife } from './lifeInit';
+import { directorFromInput, initCareer, type DirectorInput } from '../career/init';
+import { BACKGROUND_RULES } from '../career/director';
+import { initialPublicRep } from '../life/press';
 
 /** Início padrão para carreiras no Brasil (GDD 3.2): 2 de janeiro. */
 export const DEFAULT_START = { month: 1, day: 2 } as const;
@@ -25,6 +28,15 @@ export interface NewWorldOptions {
   /** Padrão: o mundo fictício (testes); o jogo cria o real. */
   readonly dataset?: Dataset;
   readonly region?: Region;
+  /** Criação do diretor (Fase 7); sem ela, um diretor padrão sem limite de reputação. */
+  readonly director?: DirectorInput;
+}
+
+/** Criação do diretor com dados inválidos. */
+export class InvalidDirectorError extends Error {
+  constructor() {
+    super('invalid director');
+  }
 }
 
 export function startDateFor(region: Region, year: number): GameDate {
@@ -152,7 +164,7 @@ export function buildFixtures(rng: Rng, data: GameData, file: CompetitionFile, c
   return fixtures.sort((a, b) => a.date - b.date || a.round - b.round);
 }
 
-export function createWorld({ seed, startYear, dataset = 'fictional', region = 'bra' }: NewWorldOptions, data: GameData = loadGameData(dataset)): WorldState {
+export function createWorld({ seed, startYear, dataset = 'fictional', region = 'bra', director }: NewWorldOptions, data: GameData = loadGameData(dataset)): WorldState {
   const rng = Rng.fromSeed(seed);
   const start: GameDate = startDateFor(region, startYear);
 
@@ -222,6 +234,17 @@ export function createWorld({ seed, startYear, dataset = 'fictional', region = '
   initPeople(world);
   initFinance(world, data);
   initLife(world);
+  let made: ReturnType<typeof directorFromInput> | undefined;
+  if (director) {
+    made = directorFromInput(director, start, new Set(data.nations.map((n) => n.code)));
+    if (!made) throw new InvalidDirectorError();
+  }
+  initCareer(world, made ?? undefined);
+  if (made && director) {
+    // A trajetória muda a imagem pública inicial.
+    const rep = initialPublicRep(made.attributes.communication) + BACKGROUND_RULES[director.background].publicRep;
+    world.life.press.publicRep = Math.max(0, Math.min(100, rep));
+  }
   return world;
 }
 
@@ -229,7 +252,7 @@ export function createWorld({ seed, startYear, dataset = 'fictional', region = '
  * Monta uma copa: inscritos das ligas indicadas, folgas, datas das fases
  * desviando dos jogos das ligas e o sorteio da primeira fase.
  */
-function createCup(
+export function createCup(
   rng: Rng,
   file: CompetitionFile,
   template: CalendarTemplate,

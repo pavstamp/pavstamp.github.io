@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useFindClub } from '../../hooks/useFindClub';
 import { Ban, Cross } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toYmd, type SquadRow } from '../../../engine';
@@ -21,7 +21,7 @@ const POSITION_ORDER = ['GK', 'RB', 'CB', 'LB', 'DM', 'CM', 'AM', 'RW', 'LW', 'S
 
 export function SquadScreen() {
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
+  const findClub = useFindClub();
   const squad = useEngineQuery('squad', {});
   const panel = usePanel((s) => s.target);
   const openPanel = usePanel((s) => s.open);
@@ -88,7 +88,7 @@ export function SquadScreen() {
         <Panel>
           <EmptyState
             text={t('squad.noClubText')}
-            action={<Button onClick={() => void navigate({ to: '/game/club-select' })}>{t('squad.noClubAction')}</Button>}
+            action={<Button onClick={findClub.go}>{findClub.label}</Button>}
           />
         </Panel>
       </Screen>

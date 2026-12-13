@@ -94,8 +94,21 @@
 
 .cardFoot {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: flex-end;
+  gap: var(--sp-3);
   padding: var(--sp-4);
+}
+
+.locked {
+  color: var(--text-3);
+}
+
+.lockNote {
+  flex: 1 1 200px;
+  color: var(--text-2);
+  font-size: var(--fs-meta);
 }
 
 .filters {

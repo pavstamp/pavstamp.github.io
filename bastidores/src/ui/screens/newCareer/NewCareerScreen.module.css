@@ -1,0 +1,257 @@
+/* Nova carreira: duas etapas (diretor, opções). */
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: var(--sp-12) var(--sp-8);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.title {
+  font-size: var(--fs-title);
+  line-height: 1.2;
+}
+
+.steps {
+  display: flex;
+  gap: var(--sp-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text-3);
+  font-weight: var(--fw-medium);
+}
+
+.step[data-state='current'] {
+  color: var(--text);
+}
+
+.step[data-state='done'] {
+  color: var(--text-2);
+}
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-meta);
+}
+
+.step[data-state='current'] .stepNum {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  gap: var(--sp-8);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  min-width: 0;
+}
+
+.narrow {
+  width: 100%;
+  max-width: 640px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-6);
+  padding: var(--sp-6);
+}
+
+.narrow .fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-in);
+}
+
+.card:hover {
+  border-color: var(--surface-3);
+}
+
+.card[data-checked='true'] {
+  border-color: var(--accent);
+}
+
+.card:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cardName {
+  font-weight: var(--fw-medium);
+}
+
+.cardText {
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+  line-height: 1.4;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-3);
+  margin-top: var(--sp-1);
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+}
+
+.attr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px auto 28px auto;
+  gap: var(--sp-2);
+  align-items: center;
+  min-height: 52px;
+  padding: var(--sp-2) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.attrMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.attrName {
+  font-weight: var(--fw-medium);
+}
+
+.attrHint {
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attrBar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 1px;
+  background: var(--surface-3);
+}
+
+.attrBar span {
+  display: block;
+  height: 100%;
+  background: var(--text-2);
+}
+
+.attrValue {
+  font-size: var(--fs-head);
+  font-weight: var(--fw-medium);
+  text-align: right;
+}
+
+.stepper {
+  display: inline-flex;
+}
+
+.foot {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: var(--fs-meta);
+}
+
+.foot:last-child {
+  border-bottom: 0;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.summary {
+  color: var(--text-2);
+}
+
+.check {
+  display: flex;
+  gap: var(--sp-3);
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

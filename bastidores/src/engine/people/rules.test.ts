@@ -16,6 +16,22 @@ const DIRECTOR = { negotiation: 10, talent: 10, finance: 10, relationships: 10, 
 
 function career(): CareerState {
   return {
+    profile: {
+      firstName: 'A',
+      lastName: 'B',
+      nickname: null,
+      birthDate: gameDate(1980, 1, 1),
+      nationality: 'BRA',
+      background: 'none',
+      reputation: 50,
+      xp: {},
+      savings: cents(0),
+      contract: null,
+      history: [],
+      course: null,
+      coursesDone: [],
+      ignoreReputation: true,
+    },
     clubId: 'x',
     daysPlayed: 0,
     relations: { president: 50, coach: 50, dressingRoom: 50, fans: 50, board: 50 },

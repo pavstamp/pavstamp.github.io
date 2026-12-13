@@ -43,6 +43,11 @@ import { Treasury } from './finance/treasury';
 import { SALE_BUDGET_SHARE } from './market/service';
 import { LifeService, type LifeResult } from './life/service';
 import { LifeViews } from './life/views';
+import { SeasonService, type RolloverResult } from './season/service';
+import { CareerService, type CareerResult } from './career/service';
+import { CareerViews } from './career/views';
+import { directorWage } from './career/director';
+import { CONTRACT_YEARS } from './career/service';
 
 export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
@@ -51,7 +56,9 @@ export const MAX_ADVANCE_DAYS = 366;
 export const YELLOWS_FOR_SUSPENSION = 3;
 const SEARCH_LIMIT = 8;
 /** Eventos do mercado que fazem o Continuar parar. */
-const ATTENTION = new Set<DomainEvent['type']>(['offerReceived', 'scoutReport', 'transferCompleted']);
+const ATTENTION = new Set<DomainEvent['type']>(['offerReceived', 'scoutReport', 'transferCompleted', 'jobOffered', 'seasonStarted']);
+/** Sem clube, o Continuar anda no máximo uma semana. */
+const UNEMPLOYED_STEP_DAYS = 7;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
@@ -91,6 +98,9 @@ export class Engine {
   private readonly financeViews: FinanceViews;
   private readonly life: LifeService;
   private readonly lifeViews: LifeViews;
+  private readonly season: SeasonService;
+  private readonly career: CareerService;
+  private readonly careerViews: CareerViews;
 
   constructor(world: WorldState, data: GameData = loadGameData(world.dataset ?? 'fictional')) {
     this.world = structuredClone(world);
@@ -229,8 +239,56 @@ export class Engine {
       nextFixture: (clubId) => this.nextFixture(clubId),
       wageBill: (clubId) => this.market.wageBill(clubId),
     });
+    this.season = new SeasonService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      data: this.data,
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      neededRole: (clubId) => this.market.neededRole(clubId),
+      invalidate: () => this.invalidate(),
+    });
+    this.career = new CareerService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      post: (from, key, params, opts) => this.people.post(from, key, params, opts),
+      react: (key, delta, reason, params) => this.people.react(key, delta, reason, params),
+      shiftPublicRep: (delta) => this.life.shiftPublicRep(delta),
+      join: (clubId) => this.join(clubId),
+      vacate: () => this.people.vacate(),
+      leagueOf: (clubId) => this.leagueOf(clubId) ?? null,
+      expectedShare: (clubId) => {
+        const league = this.leagueOf(clubId);
+        const n = league?.clubIds.length ?? 20;
+        return (this.reputationRank(clubId) - 1) / Math.max(1, n);
+      },
+    });
+    this.careerViews = new CareerViews({
+      get world() {
+        return engine.world;
+      },
+      career: this.career,
+      clubRef: (id) => this.clubRef(id),
+      leagueOf: (clubId) => this.leagueOf(clubId) ?? null,
+      competitionName: (id) => this.world.competitions[id]?.name ?? id,
+    });
     this.people.ensureGoal();
     this.life.ensureCareer();
+  }
+
+  /** Índices e caches recalculados (elencos, ligas, tabelas). */
+  private invalidate(): void {
+    this.standingsCache.clear();
+    this.byClubCache = null;
+    this.leagueByClub = null;
+    this.reindex();
   }
 
   /** Modelo de calendário da liga do clube (ou da primeira liga). */
@@ -261,9 +319,13 @@ export class Engine {
         if (!Number.isInteger(days) || days < 1 || days > MAX_ADVANCE_DAYS) return fail('invalidDate');
         return this.advance({ until: command.date, stopOnMatch: false });
       }
-      case 'continue':
-        if (!this.nextFixture(this.world.career.clubId)) return fail('seasonOver');
+      case 'continue': {
+        const clubId = this.world.career.clubId;
+        // Sem clube: anda até uma novidade ou uma semana.
+        if (!clubId) return this.advance({ until: addDays(this.world.date, UNEMPLOYED_STEP_DAYS), stopOnMatch: true });
+        // Fora de temporada: anda até a temporada nova (ou uma novidade).
         return this.advance({ until: addDays(this.world.date, MAX_ADVANCE_DAYS), stopOnMatch: true });
+      }
       case 'takeJob':
         return this.takeJob(command.clubId);
       case 'setShortlist':
@@ -330,6 +392,18 @@ export class Engine {
         return this.club(() => this.life.supportCandidate(command));
       case 'announceSigning':
         return this.club(() => this.life.announceSigning(command));
+      case 'applyJob':
+        return this.careerCmd(() => this.career.applyJob(command));
+      case 'answerInterview':
+        return this.careerCmd(() => this.career.answerInterview(command));
+      case 'withdrawApplication':
+        return this.careerCmd(() => this.career.withdrawApplication(command));
+      case 'respondJobOffer':
+        return this.careerCmd(() => this.career.respondJobOffer(command));
+      case 'resign':
+        return this.careerCmd(() => this.career.resign());
+      case 'startCourse':
+        return this.careerCmd(() => this.career.startCourse(command));
     }
   }
 
@@ -339,8 +413,22 @@ export class Engine {
     const r = run();
     if (!r.ok) return fail(r.code);
     const events = [...r.events, ...this.people.onMarketEvents(r.events, false), ...this.life.onMarketEvents(r.events)];
-    events.push(...this.people.checkFired());
+    events.push(...this.career.onEvents(events), ...this.checkFired());
     return { ok: true, events };
+  }
+
+  /** Comando da carreira do diretor: vale com ou sem clube. */
+  private careerCmd(run: () => CareerResult): CommandResult {
+    const r = run();
+    if (!r.ok) return fail(r.code);
+    return { ok: true, events: [...r.events, ...this.checkFired()] };
+  }
+
+  /** Demissão pelo presidente: o currículo registra a saída. */
+  private checkFired(): DomainEvent[] {
+    const events = this.people.checkFired();
+    for (const e of [...events]) if (e.type === 'directorFired') events.push(...this.career.onLeft(e.clubId, 'fired'));
+    return events;
   }
 
   /** Comando do clube vivo (obras, base, eleição, anúncios). */
@@ -348,7 +436,7 @@ export class Engine {
     if (!this.world.career.clubId) return fail('noCareer');
     const r = run();
     if (!r.ok) return fail(r.code);
-    return { ok: true, events: [...r.events, ...this.people.checkFired()] };
+    return { ok: true, events: [...r.events, ...this.career.onEvents(r.events), ...this.checkFired()] };
   }
 
   /** Comando de pessoas (reuniões, técnico, funcionários). */
@@ -357,7 +445,7 @@ export class Engine {
     const r = run();
     if (!r.ok) return fail(r.code);
     const events = [...r.events, ...this.people.onMarketEvents(r.events, false)];
-    events.push(...this.people.checkFired());
+    events.push(...this.career.onEvents(events), ...this.checkFired());
     return { ok: true, events };
   }
 
@@ -366,7 +454,7 @@ export class Engine {
     if (!this.world.career.clubId) return fail('noCareer');
     const r = run();
     if (!r.ok) return fail(r.code);
-    return { ok: true, events: [...r.events, ...this.people.checkFired()] };
+    return { ok: true, events: [...r.events, ...this.career.onEvents(r.events), ...this.checkFired()] };
   }
 
   query<K extends QueryType>(type: K, params?: QueryParams<K>): QueryMap[K]['result'] {
@@ -407,6 +495,8 @@ export class Engine {
       facilities: () => this.lifeViews.facilities(),
       board: () => this.lifeViews.board(),
       fans: () => this.lifeViews.fans(),
+      profile: () => this.careerViews.profile(),
+      jobs: () => this.careerViews.jobs(),
     };
     const handler = handlers[type];
     if (!handler) throw new Error(`unknown query ${String(type)}`);
@@ -425,10 +515,12 @@ export class Engine {
       const { played, market, people } = this.processDay();
       events.push(...market, ...people);
       // Continuar também para no que pede atenção: mercado e mensagens importantes.
+      const nowClub = this.world.career.clubId;
       let stop =
         stopOnMatch &&
-        careerClub !== null &&
-        (market.some((e) => ATTENTION.has(e.type)) || people.some((e) => (e.type === 'message' && e.important) || e.type === 'directorFired'));
+        (careerClub !== null || nowClub !== null || people.some((e) => e.type === 'message' && e.important)) &&
+        (market.some((e) => ATTENTION.has(e.type)) ||
+          people.some((e) => (e.type === 'message' && e.important) || e.type === 'directorFired' || ATTENTION.has(e.type) || e.type === 'directorLeft'));
       const win = this.market.window();
       if (careerClub !== null && win.open && win.closesOn === this.world.date) {
         const closing: DomainEvent = { type: 'windowClosing', date: this.world.date };
@@ -437,11 +529,10 @@ export class Engine {
       }
       for (const fixture of played) {
         const involves = careerClub !== null && (fixture.homeId === careerClub || fixture.awayId === careerClub);
-        if (involves || careerClub === null) events.push({ type: 'matchPlayed', fixtureId: fixture.id, involvesCareerClub: involves });
-        if (stopOnMatch && (involves || careerClub === null)) stop = true;
+        if (involves) events.push({ type: 'matchPlayed', fixtureId: fixture.id, involvesCareerClub: true });
+        if (stopOnMatch && involves) stop = true;
       }
       if (stop) break;
-      if (stopOnMatch && !this.nextFixture(careerClub)) break;
     }
     events.unshift({ type: 'advanced', from, to: this.world.date });
     return { ok: true, events };
@@ -450,8 +541,11 @@ export class Engine {
   /** Um dia de jogo: mercado, pessoas, recuperação, lesões que terminam e partidas do dia. */
   private processDay(): { played: Fixture[]; market: DomainEvent[]; people: DomainEvent[] } {
     const today = this.world.date;
+    // Contratos que vencem hoje saem antes da virada: a IA completa o elenco depois.
     const market = this.market.onDay();
-    const people = [...this.people.onMarketEvents(market, true), ...this.life.onMarketEvents(market), ...this.people.onDay(), ...this.finance.onDay(), ...this.life.onDay()];
+    const turn = this.seasonTurn();
+    const people = [...turn, ...this.people.onMarketEvents(market, true), ...this.life.onMarketEvents(market), ...this.people.onDay(), ...this.finance.onDay(), ...this.life.onDay()];
+    people.push(...this.career.onEvents([...market, ...people]), ...this.career.onDay());
     const playing = new Set<string>();
     const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
     for (const f of todays) {
@@ -472,11 +566,12 @@ export class Engine {
     for (const fixture of todays) {
       this.playFixture(fixture);
       if (careerClub && (fixture.homeId === careerClub || fixture.awayId === careerClub)) {
-        people.push(...this.people.afterCareerMatch(fixture), ...this.life.afterCareerMatch(fixture));
+        const after = [...this.people.afterCareerMatch(fixture), ...this.life.afterCareerMatch(fixture)];
+        people.push(...after, ...this.career.onEvents(after));
       }
     }
     if (todays.length > 0) this.drawCupRounds(today);
-    people.push(...this.people.checkFired());
+    people.push(...this.checkFired());
     return { played: todays, market, people };
   }
 
@@ -596,14 +691,84 @@ export class Engine {
     }
   }
 
+  /** Escolha do primeiro clube (GDD 3.3); depois, só por vagas e propostas. */
   private takeJob(clubId: string): CommandResult {
     if (this.world.career.clubId) return fail('alreadyEmployed');
-    if (!this.world.clubs[clubId]) return fail('unknownClub');
+    const club = this.world.clubs[clubId];
+    if (!club) return fail('unknownClub');
+    if (!this.career.isFirstJob()) return fail('applyInstead');
+    if (!this.career.canManage(club)) return fail('reputationTooLow');
+    const events = this.join(clubId);
+    this.career.onJoined(clubId, directorWage(club.reputation), CONTRACT_YEARS);
+    return { ok: true, events };
+  }
+
+  /** Assume um clube: finanças, clube vivo e pessoas se preparam. */
+  private join(clubId: string): DomainEvent[] {
     this.world.career.clubId = clubId;
     // Propostas de patrocínio antes da boas-vindas: a carta do presidente fica no topo.
     const money = this.finance.onTakeJob(clubId);
     const life = this.life.onTakeJob(clubId);
-    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...money, ...life, ...this.people.onTakeJob(clubId)] };
+    return [{ type: 'jobTaken', clubId }, ...money, ...life, ...this.people.onTakeJob(clubId)];
+  }
+
+  // ------------------------------------------------------------ temporada
+
+  /** Países que viram hoje (Fase 7). */
+  private seasonTurn(): DomainEvent[] {
+    const events: DomainEvent[] = [];
+    for (const nation of this.season.due(this.world.date)) {
+      const goal = this.world.career.goal?.position ?? null;
+      const r = this.season.rollover(nation);
+      events.push(...this.afterRollover(r, goal));
+    }
+    return events;
+  }
+
+  /** País de referência da carreira: o do clube, ou o da região sem clube. */
+  private homeNation(): string {
+    const clubId = this.world.career.clubId;
+    return (clubId ? this.world.clubs[clubId]?.nation : undefined) ?? (this.world.region === 'eur' ? 'ENG' : 'BRA');
+  }
+
+  private afterRollover(r: RolloverResult, goal: number | null): DomainEvent[] {
+    const events: DomainEvent[] = [...this.career.onRollover(r, goal)];
+    const home = r.nation === this.homeNation();
+    if (home) this.world.season = Math.max(this.world.season, r.season);
+    const clubId = this.world.career.clubId;
+    const club = clubId ? this.world.clubs[clubId] : undefined;
+    if (club && club.nation === r.nation) {
+      this.people.newSeason();
+      this.life.newSeason();
+      const league = this.leagueOf(club.id);
+      const moved = r.moved.get(club.id);
+      const g = this.world.career.goal;
+      events.push(
+        this.people.post(
+          'board',
+          moved ? `newSeason.${moved}` : 'newSeason.same',
+          {
+            league: league?.name ?? '',
+            budget: { money: club.finances.transferBudget },
+            goal: g ? { key: `expectation.${g.expectation}` } : '',
+            position: g?.position ?? 0,
+            retired: r.careerRetired.length,
+            names: r.careerRetired.join(', '),
+          },
+          { important: true, link: { kind: 'screen', id: 'board' } },
+        ),
+      );
+    }
+    if (home) events.push({ type: 'seasonStarted', nation: r.nation, season: r.season });
+    return events;
+  }
+
+  /** Posição do clube na própria liga pela reputação (1 = maior). */
+  private reputationRank(clubId: string): number {
+    const comp = this.leagueOf(clubId);
+    const ids = comp?.clubIds ?? Object.keys(this.world.clubs);
+    const sorted = [...ids].sort((a, b) => (this.world.clubs[b]?.reputation ?? 0) - (this.world.clubs[a]?.reputation ?? 0) || (a < b ? -1 : 1));
+    return Math.max(1, sorted.indexOf(clubId) + 1);
   }
 
   // ----------------------------------------------------------- apoio a pessoas
@@ -793,13 +958,20 @@ export class Engine {
       goal: clubId ? this.world.career.goal : null,
       seasonOver: next === null,
       window: this.market.window(),
+      director: {
+        name: ((p) => p.nickname ?? `${p.firstName} ${p.lastName}`)(this.world.career.profile),
+        reputation: this.world.career.profile.reputation,
+        firstJob: this.career.isFirstJob(),
+        jobOffers: this.world.jobs.offers.filter((o) => o.status === 'pending').length,
+      },
     };
   }
 
   /** Pendências por tela da barra lateral: só o que pede ação sua. */
   private pending(): Record<string, number> {
     const clubId = this.world.career.clubId;
-    if (!clubId) return {};
+    const jobs = this.world.jobs.offers.filter((o) => o.status === 'pending').length + this.world.jobs.applications.filter((a) => a.status === 'interview').length;
+    if (!clubId) return jobs ? { profile: jobs } : {};
     const m = this.world.market;
     const out: Record<string, number> = {};
     const market = m.offers.filter((o) => o.status === 'pending').length + m.negotiations.filter((n) => n.stage !== 'closed').length;
@@ -816,6 +988,7 @@ export class Engine {
     if (requests) out['coach'] = requests;
     const money = this.finance.pending(clubId);
     if (money.finances) out['finances'] = money.finances;
+    if (jobs) out['profile'] = jobs;
     if (money.sponsors) out['sponsors'] = money.sponsors;
     return out;
   }
@@ -865,6 +1038,7 @@ export class Engine {
         leagueId: league?.id ?? '',
         leagueName: league?.name ?? '',
         tier: league?.tier ?? 1,
+        available: this.career.canManage(c),
       };
     });
   }
@@ -1107,6 +1281,7 @@ export class Engine {
     }
     for (const p of Object.values(this.world.players)) {
       if (hits.length >= SEARCH_LIMIT * 2) break;
+      if (p.retired) continue;
       if (normalize(`${p.firstName} ${p.lastName} ${p.knownAs ?? ''}`).includes(q)) {
         hits.push({ kind: 'player', id: p.id, label: playerName(p), detail: p.clubId ? this.clubRef(p.clubId).shortName : '' });
       }
