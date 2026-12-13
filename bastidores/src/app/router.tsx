@@ -23,6 +23,11 @@ import { CoachScreen } from '../ui/screens/coach/CoachScreen';
 import { StaffScreen } from '../ui/screens/staff/StaffScreen';
 import { FinancesScreen } from '../ui/screens/finances/FinancesScreen';
 import { SponsorsScreen } from '../ui/screens/sponsors/SponsorsScreen';
+import { NewsScreen } from '../ui/screens/news/NewsScreen';
+import { YouthScreen } from '../ui/screens/youth/YouthScreen';
+import { FacilitiesScreen } from '../ui/screens/facilities/FacilitiesScreen';
+import { BoardScreen } from '../ui/screens/board/BoardScreen';
+import { FansScreen } from '../ui/screens/fans/FansScreen';
 import { Toaster } from '../ui/components/Toaster';
 import { useSession } from '../ui/stores/session';
 
@@ -97,6 +102,16 @@ const screenRoute = createRoute({
         return <FinancesScreen />;
       case 'sponsors':
         return <SponsorsScreen />;
+      case 'news':
+        return <NewsScreen />;
+      case 'youth':
+        return <YouthScreen />;
+      case 'facilities':
+        return <FacilitiesScreen />;
+      case 'board':
+        return <BoardScreen />;
+      case 'fans':
+        return <FansScreen />;
       default:
         return <PlaceholderScreen key={screen} id={screen} />;
     }

@@ -41,6 +41,8 @@ import { FinanceService, type FinanceResult } from './finance/service';
 import { FinanceViews } from './finance/views';
 import { Treasury } from './finance/treasury';
 import { SALE_BUDGET_SHARE } from './market/service';
+import { LifeService, type LifeResult } from './life/service';
+import { LifeViews } from './life/views';
 
 export { createWorld, DEFAULT_START, type NewWorldOptions } from './world/create';
 
@@ -87,6 +89,8 @@ export class Engine {
   private readonly treasury: Treasury;
   private readonly finance: FinanceService;
   private readonly financeViews: FinanceViews;
+  private readonly life: LifeService;
+  private readonly lifeViews: LifeViews;
 
   constructor(world: WorldState, data: GameData = loadGameData(world.dataset ?? 'fictional')) {
     this.world = structuredClone(world);
@@ -113,14 +117,15 @@ export class Engine {
       reindex: () => this.reindex(),
       loanedOutOf: (clubId) => this.loanedOut.get(clubId) ?? [],
       people: {
-        agentInterest: (p) => this.people.agentInterest(p),
+        agentInterest: (p) => this.people.agentInterest(p) + this.life.attraction(this.world.career.clubId),
         agentCommission: (p, fee, wage) => this.people.agentCommission(p, fee, wage),
         missionDays: () => this.people.effects(this.world.career.clubId).missionDays,
-        matchKnowledge: () => this.people.effects(this.world.career.clubId).matchKnowledge,
+        matchKnowledge: () => this.people.effects(this.world.career.clubId).matchKnowledge * this.life.analysisFactor(this.world.career.clubId),
       },
       treasury: this.treasury,
       payInstallment: (i) => this.finance.payInstallment(i),
       canRegister: (clubId) => this.finance.canRegister(clubId),
+      approve: (kind, amount, ref) => this.life.approve(kind, amount, ref).approved,
     });
     this.marketViews = new MarketViews({
       get world() {
@@ -149,6 +154,7 @@ export class Engine {
       hasNextFixture: (clubId) => this.nextLeagueFixture(clubId) !== null,
       playerName,
       treasury: this.treasury,
+      shiftPublicRep: (delta) => this.life.shiftPublicRep(delta),
     });
     this.finance = new FinanceService({
       get world() {
@@ -171,6 +177,37 @@ export class Engine {
       starsOf: (p) => starsFor(p.ability),
       react: (key, delta, reason, params) => this.people.react(key, delta, reason, params),
       post: (from, key, params, opts) => this.people.post(from, key, params, opts),
+      crowdFactor: (clubId) => this.life.comfortFactor(clubId),
+      approve: (kind, amount, ref) => this.life.approve(kind, amount, ref).approved,
+    });
+    this.life = new LifeService({
+      get world() {
+        return engine.world;
+      },
+      get rng() {
+        return engine.rng;
+      },
+      market: this.market,
+      people: this.people,
+      treasury: this.treasury,
+      squadOf: (clubId) => this.squads.get(clubId) ?? [],
+      playedFixtures: (clubId) => this.playedFixtures(clubId),
+      hasNextFixture: (clubId) => this.nextLeagueFixture(clubId) !== null,
+      cupProgress: (clubId) => this.cupProgress(clubId),
+      playerName,
+      reindex: () => this.reindex(),
+    });
+    this.lifeViews = new LifeViews({
+      get world() {
+        return engine.world;
+      },
+      life: this.life,
+      clubRef: (id) => this.clubRef(id),
+      fixtureView: (f) => this.fixtureView(f),
+      playerName,
+      starsFor,
+      squadSize: (clubId) => this.squads.get(clubId)?.length ?? 0,
+      standingPosition: (clubId) => (this.playedFixtures(clubId).length > 0 ? (this.standing(clubId)?.position ?? null) : null),
     });
     this.financeViews = new FinanceViews({
       get world() {
@@ -193,6 +230,7 @@ export class Engine {
       wageBill: (clubId) => this.market.wageBill(clubId),
     });
     this.people.ensureGoal();
+    this.life.ensureCareer();
   }
 
   /** Modelo de calendário da liga do clube (ou da primeira liga). */
@@ -282,6 +320,16 @@ export class Engine {
         return this.money(() => this.finance.counterSponsor(command));
       case 'rejectSponsor':
         return this.money(() => this.finance.rejectSponsor(command));
+      case 'startWork':
+        return this.club(() => this.life.startWork(command));
+      case 'promoteYouth':
+        return this.club(() => this.life.promoteYouth(command));
+      case 'releaseYouth':
+        return this.club(() => this.life.releaseYouth(command));
+      case 'supportCandidate':
+        return this.club(() => this.life.supportCandidate(command));
+      case 'announceSigning':
+        return this.club(() => this.life.announceSigning(command));
     }
   }
 
@@ -290,9 +338,17 @@ export class Engine {
     if (!this.world.career.clubId) return fail('noCareer');
     const r = run();
     if (!r.ok) return fail(r.code);
-    const events = [...r.events, ...this.people.onMarketEvents(r.events, false)];
+    const events = [...r.events, ...this.people.onMarketEvents(r.events, false), ...this.life.onMarketEvents(r.events)];
     events.push(...this.people.checkFired());
     return { ok: true, events };
+  }
+
+  /** Comando do clube vivo (obras, base, eleição, anúncios). */
+  private club(run: () => LifeResult): CommandResult {
+    if (!this.world.career.clubId) return fail('noCareer');
+    const r = run();
+    if (!r.ok) return fail(r.code);
+    return { ok: true, events: [...r.events, ...this.people.checkFired()] };
   }
 
   /** Comando de pessoas (reuniões, técnico, funcionários). */
@@ -346,6 +402,11 @@ export class Engine {
       financeOverview: () => this.financeViews.overview(),
       sponsors: () => this.financeViews.sponsors(),
       loanQuote: () => this.financeViews.loanQuote(Number(p['amount'] ?? 0) as Cents, Number(p['months'] ?? 0)),
+      news: () => this.lifeViews.news(p['limit'] as number | undefined),
+      academy: () => this.lifeViews.academy(),
+      facilities: () => this.lifeViews.facilities(),
+      board: () => this.lifeViews.board(),
+      fans: () => this.lifeViews.fans(),
     };
     const handler = handlers[type];
     if (!handler) throw new Error(`unknown query ${String(type)}`);
@@ -370,7 +431,8 @@ export class Engine {
         (market.some((e) => ATTENTION.has(e.type)) || people.some((e) => (e.type === 'message' && e.important) || e.type === 'directorFired'));
       const win = this.market.window();
       if (careerClub !== null && win.open && win.closesOn === this.world.date) {
-        events.push({ type: 'windowClosing', date: this.world.date });
+        const closing: DomainEvent = { type: 'windowClosing', date: this.world.date };
+        events.push(closing, ...this.life.onMarketEvents([closing]));
         if (stopOnMatch) stop = true;
       }
       for (const fixture of played) {
@@ -389,7 +451,7 @@ export class Engine {
   private processDay(): { played: Fixture[]; market: DomainEvent[]; people: DomainEvent[] } {
     const today = this.world.date;
     const market = this.market.onDay();
-    const people = [...this.people.onMarketEvents(market, true), ...this.people.onDay(), ...this.finance.onDay()];
+    const people = [...this.people.onMarketEvents(market, true), ...this.life.onMarketEvents(market), ...this.people.onDay(), ...this.finance.onDay(), ...this.life.onDay()];
     const playing = new Set<string>();
     const todays = this.world.fixtures.filter((f) => f.date === today && !f.score);
     for (const f of todays) {
@@ -409,7 +471,9 @@ export class Engine {
     const careerClub = this.world.career.clubId;
     for (const fixture of todays) {
       this.playFixture(fixture);
-      if (careerClub && (fixture.homeId === careerClub || fixture.awayId === careerClub)) people.push(...this.people.afterCareerMatch(fixture));
+      if (careerClub && (fixture.homeId === careerClub || fixture.awayId === careerClub)) {
+        people.push(...this.people.afterCareerMatch(fixture), ...this.life.afterCareerMatch(fixture));
+      }
     }
     if (todays.length > 0) this.drawCupRounds(today);
     people.push(...this.people.checkFired());
@@ -527,7 +591,7 @@ export class Engine {
       if (!p) continue;
       const kind = inj.days >= 30 ? 'knee' : inj.days >= 14 ? 'hamstring' : inj.days >= 7 ? 'muscle' : 'bruise';
       // Médico e fisioterapeuta encurtam (ou alongam) a recuperação.
-      const days = Math.max(1, Math.round(inj.days * this.people.effects(p.clubId).injuryMultiplier));
+      const days = Math.max(1, Math.round(inj.days * this.people.effects(p.clubId).injuryMultiplier * this.life.injuryFactor(p.clubId)));
       p.injury = { kind, until: addDays(this.world.date, days) };
     }
   }
@@ -538,7 +602,8 @@ export class Engine {
     this.world.career.clubId = clubId;
     // Propostas de patrocínio antes da boas-vindas: a carta do presidente fica no topo.
     const money = this.finance.onTakeJob(clubId);
-    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...money, ...this.people.onTakeJob(clubId)] };
+    const life = this.life.onTakeJob(clubId);
+    return { ok: true, events: [{ type: 'jobTaken', clubId }, ...money, ...life, ...this.people.onTakeJob(clubId)] };
   }
 
   // ----------------------------------------------------------- apoio a pessoas
@@ -626,6 +691,20 @@ export class Engine {
     const keys: readonly ExpectationKey[] = ['title', 'continental', 'topHalf', 'midTable', 'survival'];
     const rank = Math.max(0, byRep.indexOf(clubId));
     return keys[Math.min(keys.length - 1, Math.floor((rank / clubs.length) * keys.length))] as ExpectationKey;
+  }
+
+  /** Fase mais avançada disputada pelo clube nas copas (Fase 6, metas do conselho). */
+  private cupProgress(clubId: string): { reached: number; rounds: number } | null {
+    let best: { reached: number; rounds: number } | null = null;
+    for (const comp of Object.values(this.world.competitions)) {
+      if (comp.type !== 'cup' || !comp.clubIds.includes(clubId)) continue;
+      let reached = 0;
+      for (const f of this.world.fixtures) {
+        if (f.competitionId === comp.id && f.score && (f.homeId === clubId || f.awayId === clubId)) reached = Math.max(reached, f.round);
+      }
+      if (!best || reached > best.reached) best = { reached, rounds: comp.rounds };
+    }
+    return best;
   }
 
   private goalFor(clubId: string): { expectation: ExpectationKey; position: number } {

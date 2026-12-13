@@ -23,6 +23,7 @@ import { usePanel } from "../../stores/panel";
 import { useSession } from "../../stores/session";
 import { formatDateLong, formatDateShort, formatMoney, seasonLabel } from "../../format";
 import { RelationCard } from "./RelationCard";
+import { NewsRow } from "../news/NewsScreen";
 import styles from "./HomeScreen.module.css";
 
 const ROLES = ["president", "coach", "dressingRoom", "fans", "board"] as const;
@@ -45,6 +46,7 @@ export function HomeScreen() {
   const competition = useEngineQuery("competition", {});
   const relations = useEngineQuery("relations", {}, Boolean(clubId));
   const finance = useEngineQuery("financeOverview", {}, Boolean(clubId));
+  const news = useEngineQuery("news", { limit: 4 }, Boolean(clubId));
   const ymd = summary ? toYmd(summary.date) : null;
   const month = useEngineQuery(
     "calendar",
@@ -356,6 +358,17 @@ export function HomeScreen() {
                       />
                     ))}
                   </ul>
+                )}
+              </Panel>
+            </Section>
+          )}
+          {news && (
+            <Section id="home-news" label={t("screens.home.newsTitle")}>
+              <Panel>
+                {news.items.length === 0 ? (
+                  <EmptyState text={t("news.empty")} />
+                ) : (
+                  news.items.map((n) => <NewsRow key={n.id} item={n} />)
                 )}
               </Panel>
             </Section>

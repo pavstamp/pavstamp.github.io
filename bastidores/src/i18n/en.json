@@ -92,7 +92,8 @@
       "pendingFinancesAction": "View finances",
       "pendingSponsors_one": "{{count}} sponsorship offer awaiting a reply",
       "pendingSponsors_other": "{{count}} sponsorship offers awaiting a reply",
-      "pendingSponsorsAction": "View sponsors"
+      "pendingSponsorsAction": "View sponsors",
+      "newsTitle": "Latest news"
     },
     "placeholder": {
       "comingIn": "Arrives in Phase {{phase}} · {{phaseName}}"
@@ -266,7 +267,17 @@
     "unknownLoan": "That loan no longer exists. Refresh the screen.",
     "notEnoughCash": "Cash does not cover that amount. Wait for new revenue or choose a smaller amount.",
     "advanceUnavailable": "There is no revenue to bring forward now. It returns with new contracts or next season.",
-    "transferBan": "The club is barred from registering players. Fix the finances to return to the market."
+    "transferBan": "The club is barred from registering players. Fix the finances to return to the market.",
+    "boardRejected": "The board did not approve. Its decision is in your inbox.",
+    "maxWorks": "Two projects are already under way. Wait for one to finish.",
+    "workInProgress": "This project is already under way.",
+    "maxLevel": "This facility is already at the top level.",
+    "unknownYouth": "This youngster is no longer in the academy.",
+    "tooYoung": "Professional contracts start at 16.",
+    "noCampaign": "There is no election campaign under way.",
+    "unknownCandidate": "This candidate is not running.",
+    "alreadyDecided": "You have already taken a side in this election.",
+    "notAnnounceable": "Only signings from the last three weeks can be announced, once."
   },
   "format": {
     "moneyMillions": "€{{value}}m",
@@ -741,7 +752,7 @@
       "requestRefused": "You turned down a request",
       "requestFulfilled": "Request met",
       "requestFailed": "Request not met in time",
-      "bigSigning": "{{player}} signed",
+      "bigSigning": "Big signing: {{player}}",
       "bigSpend": "Big spend on {{player}}",
       "soldStar": "{{player}} sold",
       "saleNotAgreed": "{{player}} sold without agreement",
@@ -762,7 +773,22 @@
       "priceRise": "Price rise",
       "priceCut": "Price cut",
       "newLoan": "New loan",
-      "debtRepaid": "Debt repaid"
+      "debtRepaid": "Debt repaid",
+      "workStarted": "Project started: {{work}}",
+      "workDone": "Project finished: {{work}}",
+      "goalMet": "Target met: {{goal}}",
+      "goalMissed": "Target missed: {{goal}}",
+      "expectationMet": "Expectation met: {{expectation}}",
+      "expectationBroken": "Expectation let down: {{expectation}}",
+      "youthLost": "Youngster lost for free to {{club}}",
+      "showcase": "Academy at the youth cup: {{stage}}",
+      "youthPromoted": "{{player}} promoted from the academy",
+      "electionBacked": "Backed the election winner ({{winner}})",
+      "electionOpposed": "Backed the wrong side ({{winner}} won)",
+      "electionNew": "New president: {{winner}}",
+      "electionSupport": "Public support for {{candidate}}",
+      "fanProtest": "Fan protest",
+      "announcement": "{{player}} announced online"
     }
   },
   "market": {
@@ -1218,6 +1244,96 @@
     "prizeMoney": {
       "subject": "League prize money",
       "body": "The club finished {{position}} and received {{amount}} in prize money. Sponsor bonuses for targets: {{bonus}}."
+    },
+    "boardGoals": {
+      "subject": "Board targets for the season",
+      "body": "Besides the league position, the board expects you to {{goal1}} and {{goal2}}. Track them under Board."
+    },
+    "workDone": {
+      "subject": "Project finished: {{work}}",
+      "body": "The project is done. {{work}} is now level {{level}}."
+    },
+    "expansionDone": {
+      "subject": "Stadium expanded",
+      "body": "The expansion is done. Capacity is now {{level}} seats."
+    },
+    "boardApproved": {
+      "subject": "Board approved: {{kind}}",
+      "body": "The board approved the {{amount}} request."
+    },
+    "boardRejected": {
+      "subject": "Board refused: {{kind}}",
+      "body": "The board refused the {{amount}} request. Better relations with the board and a strong majority help next time."
+    },
+    "youthWatched": {
+      "subject": "European club watching {{player}}",
+      "body": "{{club}} are watching {{player}} from the academy. Without a professional contract he can leave for free."
+    },
+    "youthLost": {
+      "subject": "{{player}} joins {{club}}",
+      "body": "Without a professional contract, {{player}} accepted {{club}}'s offer and left the academy for free."
+    },
+    "youthReleased": {
+      "subject": "Released for age",
+      "body": "{{count}} youngster(s) turned 20 without promotion and left the academy: {{names}}."
+    },
+    "youthIntake": {
+      "subject": "New academy intake",
+      "body": "{{count}} youngsters arrived. The most promising is {{best}}."
+    },
+    "showcase": {
+      "subject": "Youth cup: {{stage}}",
+      "body": "The academy finished the youth cup at: {{stage}}. Standout: {{player}}."
+    },
+    "autonomyCut": {
+      "subject": "Autonomy cut",
+      "body": "With no faith in your work, the president ruled that smaller spending also goes to the board."
+    },
+    "autonomyRestored": {
+      "subject": "Autonomy restored",
+      "body": "The president trusts your work again and gave your autonomy back."
+    },
+    "campaignOpen": {
+      "subject": "Election campaign opens",
+      "body": "The election is on {{date}}: {{incumbent}} (incumbent) against {{opposition}} (opposition). You can back a candidate or stay neutral."
+    },
+    "electionWon": {
+      "subject": "Incumbent wins the election",
+      "body": "{{winner}} was re-elected president."
+    },
+    "electionLost": {
+      "subject": "Opposition wins the election",
+      "body": "{{winner}} is the club's new president."
+    },
+    "electionFired": {
+      "subject": "New president, new direction",
+      "body": "{{winner}} won the election and wants another director of football."
+    },
+    "fanProtest": {
+      "subject": "Fan protest",
+      "body": "Supporters protested at the training ground and called out the board. The president wants answers."
+    },
+    "negotiationLeaked": {
+      "subject": "Leaked: {{player}}",
+      "body": "The press reported the talks for {{player}}. {{seller}} know you are keen and raised the price."
+    },
+    "goalsReview": {
+      "subject": "Season targets: {{met}} of {{total}}",
+      "body": "The board reviewed its desired targets: {{met}} of {{total}} met."
+    },
+    "press": {
+      "pressSigning": {
+        "subject": "Press: unveiling {{player}}",
+        "body": "The press wants to hear from you about {{player}}'s arrival. The conference stays open for 3 days."
+      },
+      "pressWindow": {
+        "subject": "Press: window closing",
+        "body": "Journalists want your review of the transfer window."
+      },
+      "pressCrisis": {
+        "subject": "Press: crisis",
+        "body": "After the losing run, the press wants to hear from you."
+      }
     }
   },
   "meetings": {
@@ -1239,13 +1355,15 @@
       "board": "Board",
       "morale": "Player morale",
       "agent": "Agent",
-      "interest": "Interest"
+      "interest": "Interest",
+      "publicRep": "Public image"
     },
     "speakers": {
       "coach": "Coach",
       "president": "President",
       "player": "Player",
-      "agent": "Agent"
+      "agent": "Agent",
+      "press": "Press"
     },
     "outcome": {
       "done": "Conversation over.",
@@ -1351,6 +1469,54 @@
       },
       "interest": "Coach's interest: {{value}} of 100",
       "demand": "Asks for {{wage}}"
+    },
+    "pressSigning": {
+      "title": "Unveiling press conference",
+      "prompt": "What does this signing change for the team? Wasn't the fee too high?",
+      "options": {
+        "bigAmbition": "We are here to fight for titles",
+        "teamEffort": "One more to add to the group",
+        "defendFee": "The investment is within our plan",
+        "noComment": "Today is a celebration, no numbers"
+      },
+      "replies": {
+        "bigAmbition": "The fans will hold you to that.",
+        "teamEffort": "The squad liked that answer.",
+        "defendFee": "The board approved of the tone.",
+        "noComment": "The press left without an answer."
+      }
+    },
+    "pressWindow": {
+      "title": "End-of-window press conference",
+      "prompt": "The window is closing. Are you happy with the squad?",
+      "options": {
+        "satisfied": "We did what we needed",
+        "moreToCome": "We will still look at free agents",
+        "blameMarket": "The market was inflated",
+        "noComment": "I won't talk about the market"
+      },
+      "replies": {
+        "satisfied": "The president liked the confidence.",
+        "moreToCome": "The fans expect news.",
+        "blameMarket": "It sounded like an excuse.",
+        "noComment": "The journalists were not pleased."
+      }
+    },
+    "pressCrisis": {
+      "title": "Crisis press conference",
+      "prompt": "Three defeats in a row. Does the coach stay? Whose fault is it?",
+      "options": {
+        "backCoach": "The coach has my full support",
+        "demandMore": "The players must do better",
+        "blameReferee": "The referees cost us",
+        "takeBlame": "The responsibility is mine"
+      },
+      "replies": {
+        "backCoach": "The coach was grateful.",
+        "demandMore": "The dressing room got the message.",
+        "blameReferee": "The fans bought it; the press did not.",
+        "takeBlame": "Respect from those who follow the club."
+      }
     }
   },
   "coach": {
@@ -1530,7 +1696,8 @@
       "travel": "Travel",
       "interest": "Interest and discounts",
       "debtPrincipal": "Debt repayment",
-      "fines": "Fines"
+      "fines": "Fines",
+      "works": "Construction"
     },
     "tiles": {
       "balance": "Cash balance",
@@ -1723,5 +1890,358 @@
     "byes_one": "{{count}} club goes straight to the second round",
     "byes_other": "{{count}} clubs go straight to the second round",
     "penalties": "pens {{home}}–{{away}}"
+  },
+  "life": {
+    "noClub": "No club in this career. Take a job to see this screen."
+  },
+  "facilities": {
+    "subtitle": "Training ground, medical department, academy, analysis and stadium. Projects cost money, take time and sometimes need the board.",
+    "kinds": {
+      "training": "Training ground",
+      "medical": "Medical department",
+      "youth": "Academy facilities",
+      "analysis": "Analysis and data",
+      "stadium": "Stadium comfort",
+      "expansion": "Stadium expansion"
+    },
+    "effects": {
+      "training": "{{value}}% player development",
+      "medical": "{{value}}% shorter injuries",
+      "youth": "{{value}} potential in new intakes",
+      "analysis": "{{value}}% knowledge from watching games",
+      "stadium": "{{value}}% ticket demand"
+    },
+    "levelOf": "Level {{value}} of 5",
+    "levels": "Levels and projects",
+    "progress": "Project progress",
+    "until": "Ends on {{date}}",
+    "paid": "{{paid}} of {{months}} payments of {{monthly}}",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "needsApproval": "Needs the board",
+    "startWork": "Upgrade to level {{level}}",
+    "startExpansion": "Start expansion",
+    "maxed": "Top level",
+    "stadium": "Stadium",
+    "capacity": "{{value}} seats",
+    "attendance": "Average crowd",
+    "attendanceHint": "This season, at home",
+    "works": "Projects under way",
+    "worksValue": "{{n}} of {{max}}",
+    "balance": "Cash: {{value}}",
+    "expansionTitle": "Stadium",
+    "seats": "+{{value}} seats",
+    "expansionHint": "More seats, more gate money. The project takes 18 months.",
+    "confirmTitle": "Start project: {{work}}?",
+    "confirmBody": "Total cost {{cost}}, paid monthly over {{months}} months.",
+    "confirmBodyBoard": "Total cost {{cost}} over {{months}} months. The amount goes to the board, which may refuse.",
+    "confirmStart": "Start {{work}}",
+    "notNow": "Not now"
+  },
+  "youth": {
+    "subtitle": "Academy intakes, standouts and who moves up to the first team.",
+    "level": "Academy facilities",
+    "levelHint": "Sets the quality of new intakes",
+    "nextIntake": "Next intake",
+    "count_one": "{{count}} youngster in the academy",
+    "count_other": "{{count}} youngsters in the academy",
+    "showcase": "Youth cup",
+    "showcaseSeason": "{{season}} edition",
+    "showcaseNext": "In January",
+    "squad": "First-team squad",
+    "squadValue": "{{n}} of {{max}}",
+    "squadFull": "Squad full: free a place before promoting",
+    "proAge": "Professional contracts from age {{age}}",
+    "players": "Youngsters",
+    "sorted": "By potential",
+    "empty": "The academy is empty. The next intake arrives on the date above.",
+    "cols": {
+      "name": "Youngster",
+      "age": "Age",
+      "position": "Position",
+      "now": "Now",
+      "potential": "Potential"
+    },
+    "generation": "{{season}} intake",
+    "professionalism": "Professionalism {{value}}",
+    "highlight": "Standout",
+    "watched": "Watched by {{club}}",
+    "tooYoung": "Only from age {{age}}",
+    "promote": "Promote",
+    "release": "Release",
+    "promotedTitle": "Promoted",
+    "promotedEmpty": "No youngster promoted yet.",
+    "apps_one": "{{count}} game",
+    "apps_other": "{{count}} games",
+    "openPlayer": "View {{name}}",
+    "lostTitle": "Lost for free",
+    "lostEmpty": "No youngster has left for free.",
+    "releaseTitle": "Release {{name}}?",
+    "releaseBody": "He leaves the academy now and does not come back.",
+    "releaseConfirm": "Release {{name}}",
+    "keep": "Keep in the academy",
+    "stages": {
+      "1": "Group stage",
+      "2": "Second round",
+      "3": "Third round",
+      "4": "Round of 16",
+      "5": "Quarter-finals",
+      "6": "Final",
+      "7": "Champions"
+    }
+  },
+  "board": {
+    "subtitle": "President, club board, targets, approvals and elections.",
+    "president": "President",
+    "since": "{{profile}} · since {{date}}",
+    "trust": "President's trust",
+    "councilMood": "Board: {{word}}",
+    "model": "Ownership model",
+    "profiles": {
+      "vain": "Vain",
+      "austere": "Austere",
+      "ambitious": "Ambitious",
+      "populist": "Populist"
+    },
+    "profileHint": {
+      "vain": "Likes visible projects and signings",
+      "austere": "Cuts spending and distrusts loans",
+      "ambitious": "Wants titles and will invest",
+      "populist": "Listens to the fans and wants academy players"
+    },
+    "autonomyCut": "Autonomy cut: the president does not trust your work, and smaller spending also goes to the board.",
+    "goalsTitle": "Targets",
+    "required": "{{goal}} (finish {{position}} or higher)",
+    "mandatory": "Required",
+    "desired": "Desired",
+    "currentPosition": "Currently {{position}}",
+    "notStarted": "League not started",
+    "onTrack": "On track",
+    "offTrack": "Below target",
+    "goals": {
+      "revealYouth": "bring through academy players",
+      "cutWages": "cut the wage bill",
+      "cupRun": "go deep in the cup",
+      "positiveBalance": "end with positive cash",
+      "upgradeFacility": "improve the facilities"
+    },
+    "goalsLong": {
+      "revealYouth": "Bring through {{target}} academy players",
+      "cutWages": "Cut the wage bill by {{target}}%",
+      "cupRun": "Reach round {{target}} of the cup",
+      "positiveBalance": "End the season with positive cash",
+      "upgradeFacility": "Take {{subject}} to level {{target}}"
+    },
+    "goalProgress": {
+      "revealYouth": "{{value}} of {{target}}",
+      "cutWages": "{{value}}% of {{target}}%",
+      "cupRun": "Round {{value}} of {{target}}",
+      "positiveBalance": "Cash: {{value}}",
+      "upgradeFacility": "Level {{value}} of {{target}}"
+    },
+    "status": {
+      "open": "Open",
+      "met": "Met",
+      "missed": "Missed"
+    },
+    "approvalsTitle": "Requests to the board",
+    "thresholds": "Approval above {{transfer}} (transfers) and {{work}} (projects)",
+    "approvalsEmpty": "No requests to the board yet. Loans always go to it.",
+    "approvalKinds": {
+      "transfer": "Transfer",
+      "loan": "Loan",
+      "work": "Project"
+    },
+    "approved": "Approved",
+    "rejected": "Refused",
+    "council": "Club board",
+    "splitLabel": "Majority {{situation}}%, opposition {{opposition}}%",
+    "situation": "Majority {{value}}%",
+    "opposition": "Opposition {{value}}%",
+    "electionTitle": "Elections",
+    "noElections": "Company-owned club: no elections. The owner decides.",
+    "nextElection": "Next election on {{date}}. The campaign starts 45 days before.",
+    "campaign": "Election on {{date}}",
+    "supportHint": "Backing a candidate brings you closer to them and further from the other. Staying neutral is a choice too.",
+    "decided": "You have already declared your support.",
+    "incumbent": "Incumbent",
+    "challenger": "Opposition",
+    "support": "Back {{name}}",
+    "backed": "Your choice"
+  },
+  "fans": {
+    "subtitle": "Fan profiles, mood, expectations and rivals.",
+    "mood": "Fan mood",
+    "fanBase": "Fan base",
+    "thousands": "{{value}} thousand",
+    "members": "{{value}} members",
+    "attendance": "Average crowd",
+    "capacity": "Stadium holds {{value}}",
+    "protestRisk": "The fans are furious: protests can happen any week.",
+    "protested": "The fans are furious. Last protest on {{date}}.",
+    "expectationsTitle": "What the fans expect",
+    "expectationsEmpty": "No expectations recorded.",
+    "expectations": {
+      "beatRival": "beat the rival",
+      "keepIdol": "keep the idol",
+      "useYouth": "use the academy"
+    },
+    "expectationsLong": {
+      "beatRival": "Beat {{subject}}",
+      "keepIdol": "Don't sell {{subject}}",
+      "useYouth": "See an academy player on the pitch"
+    },
+    "expectationsHint": {
+      "beatRival": "One derby win this season",
+      "keepIdol": "The idol stays until the end of the season",
+      "useYouth": "A promoted academy player must play"
+    },
+    "status": {
+      "open": "Open",
+      "met": "Met",
+      "broken": "Let down"
+    },
+    "rivalsTitle": "Rivals",
+    "rivalsEmpty": "No historic rival.",
+    "lastMeeting": "{{home}} {{h}}–{{a}} {{away}} on {{date}}",
+    "noMeeting": "Haven't met this season",
+    "openMatch": "View report",
+    "groupsTitle": "Profiles",
+    "groupsHint": "Organised groups weigh on politics and protests",
+    "groups": {
+      "organized": "Organised",
+      "loyal": "Loyal",
+      "family": "Family",
+      "casual": "Casual",
+      "corporate": "Corporate"
+    },
+    "groupShare": "{{group}}: {{value}}%",
+    "pct": "{{value}}%"
+  },
+  "news": {
+    "subtitle": "Press, rumours, leaks and what the fans say online.",
+    "press": "Press",
+    "count_one": "{{count}} story",
+    "count_other": "{{count}} stories",
+    "empty": "No news yet. It comes with matches and the market.",
+    "publicRep": "Public image",
+    "publicRepHint": "How the press and fans see you. Affects engagement with announcements.",
+    "announceTitle": "Announce a signing",
+    "announceEmpty": "No recent signing to announce.",
+    "arrived": "Arrived on {{date}}",
+    "announce": "Announce {{name}}",
+    "announced": "Announcement posted: {{likes}} likes and {{income}} in marketing.",
+    "feed": "Social media",
+    "feedEmpty": "Nothing online yet.",
+    "likes_one": "{{value}} like",
+    "likes_other": "{{value}} likes",
+    "byline": "{{name}} · {{outlet}}",
+    "credibility": "Credibility {{value}}",
+    "noByline": "Newsroom",
+    "unconfirmed": "Unconfirmed",
+    "openPlayer": "View player",
+    "authors": {
+      "fan": "Fan",
+      "journalist": "Journalist",
+      "player": "Player",
+      "club": "Official account"
+    },
+    "kinds": {
+      "match": "Match",
+      "signing": "Signing",
+      "sale": "Departure",
+      "rumor": "Rumour",
+      "leak": "Leak",
+      "critique": "Criticism",
+      "announcement": "Announcement",
+      "protest": "Protest",
+      "politics": "Politics",
+      "academy": "Academy",
+      "works": "Projects"
+    },
+    "items": {
+      "win": "{{club}} beat {{opponent}} {{score}}",
+      "draw": "{{club}} and {{opponent}} draw {{score}}",
+      "loss": "{{club}} lose {{score}} to {{opponent}}",
+      "signing": "{{club}} sign {{player}} from {{from}}",
+      "sale": "{{player}} leaves {{club}} for {{to}} for {{fee}}",
+      "departure": "{{player}} is no longer part of the {{club}} squad",
+      "idolSold": "Outrage: {{club}} let fan favourite {{player}} go",
+      "linked": "Inside story: {{club}} sound out {{player}} of {{from}}",
+      "wanted": "{{suitor}} want to prise {{player}} from {{club}}",
+      "leak": "Exclusive: {{club}} in talks with {{seller}} over {{player}}",
+      "directorWobbles": "{{club}} director of football under pressure",
+      "autonomyCut": "{{club}} president strips power from director of football",
+      "boardBlocked": "Board blocks {{amount}} request ({{kind}})",
+      "protest": "{{club}} fans protest at the training ground",
+      "campaign": "{{club}} election: {{incumbent}} vs {{opposition}} on {{date}}",
+      "incumbentWins": "{{winner}} re-elected at {{club}}",
+      "oppositionWins": "Opposition wins: {{winner}} takes over at {{club}}",
+      "directorSupports": "{{club}} director backs {{candidate}}",
+      "intake": "New intake arrives at the {{club}} academy: {{count}} youngsters",
+      "showcase": "{{club}} academy at the youth cup: {{stage}}. Standout: {{player}}",
+      "promoted": "{{player}} moves up from the {{club}} academy",
+      "youthWatched": "{{club}} watching academy gem {{player}}",
+      "youthLost": "Academy blow: {{player}} leaves for {{club}} for free",
+      "workStarted": "{{club}} start work: {{work}}",
+      "workDone": "{{club}} finish work: {{work}} reaches level {{level}}",
+      "expansionDone": "{{club}} open expanded stadium: {{level}} seats"
+    },
+    "posts": {
+      "match": {
+        "win": {
+          "1": "What a win! {{score}}, that's what we want",
+          "2": "Real fight from the lads today",
+          "3": "Big three points, come on!"
+        },
+        "draw": {
+          "1": "A bitter draw",
+          "2": "Should have won that",
+          "3": "A point is a point, onwards"
+        },
+        "loss": {
+          "1": "Embarrassing. {{score}} is not good enough",
+          "2": "The board needs to act",
+          "3": "This won't do, where are the signings?"
+        }
+      },
+      "signing": {
+        "1": "Welcome, {{player}}!",
+        "2": "{{player}} is here, let's go",
+        "3": "Like the {{player}} signing"
+      },
+      "hereWeGo": {
+        "1": "HERE WE GO! {{player}} is ours!",
+        "2": "What an announcement! Welcome, {{player}}",
+        "3": "Already bought the {{player}} shirt"
+      },
+      "hereWeGoClub": "HERE WE GO! {{player}} is our new signing. Welcome!",
+      "promoted": "Dream come true: I signed my first professional contract with {{club}}!",
+      "idolSold": {
+        "1": "Selling {{player}}? Unbelievable",
+        "2": "You don't sell idols. Board out!",
+        "3": "{{player}} deserved to stay"
+      },
+      "leak": {
+        "1": "Is {{player}} really coming?",
+        "2": "Bring {{player}} in!",
+        "3": "If it's that expensive, don't bother"
+      },
+      "rumor": {
+        "1": "{{player}} here would be a dream",
+        "2": "Another rumour that goes nowhere",
+        "3": "Want to see {{player}} in our shirt"
+      },
+      "wanted": {
+        "1": "{{player}} is not for sale!",
+        "2": "If they pay well, sell {{player}}",
+        "3": "Keep hold of {{player}}"
+      },
+      "protest": {
+        "1": "Enough! We want respect",
+        "2": "Board out!",
+        "3": "Everyone at the training ground on Sunday"
+      }
+    }
   }
 }

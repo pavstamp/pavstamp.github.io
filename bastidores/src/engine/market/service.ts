@@ -59,6 +59,8 @@ export interface MarketHost {
   payInstallment(i: Installment): void;
   /** Clube sem transfer ban pode inscrever jogadores novos. */
   canRegister(clubId: string): boolean;
+  /** Conselho deliberativo (Fase 6): transferências grandes precisam de aprovação. */
+  approve(kind: 'transfer', amount: Cents, ref: string): boolean;
 }
 
 /** Dias antes do fim do contrato em que a IA decide renovar. */
@@ -301,6 +303,7 @@ export class MarketService {
     if (!buyer) return fail('noCareer');
     if (bid.fee > buyer.finances.transferBudget) return fail('transferBudgetExceeded');
     if (!this.window().open) return fail('windowClosed');
+    if (n.kind === 'transfer' && !this.host.approve('transfer', bid.fee, n.id)) return fail('boardRejected');
     const p = this.world.players[n.playerId] as Player;
     if (n.kind === 'loan' && p.contract) {
       const share = Math.round((p.contract.wageWeekly * bid.wageSharePct) / 100);
@@ -347,6 +350,7 @@ export class MarketService {
       if (!buyer) return fail('noCareer');
       if (n.clubCounter.fee > buyer.finances.transferBudget) return fail('transferBudgetExceeded');
       if (!this.window().open) return fail('windowClosed');
+      if (n.kind === 'transfer' && !this.host.approve('transfer', n.clubCounter.fee, n.id)) return fail('boardRejected');
       const counter = n.clubCounter;
       this.log(n, 'you', 'accept', counter.fee);
       return this.agreeWithClub(n, counter);

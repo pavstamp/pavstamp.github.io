@@ -7,7 +7,7 @@ import type { GameDate } from '../core/gameDate';
  * Ao abrir um save antigo, `migrateSave` aplica as migrações em ordem.
  */
 export const SAVE_FORMAT_ID = 'bastidores-save';
-export const CURRENT_SAVE_VERSION = 6;
+export const CURRENT_SAVE_VERSION = 7;
 
 const gameDateSchema = z.number().int().transform((n) => n as GameDate);
 const rngStateSchema = z.tuple([z.number().int(), z.number().int(), z.number().int(), z.number().int()]);

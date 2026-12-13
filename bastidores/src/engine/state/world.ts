@@ -11,7 +11,7 @@ import {
 } from '../data/schemas';
 
 /**
- * Estado completo do mundo, versão 4 do save. Os tipos saem dos esquemas
+ * Estado completo do mundo, versão 7 do save. Os tipos saem dos esquemas
  * Zod, então o que o save valida é exatamente o que o motor usa.
  */
 const date = z.number().int().transform((n) => n as GameDate);
@@ -389,9 +389,20 @@ export const messageSchema = z.object({
 });
 export type Message = z.infer<typeof messageSchema>;
 
-export const MEETING_TOPICS = ['coachCheckIn', 'coachPressure', 'presidentReview', 'playerMinutes', 'agentThreat', 'interview'] as const;
+export const MEETING_TOPICS = [
+  'coachCheckIn',
+  'coachPressure',
+  'presidentReview',
+  'playerMinutes',
+  'agentThreat',
+  'interview',
+  // Coletivas (Fase 6, GDD 7.3).
+  'pressSigning',
+  'pressWindow',
+  'pressCrisis',
+] as const;
 export type MeetingTopic = (typeof MEETING_TOPICS)[number];
-export const EFFECT_TARGETS = [...RELATION_KEYS, 'morale', 'agent', 'interest'] as const;
+export const EFFECT_TARGETS = [...RELATION_KEYS, 'morale', 'agent', 'interest', 'publicRep'] as const;
 export type EffectTarget = (typeof EFFECT_TARGETS)[number];
 
 export const meetingSchema = z.object({
@@ -480,6 +491,7 @@ export const EXPENSE_KINDS = [
   'interest',
   'debtPrincipal',
   'fines',
+  'works',
 ] as const;
 export type ExpenseKind = (typeof EXPENSE_KINDS)[number];
 
@@ -568,6 +580,202 @@ export const financeSchema = z.object({
 });
 export type FinanceState = z.infer<typeof financeSchema>;
 
+// --------------------------------------------------------- clube vivo (Fase 6)
+
+export const FACILITY_KINDS = ['training', 'medical', 'youth', 'analysis', 'stadium'] as const;
+export type FacilityKind = (typeof FACILITY_KINDS)[number];
+/** Obras: subir um nível de uma estrutura, ou ampliar o estádio. */
+export const WORK_KINDS = [...FACILITY_KINDS, 'expansion'] as const;
+export type WorkKind = (typeof WORK_KINDS)[number];
+
+const level = z.number().int().min(1).max(5);
+export const facilitiesSchema = z.object(
+  Object.fromEntries(FACILITY_KINDS.map((k) => [k, level])) as Record<FacilityKind, typeof level>,
+);
+export type Facilities = z.infer<typeof facilitiesSchema>;
+
+export const workSchema = z.object({
+  id: z.string(),
+  clubId: z.string(),
+  kind: z.enum(WORK_KINDS),
+  startedOn: date,
+  endsOn: date,
+  totalCost: money,
+  monthlyCost: money,
+  /** Parcelas já pagas. */
+  paidMonths: z.number().int().nonnegative(),
+  months: z.number().int().positive(),
+  /** Ampliação: lugares a mais quando a obra termina. */
+  seats: z.number().int().nonnegative(),
+});
+export type Work = z.infer<typeof workSchema>;
+
+/** Jovem da base: fica fora do elenco até ser promovido (GDD 7.5). */
+export const youthSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  birthDate: date,
+  nationality: nationCode,
+  position: positionSchema,
+  foot: z.enum(['left', 'right', 'both']),
+  ability: z.number().int().min(1).max(200),
+  potential: z.number().int().min(1).max(200),
+  professionalism: z.number().int().min(1).max(20),
+  /** Temporada em que chegou à base (a geração dele). */
+  intake: z.number().int(),
+  /** Destaque da última vitrine (Copinha). */
+  highlight: z.boolean(),
+  /** Clube europeu de olho: pode levá-lo de graça se não assinar contrato. */
+  watchedBy: z.string().nullable(),
+});
+export type Youth = z.infer<typeof youthSchema>;
+
+export const academySchema = z.object({
+  youths: z.array(youthSchema),
+  /** Temporada da última geração recebida. */
+  intakeSeason: z.number().int().nullable(),
+  /** Copinha (só Brasil): fase alcançada, de 1 (grupos) a 7 (campeão). */
+  showcase: z.object({ season: z.number().int(), stage: z.number().int().min(1).max(7) }).nullable(),
+  /** Promovidos ao profissional: quem e quando. */
+  promoted: z.array(z.object({ playerId: z.string(), date, season: z.number().int() })),
+  /** Perdidos de graça para clubes de fora. */
+  lost: z.array(z.object({ name: z.string(), clubId: z.string(), date })),
+});
+export type AcademyState = z.infer<typeof academySchema>;
+
+export const PRESIDENT_PROFILES = ['vain', 'austere', 'ambitious', 'populist'] as const;
+export type PresidentProfile = (typeof PRESIDENT_PROFILES)[number];
+
+export const BOARD_GOAL_KINDS = ['revealYouth', 'cutWages', 'cupRun', 'positiveBalance', 'upgradeFacility'] as const;
+export type BoardGoalKind = (typeof BOARD_GOAL_KINDS)[number];
+
+export const boardGoalSchema = z.object({
+  kind: z.enum(BOARD_GOAL_KINDS),
+  /** Alvo: jovens, % de corte, fase da copa, 0 ou nível. */
+  target: z.number().int(),
+  /** Referência no início (folha, nível), quando a meta compara. */
+  baseline: z.number().int(),
+  /** Estrutura em pauta, para "melhorar a estrutura". */
+  subjectId: z.string().nullable(),
+  status: z.enum(['open', 'met', 'missed']),
+});
+export type BoardGoal = z.infer<typeof boardGoalSchema>;
+
+export const candidateSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  profile: z.enum(PRESIDENT_PROFILES),
+  /** Candidato da situação (o presidente atual ou o indicado dele). */
+  incumbent: z.boolean(),
+});
+export type Candidate = z.infer<typeof candidateSchema>;
+
+export const APPROVAL_KINDS = ['transfer', 'loan', 'work'] as const;
+export type ApprovalKind = (typeof APPROVAL_KINDS)[number];
+
+export const politicsSchema = z.object({
+  president: z.object({ firstName: z.string(), lastName: z.string(), profile: z.enum(PRESIDENT_PROFILES), since: date }),
+  /** Situação no conselho deliberativo (%); o resto é oposição. */
+  situationPct: pct,
+  /** Clubes associativos: próxima eleição. SAF: nenhuma. */
+  nextElection: date.nullable(),
+  /** Campanha aberta: candidatos e quem o diretor apoia. */
+  campaign: z.object({ candidates: z.array(candidateSchema), supported: z.string().nullable() }).nullable(),
+  goals: z.array(boardGoalSchema),
+  /** Temporada das metas desejadas. */
+  goalSeason: z.number().int().nullable(),
+  /** Pedidos ao conselho; `ref` liga o pedido a uma negociação ou obra. */
+  approvals: z.array(z.object({ date, kind: z.enum(APPROVAL_KINDS), amount: money, approved: z.boolean(), ref: z.string().nullable() })),
+  /** Corte de autonomia: o conselho aprova tudo acima de um valor menor. */
+  autonomyCut: z.boolean(),
+});
+export type PoliticsState = z.infer<typeof politicsSchema>;
+
+export const FAN_GROUPS = ['organized', 'loyal', 'family', 'casual', 'corporate'] as const;
+export type FanGroup = (typeof FAN_GROUPS)[number];
+export const FAN_EXPECTATIONS = ['beatRival', 'keepIdol', 'useYouth'] as const;
+export type FanExpectationKind = (typeof FAN_EXPECTATIONS)[number];
+
+export const fansSchema = z.object({
+  /** Peso de cada perfil de torcida (%; soma 100). */
+  groups: z.object(Object.fromEntries(FAN_GROUPS.map((k) => [k, pct])) as Record<FanGroup, typeof pct>),
+  expectations: z.array(
+    z.object({ kind: z.enum(FAN_EXPECTATIONS), subjectId: z.string().nullable(), status: z.enum(['open', 'met', 'broken']) }),
+  ),
+  lastProtest: date.nullable(),
+});
+export type FansState = z.infer<typeof fansSchema>;
+
+export const journalistSchema = z.object({
+  id: z.string(),
+  firstName: z.string(),
+  lastName: z.string(),
+  /** Veículo (nome fictício, dado do mundo). */
+  outlet: z.string(),
+  /** Credibilidade (1 a 20): quem tem mais erra menos rumores. */
+  credibility: z.number().int().min(1).max(20),
+  tone: z.enum(['friendly', 'neutral', 'critical']),
+});
+export type Journalist = z.infer<typeof journalistSchema>;
+
+export const NEWS_KINDS = ['match', 'signing', 'sale', 'rumor', 'leak', 'critique', 'announcement', 'protest', 'politics', 'academy', 'works'] as const;
+export type NewsKind = (typeof NEWS_KINDS)[number];
+
+export const newsSchema = z.object({
+  id: z.string(),
+  date,
+  kind: z.enum(NEWS_KINDS),
+  journalistId: z.string().nullable(),
+  /** Chave em `news.items.<key>`. */
+  key: z.string(),
+  params: z.record(z.string(), messageParamSchema),
+  /** Rumores: verdadeiro ou não (o motor sabe; a interface só depois). */
+  truth: z.boolean().nullable(),
+  playerId: z.string().nullable(),
+});
+export type NewsItem = z.infer<typeof newsSchema>;
+
+export const POST_AUTHORS = ['fan', 'journalist', 'player', 'club'] as const;
+export const socialPostSchema = z.object({
+  id: z.string(),
+  date,
+  author: z.enum(POST_AUTHORS),
+  name: z.string(),
+  /** Chave em `news.posts.<key>`. */
+  key: z.string(),
+  params: z.record(z.string(), messageParamSchema),
+  likes: z.number().int().nonnegative(),
+});
+export type SocialPost = z.infer<typeof socialPostSchema>;
+
+export const pressSchema = z.object({
+  journalists: z.array(journalistSchema),
+  news: z.array(newsSchema),
+  feed: z.array(socialPostSchema),
+  /** Reputação pública do diretor (0 a 100), separada da profissional. */
+  publicRep: pct,
+  /** Negociações que já vazaram (não vazam de novo). */
+  leaked: z.array(z.string()),
+  /** Contratações já anunciadas ("Here we go"). */
+  announced: z.array(z.string()),
+});
+export type PressState = z.infer<typeof pressSchema>;
+
+export const lifeSchema = z.object({
+  seq: z.number().int().nonnegative(),
+  facilities: z.record(z.string(), facilitiesSchema),
+  works: z.array(workSchema),
+  academy: academySchema,
+  politics: politicsSchema.nullable(),
+  fans: fansSchema.nullable(),
+  press: pressSchema,
+  /** Datas a partir das quais algo pode voltar a acontecer. */
+  cooldowns: z.record(z.string(), date),
+});
+export type LifeState = z.infer<typeof lifeSchema>;
+
 export const DATASETS = ['real', 'fictional'] as const;
 export type Dataset = (typeof DATASETS)[number];
 export const REGIONS = ['bra', 'eur'] as const;
@@ -595,5 +803,6 @@ export const worldStateSchema = z.object({
   agents: z.record(z.string(), agentSchema),
   people: peopleSchema,
   finance: financeSchema,
+  life: lifeSchema,
 });
 export type WorldState = z.infer<typeof worldStateSchema>;

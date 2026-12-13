@@ -183,3 +183,13 @@ export const SPONSOR_BRANDS: readonly string[] = [
 
 /** Fornecedoras fictícias de material esportivo. */
 export const KIT_BRANDS: readonly string[] = ['Kanga Sport', 'Vento Esportes', 'Arco Athletic', 'Trilha Sports', 'Fibra', 'Ponta Pé', 'Grama Wear', 'Lince'];
+
+/** Veículos fictícios de imprensa por país (dados do mundo). */
+export const PRESS_OUTLETS: Readonly<Record<string, readonly string[]>> = {
+  BRA: ['Jornal da Bola', 'Rádio Arquibancada', 'Portal Lance Livre', 'TV Placar', 'Blog do Vestiário', 'Gazeta do Torcedor'],
+  ENG: ['The Terrace Times', 'Touchline Radio', 'Final Whistle', 'The Dugout Post', 'Matchday Daily'],
+  ESP: ['Diario del Balón', 'Radio Grada', 'El Banquillo', 'Marcador Hoy', 'Tribuna Sport'],
+  ITA: ['Gazzetta del Pallone', 'Radio Curva', 'La Panchina', 'Tuttogol', 'Corriere del Mister'],
+  GER: ['Tribünen-Kurier', 'Radio Anstoß', 'Abseits Online', 'Die Kabine', 'Torjäger Zeitung'],
+  FRA: ['Le Ballon Rond', 'Radio Tribune', 'Coup Franc', 'Le Vestiaire', 'Journal du Stade'],
+};

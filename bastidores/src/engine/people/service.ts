@@ -69,6 +69,8 @@ export interface PeopleHost {
   hasNextFixture(clubId: string): boolean;
   playerName(p: Player): string;
   readonly treasury: Treasury;
+  /** Reputação pública do diretor (Fase 6): devolve a mudança aplicada. */
+  shiftPublicRep(delta: number): number;
 }
 
 export const MESSAGE_LIMIT = 300;
@@ -324,6 +326,16 @@ export class PeopleService {
     return meeting;
   }
 
+  /** Coletiva de imprensa (Fase 6): convite na caixa de entrada, vale por 3 dias. */
+  openPressConference(topic: 'pressSigning' | 'pressWindow' | 'pressCrisis', playerId: string | null): DomainEvent[] {
+    if (!this.careerId || this.hasOpenMeeting(topic)) return [];
+    const m = this.openMeeting(topic, null, playerId, 3);
+    const player = playerId ? this.world.players[playerId] : undefined;
+    return [
+      this.post('board', `press.${topic}`, player ? { player: this.host.playerName(player) } : {}, { important: true, link: { kind: 'meeting', id: m.id } }),
+    ];
+  }
+
   private hasOpenMeeting(topic: MeetingTopic, subjectId: string | null = null): boolean {
     return this.p.meetings.some((m) => m.status === 'open' && m.topic === topic && (subjectId === null || m.subjectId === subjectId));
   }
@@ -393,6 +405,8 @@ export class PeopleService {
           this.shiftAgent(agentId, e.delta);
           m.effects.push({ target: 'agent', delta: this.agentRelation(agentId) - before });
         }
+      } else if (e.target === 'publicRep') {
+        m.effects.push({ target: 'publicRep', delta: this.host.shiftPublicRep(e.delta) });
       } else if (e.target !== 'interest') {
         const applied = shift(this.world.career, this.p, this.today, e.target, e.delta, 'meeting', reasonParams);
         m.effects.push({ target: e.target, delta: applied });
@@ -1000,7 +1014,8 @@ export class PeopleService {
         const p = m.subjectId ? this.world.players[m.subjectId] : undefined;
         if (p) p.morale = clamp(p.morale - 5, 0, 100);
         this.relation('dressingRoom', -1, 'meetingIgnored', params);
-      } else this.shiftAgent(m.subjectId, -4);
+      } else if (speaker === 'press') this.host.shiftPublicRep(-2);
+      else this.shiftAgent(m.subjectId, -4);
     }
     return [];
   }

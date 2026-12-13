@@ -92,7 +92,8 @@
       "pendingFinancesAction": "Ver finanças",
       "pendingSponsors_one": "{{count}} proposta de patrocínio esperando resposta",
       "pendingSponsors_other": "{{count}} propostas de patrocínio esperando resposta",
-      "pendingSponsorsAction": "Ver patrocínios"
+      "pendingSponsorsAction": "Ver patrocínios",
+      "newsTitle": "Últimas notícias"
     },
     "placeholder": {
       "comingIn": "Chega na Fase {{phase}} · {{phaseName}}"
@@ -266,7 +267,17 @@
     "unknownLoan": "Esse empréstimo não existe mais. Atualize a tela.",
     "notEnoughCash": "O caixa não cobre esse valor. Espere novas receitas ou escolha um valor menor.",
     "advanceUnavailable": "Não há receita a antecipar agora. Ela volta com novos contratos ou na próxima temporada.",
-    "transferBan": "O clube está proibido de registrar jogadores. Regularize as finanças para voltar ao mercado."
+    "transferBan": "O clube está proibido de registrar jogadores. Regularize as finanças para voltar ao mercado.",
+    "boardRejected": "O conselho não aprovou. A mensagem com a decisão está na caixa de entrada.",
+    "maxWorks": "Já há duas obras em andamento. Espere uma terminar.",
+    "workInProgress": "Esta obra já está em andamento.",
+    "maxLevel": "Esta estrutura já está no nível máximo.",
+    "unknownYouth": "Este jovem não está mais na base.",
+    "tooYoung": "Contrato profissional só a partir dos 16 anos.",
+    "noCampaign": "Não há campanha eleitoral aberta.",
+    "unknownCandidate": "Este candidato não está na disputa.",
+    "alreadyDecided": "Você já declarou sua posição nesta eleição.",
+    "notAnnounceable": "Só dá para anunciar contratações das últimas três semanas, uma vez."
   },
   "format": {
     "moneyMillions": "€ {{value}} mi",
@@ -741,7 +752,7 @@
       "requestRefused": "Você recusou um pedido",
       "requestFulfilled": "Pedido atendido",
       "requestFailed": "Pedido não atendido no prazo",
-      "bigSigning": "Contratação de {{player}}",
+      "bigSigning": "Contratação de peso: {{player}}",
       "bigSpend": "Gasto alto com {{player}}",
       "soldStar": "Venda de {{player}}",
       "saleNotAgreed": "Venda de {{player}} sem combinar",
@@ -762,7 +773,22 @@
       "priceRise": "Aumento de preços",
       "priceCut": "Redução de preços",
       "newLoan": "Novo empréstimo",
-      "debtRepaid": "Dívida quitada"
+      "debtRepaid": "Dívida quitada",
+      "workStarted": "Obra iniciada: {{work}}",
+      "workDone": "Obra concluída: {{work}}",
+      "goalMet": "Meta cumprida: {{goal}}",
+      "goalMissed": "Meta não cumprida: {{goal}}",
+      "expectationMet": "Expectativa atendida: {{expectation}}",
+      "expectationBroken": "Expectativa frustrada: {{expectation}}",
+      "youthLost": "Jovem perdido de graça para o {{club}}",
+      "showcase": "Base na Copinha: {{stage}}",
+      "youthPromoted": "{{player}} promovido da base",
+      "electionBacked": "Apoiou o vencedor da eleição ({{winner}})",
+      "electionOpposed": "Ficou do lado errado na eleição ({{winner}} venceu)",
+      "electionNew": "Novo presidente: {{winner}}",
+      "electionSupport": "Apoio público a {{candidate}}",
+      "fanProtest": "Protesto da torcida",
+      "announcement": "Anúncio de {{player}} nas redes"
     }
   },
   "market": {
@@ -1218,6 +1244,96 @@
     "prizeMoney": {
       "subject": "Premiação da liga",
       "body": "O clube terminou em {{position}}º e recebeu {{amount}} de premiação. Bônus de patrocinadores por metas: {{bonus}}."
+    },
+    "boardGoals": {
+      "subject": "Metas do conselho para a temporada",
+      "body": "Além da posição na liga, o conselho espera: {{goal1}} e {{goal2}}. Acompanhe em Diretoria."
+    },
+    "workDone": {
+      "subject": "Obra concluída: {{work}}",
+      "body": "A obra terminou. {{work}} agora está no nível {{level}}."
+    },
+    "expansionDone": {
+      "subject": "Estádio ampliado",
+      "body": "A ampliação terminou. A capacidade agora é de {{level}} lugares."
+    },
+    "boardApproved": {
+      "subject": "Conselho aprovou: {{kind}}",
+      "body": "O conselho deliberativo aprovou o pedido de {{amount}}."
+    },
+    "boardRejected": {
+      "subject": "Conselho negou: {{kind}}",
+      "body": "O conselho deliberativo negou o pedido de {{amount}}. Uma relação melhor com o conselho e uma situação forte ajudam na próxima."
+    },
+    "youthWatched": {
+      "subject": "Clube europeu de olho em {{player}}",
+      "body": "O {{club}} está observando {{player}}, da base. Sem contrato profissional, ele pode sair de graça."
+    },
+    "youthLost": {
+      "subject": "{{player}} foi para o {{club}}",
+      "body": "Sem contrato profissional, {{player}} aceitou a proposta do {{club}} e deixou a base de graça."
+    },
+    "youthReleased": {
+      "subject": "Dispensados por idade",
+      "body": "{{count}} jovem(ns) chegou(aram) aos 20 anos sem ser promovido(s) e deixou(aram) a base: {{names}}."
+    },
+    "youthIntake": {
+      "subject": "Nova geração na base",
+      "body": "Chegaram {{count}} jovens. O mais promissor é {{best}}."
+    },
+    "showcase": {
+      "subject": "Copinha: {{stage}}",
+      "body": "A base terminou a Copa São Paulo em: {{stage}}. Destaque: {{player}}."
+    },
+    "autonomyCut": {
+      "subject": "Autonomia cortada",
+      "body": "Sem confiança no seu trabalho, o presidente determinou que gastos menores também passem pelo conselho."
+    },
+    "autonomyRestored": {
+      "subject": "Autonomia de volta",
+      "body": "O presidente voltou a confiar no seu trabalho e devolveu sua autonomia."
+    },
+    "campaignOpen": {
+      "subject": "Campanha eleitoral aberta",
+      "body": "A eleição será em {{date}}: {{incumbent}} (situação) contra {{opposition}} (oposição). Você pode apoiar um candidato ou ficar neutro."
+    },
+    "electionWon": {
+      "subject": "Situação vence a eleição",
+      "body": "{{winner}} foi reeleito presidente."
+    },
+    "electionLost": {
+      "subject": "Oposição vence a eleição",
+      "body": "{{winner}} é o novo presidente do clube."
+    },
+    "electionFired": {
+      "subject": "Novo presidente, nova direção",
+      "body": "{{winner}} venceu a eleição e quer outro diretor de futebol."
+    },
+    "fanProtest": {
+      "subject": "Protesto da torcida",
+      "body": "Torcedores protestaram no CT e cobraram a diretoria. O presidente pede explicações."
+    },
+    "negotiationLeaked": {
+      "subject": "Vazou: {{player}}",
+      "body": "A imprensa publicou a negociação por {{player}}. O {{seller}} sabe que você quer muito e subiu o preço."
+    },
+    "goalsReview": {
+      "subject": "Metas da temporada: {{met}} de {{total}}",
+      "body": "O conselho avaliou as metas desejadas: {{met}} de {{total}} cumpridas."
+    },
+    "press": {
+      "pressSigning": {
+        "subject": "Coletiva: apresentação de {{player}}",
+        "body": "A imprensa quer ouvir o diretor sobre a chegada de {{player}}. A coletiva fica marcada por 3 dias."
+      },
+      "pressWindow": {
+        "subject": "Coletiva: fim da janela",
+        "body": "Jornalistas pedem um balanço da janela de transferências."
+      },
+      "pressCrisis": {
+        "subject": "Coletiva: crise",
+        "body": "Depois da sequência de derrotas, a imprensa quer ouvir o diretor."
+      }
     }
   },
   "meetings": {
@@ -1239,13 +1355,15 @@
       "board": "Conselho",
       "morale": "Moral do jogador",
       "agent": "Agente",
-      "interest": "Interesse"
+      "interest": "Interesse",
+      "publicRep": "Reputação pública"
     },
     "speakers": {
       "coach": "Técnico",
       "president": "Presidente",
       "player": "Jogador",
-      "agent": "Agente"
+      "agent": "Agente",
+      "press": "Imprensa"
     },
     "outcome": {
       "done": "Conversa encerrada.",
@@ -1351,6 +1469,54 @@
       },
       "interest": "Interesse do técnico: {{value}} de 100",
       "demand": "Pede {{wage}}"
+    },
+    "pressSigning": {
+      "title": "Coletiva de apresentação",
+      "prompt": "Diretor, o que esse reforço muda no time? O valor não foi alto demais?",
+      "options": {
+        "bigAmbition": "Viemos para brigar por títulos",
+        "teamEffort": "É mais um para somar ao grupo",
+        "defendFee": "O investimento está dentro do planejamento",
+        "noComment": "Hoje é dia de festa, sem números"
+      },
+      "replies": {
+        "bigAmbition": "A torcida vai cobrar essa frase.",
+        "teamEffort": "O elenco gostou da resposta.",
+        "defendFee": "O conselho aprovou o tom.",
+        "noComment": "A imprensa saiu sem resposta."
+      }
+    },
+    "pressWindow": {
+      "title": "Coletiva de fim de janela",
+      "prompt": "A janela fecha. Você está satisfeito com o elenco?",
+      "options": {
+        "satisfied": "Fizemos o que precisávamos",
+        "moreToCome": "Ainda vamos ao mercado de livres",
+        "blameMarket": "O mercado estava inflacionado",
+        "noComment": "Não vou comentar o mercado"
+      },
+      "replies": {
+        "satisfied": "O presidente gostou da firmeza.",
+        "moreToCome": "A torcida espera novidades.",
+        "blameMarket": "Soou como desculpa.",
+        "noComment": "Os jornalistas não gostaram."
+      }
+    },
+    "pressCrisis": {
+      "title": "Coletiva em meio à crise",
+      "prompt": "Três derrotas seguidas. O técnico fica? De quem é a culpa?",
+      "options": {
+        "backCoach": "O técnico tem todo o meu apoio",
+        "demandMore": "Os jogadores precisam render mais",
+        "blameReferee": "Fomos prejudicados pela arbitragem",
+        "takeBlame": "A responsabilidade é minha"
+      },
+      "replies": {
+        "backCoach": "O técnico agradeceu.",
+        "demandMore": "O vestiário sentiu o recado.",
+        "blameReferee": "A torcida comprou o discurso; a imprensa, não.",
+        "takeBlame": "Respeito de quem acompanha o clube."
+      }
     }
   },
   "coach": {
@@ -1530,7 +1696,8 @@
       "travel": "Viagens",
       "interest": "Juros e descontos",
       "debtPrincipal": "Amortização de dívida",
-      "fines": "Multas"
+      "fines": "Multas",
+      "works": "Obras"
     },
     "tiles": {
       "balance": "Saldo em caixa",
@@ -1723,5 +1890,358 @@
     "byes_one": "{{count}} clube entra direto na segunda fase",
     "byes_other": "{{count}} clubes entram direto na segunda fase",
     "penalties": "pên. {{home}}–{{away}}"
+  },
+  "life": {
+    "noClub": "Nenhum clube na carreira. Assuma um clube para ver esta tela."
+  },
+  "facilities": {
+    "subtitle": "Centro de treinamento, departamento médico, base, análise e estádio. Obras custam, demoram e às vezes passam pelo conselho.",
+    "kinds": {
+      "training": "Centro de treinamento",
+      "medical": "Departamento médico",
+      "youth": "CT da base",
+      "analysis": "Análise e dados",
+      "stadium": "Conforto do estádio",
+      "expansion": "Ampliação do estádio"
+    },
+    "effects": {
+      "training": "{{value}}% de evolução dos jogadores",
+      "medical": "{{value}}% de tempo de lesão a menos",
+      "youth": "{{value}} de potencial nas novas gerações",
+      "analysis": "{{value}}% de informação vendo jogos",
+      "stadium": "{{value}}% de procura por ingressos"
+    },
+    "levelOf": "Nível {{value}} de 5",
+    "levels": "Níveis e obras",
+    "progress": "Andamento da obra",
+    "until": "Termina em {{date}}",
+    "paid": "{{paid}} de {{months}} parcelas de {{monthly}}",
+    "months_one": "{{count}} mês",
+    "months_other": "{{count}} meses",
+    "needsApproval": "Precisa do conselho",
+    "startWork": "Subir para o nível {{level}}",
+    "startExpansion": "Iniciar ampliação",
+    "maxed": "Nível máximo",
+    "stadium": "Estádio",
+    "capacity": "{{value}} lugares",
+    "attendance": "Público médio",
+    "attendanceHint": "Nesta temporada, em casa",
+    "works": "Obras em andamento",
+    "worksValue": "{{n}} de {{max}}",
+    "balance": "Caixa: {{value}}",
+    "expansionTitle": "Estádio",
+    "seats": "+{{value}} lugares",
+    "expansionHint": "Mais lugares, mais bilheteria. A obra leva 18 meses.",
+    "confirmTitle": "Começar obra: {{work}}?",
+    "confirmBody": "Custo total de {{cost}}, pago em parcelas mensais ao longo de {{months}} meses.",
+    "confirmBodyBoard": "Custo total de {{cost}} em {{months}} meses. O valor passa pelo conselho deliberativo, que pode negar.",
+    "confirmStart": "Começar {{work}}",
+    "notNow": "Agora não"
+  },
+  "youth": {
+    "subtitle": "Gerações da base, destaques e quem sobe ao profissional.",
+    "level": "CT da base",
+    "levelHint": "Define a qualidade das novas gerações",
+    "nextIntake": "Próxima geração",
+    "count_one": "{{count}} jovem na base",
+    "count_other": "{{count}} jovens na base",
+    "showcase": "Copinha",
+    "showcaseSeason": "Edição {{season}}",
+    "showcaseNext": "Em janeiro",
+    "squad": "Elenco profissional",
+    "squadValue": "{{n}} de {{max}}",
+    "squadFull": "Elenco cheio: libere uma vaga antes de promover",
+    "proAge": "Contrato profissional a partir dos {{age}} anos",
+    "players": "Jovens",
+    "sorted": "Por potencial",
+    "empty": "A base está vazia. A próxima geração chega na data acima.",
+    "cols": {
+      "name": "Jovem",
+      "age": "Idade",
+      "position": "Posição",
+      "now": "Hoje",
+      "potential": "Potencial"
+    },
+    "generation": "Geração {{season}}",
+    "professionalism": "Profissionalismo {{value}}",
+    "highlight": "Destaque",
+    "watched": "Visado pelo {{club}}",
+    "tooYoung": "Só a partir dos {{age}} anos",
+    "promote": "Promover",
+    "release": "Dispensar",
+    "promotedTitle": "Promovidos",
+    "promotedEmpty": "Nenhum jovem promovido ainda.",
+    "apps_one": "{{count}} jogo",
+    "apps_other": "{{count}} jogos",
+    "openPlayer": "Ver {{name}}",
+    "lostTitle": "Perdidos de graça",
+    "lostEmpty": "Nenhum jovem saiu de graça.",
+    "releaseTitle": "Dispensar {{name}}?",
+    "releaseBody": "Ele deixa a base agora e não volta.",
+    "releaseConfirm": "Dispensar {{name}}",
+    "keep": "Manter na base",
+    "stages": {
+      "1": "Fase de grupos",
+      "2": "Segunda fase",
+      "3": "Terceira fase",
+      "4": "Oitavas de final",
+      "5": "Quartas de final",
+      "6": "Final",
+      "7": "Campeão"
+    }
+  },
+  "board": {
+    "subtitle": "Presidente, conselho deliberativo, metas, aprovações e eleições.",
+    "president": "Presidente",
+    "since": "{{profile}} · desde {{date}}",
+    "trust": "Confiança do presidente",
+    "councilMood": "Conselho: {{word}}",
+    "model": "Modelo de gestão",
+    "profiles": {
+      "vain": "Vaidoso",
+      "austere": "Austero",
+      "ambitious": "Ambicioso",
+      "populist": "Populista"
+    },
+    "profileHint": {
+      "vain": "Gosta de obras e reforços que aparecem",
+      "austere": "Corta gastos e desconfia de empréstimos",
+      "ambitious": "Quer títulos e aceita investir",
+      "populist": "Ouve a torcida e quer a base no time"
+    },
+    "autonomyCut": "Autonomia cortada: o presidente não confia no seu trabalho, e gastos menores também passam pelo conselho.",
+    "goalsTitle": "Metas",
+    "required": "{{goal}} (até o {{position}}º lugar)",
+    "mandatory": "Obrigatória",
+    "desired": "Desejada",
+    "currentPosition": "Hoje em {{position}}º",
+    "notStarted": "Liga ainda não começou",
+    "onTrack": "No caminho",
+    "offTrack": "Abaixo da meta",
+    "goals": {
+      "revealYouth": "revelar jovens da base",
+      "cutWages": "reduzir a folha",
+      "cupRun": "ir longe na copa",
+      "positiveBalance": "fechar com caixa positivo",
+      "upgradeFacility": "melhorar a estrutura"
+    },
+    "goalsLong": {
+      "revealYouth": "Revelar {{target}} jovens da base",
+      "cutWages": "Reduzir a folha salarial em {{target}}%",
+      "cupRun": "Chegar à fase {{target}} da copa",
+      "positiveBalance": "Terminar a temporada com caixa positivo",
+      "upgradeFacility": "Levar {{subject}} ao nível {{target}}"
+    },
+    "goalProgress": {
+      "revealYouth": "{{value}} de {{target}}",
+      "cutWages": "{{value}}% de {{target}}%",
+      "cupRun": "Fase {{value}} de {{target}}",
+      "positiveBalance": "Caixa: {{value}}",
+      "upgradeFacility": "Nível {{value}} de {{target}}"
+    },
+    "status": {
+      "open": "Em aberto",
+      "met": "Cumprida",
+      "missed": "Não cumprida"
+    },
+    "approvalsTitle": "Pedidos ao conselho",
+    "thresholds": "Aprovação acima de {{transfer}} (transferências) e {{work}} (obras)",
+    "approvalsEmpty": "Nenhum pedido ao conselho até agora. Empréstimos sempre passam por ele.",
+    "approvalKinds": {
+      "transfer": "Transferência",
+      "loan": "Empréstimo",
+      "work": "Obra"
+    },
+    "approved": "Aprovado",
+    "rejected": "Negado",
+    "council": "Conselho deliberativo",
+    "splitLabel": "Situação {{situation}}%, oposição {{opposition}}%",
+    "situation": "Situação {{value}}%",
+    "opposition": "Oposição {{value}}%",
+    "electionTitle": "Eleições",
+    "noElections": "Clube-empresa (SAF): sem eleições. Quem manda é o dono.",
+    "nextElection": "Próxima eleição em {{date}}. A campanha começa 45 dias antes.",
+    "campaign": "Eleição em {{date}}",
+    "supportHint": "Apoiar um candidato aproxima você dele e afasta o outro. Ficar neutro também é uma escolha.",
+    "decided": "Você já declarou apoio.",
+    "incumbent": "Situação",
+    "challenger": "Oposição",
+    "support": "Apoiar {{name}}",
+    "backed": "Seu apoio"
+  },
+  "fans": {
+    "subtitle": "Perfis da torcida, humor, expectativas e rivais.",
+    "mood": "Humor da torcida",
+    "fanBase": "Torcida",
+    "thousands": "{{value}} mil",
+    "members": "{{value}} sócios",
+    "attendance": "Público médio",
+    "capacity": "Estádio para {{value}}",
+    "protestRisk": "Torcida revoltada: protestos podem acontecer a qualquer semana.",
+    "protested": "Torcida revoltada. Último protesto em {{date}}.",
+    "expectationsTitle": "O que a torcida espera",
+    "expectationsEmpty": "Sem expectativas registradas.",
+    "expectations": {
+      "beatRival": "vencer o rival",
+      "keepIdol": "manter o ídolo",
+      "useYouth": "usar a base"
+    },
+    "expectationsLong": {
+      "beatRival": "Vencer o {{subject}}",
+      "keepIdol": "Não vender {{subject}}",
+      "useYouth": "Ver um jovem da base em campo"
+    },
+    "expectationsHint": {
+      "beatRival": "Uma vitória no clássico na temporada",
+      "keepIdol": "O ídolo fica até o fim da temporada",
+      "useYouth": "Um promovido da base precisa jogar"
+    },
+    "status": {
+      "open": "Em aberto",
+      "met": "Atendida",
+      "broken": "Frustrada"
+    },
+    "rivalsTitle": "Rivais",
+    "rivalsEmpty": "Sem rival histórico.",
+    "lastMeeting": "{{home}} {{h}} x {{a}} {{away}} em {{date}}",
+    "noMeeting": "Ainda não se enfrentaram nesta temporada",
+    "openMatch": "Ver súmula",
+    "groupsTitle": "Perfis",
+    "groupsHint": "Organizada pesa na política e nos protestos",
+    "groups": {
+      "organized": "Organizada",
+      "loyal": "Fiel",
+      "family": "Família",
+      "casual": "Ocasional",
+      "corporate": "Corporativa"
+    },
+    "groupShare": "{{group}}: {{value}}%",
+    "pct": "{{value}}%"
+  },
+  "news": {
+    "subtitle": "Imprensa, rumores, vazamentos e o que a torcida diz nas redes.",
+    "press": "Imprensa",
+    "count_one": "{{count}} notícia",
+    "count_other": "{{count}} notícias",
+    "empty": "Nenhuma notícia ainda. Elas chegam com os jogos e o mercado.",
+    "publicRep": "Reputação pública",
+    "publicRepHint": "Como imprensa e torcida veem você. Pesa no engajamento dos anúncios.",
+    "announceTitle": "Anunciar contratação",
+    "announceEmpty": "Nenhuma contratação recente para anunciar.",
+    "arrived": "Chegou em {{date}}",
+    "announce": "Anunciar {{name}}",
+    "announced": "Anúncio publicado: {{likes}} curtidas e {{income}} em marketing.",
+    "feed": "Redes sociais",
+    "feedEmpty": "Nada nas redes ainda.",
+    "likes_one": "{{value}} curtida",
+    "likes_other": "{{value}} curtidas",
+    "byline": "{{name}} · {{outlet}}",
+    "credibility": "Credibilidade {{value}}",
+    "noByline": "Redação",
+    "unconfirmed": "Não confirmado",
+    "openPlayer": "Ver jogador",
+    "authors": {
+      "fan": "Torcedor",
+      "journalist": "Jornalista",
+      "player": "Jogador",
+      "club": "Perfil oficial"
+    },
+    "kinds": {
+      "match": "Jogo",
+      "signing": "Contratação",
+      "sale": "Saída",
+      "rumor": "Rumor",
+      "leak": "Vazamento",
+      "critique": "Crítica",
+      "announcement": "Anúncio",
+      "protest": "Protesto",
+      "politics": "Política",
+      "academy": "Base",
+      "works": "Obras"
+    },
+    "items": {
+      "win": "{{club}} vence o {{opponent}} por {{score}}",
+      "draw": "{{club}} e {{opponent}} empatam: {{score}}",
+      "loss": "{{club}} perde para o {{opponent}} por {{score}}",
+      "signing": "{{club}} anuncia {{player}}, que chega do {{from}}",
+      "sale": "{{player}} deixa o {{club}} rumo ao {{to}} por {{fee}}",
+      "departure": "{{player}} não faz mais parte do elenco do {{club}}",
+      "idolSold": "Revolta: {{club}} se desfaz de {{player}}, ídolo da torcida",
+      "linked": "Bastidores: {{club}} sonda {{player}}, do {{from}}",
+      "wanted": "{{suitor}} quer tirar {{player}} do {{club}}",
+      "leak": "Exclusivo: {{club}} negocia {{player}} com o {{seller}}",
+      "directorWobbles": "Diretor de futebol do {{club}} balança no cargo",
+      "autonomyCut": "Presidente do {{club}} tira poder do diretor de futebol",
+      "boardBlocked": "Conselho barra pedido de {{amount}} ({{kind}})",
+      "protest": "Torcida do {{club}} protesta no CT",
+      "campaign": "Eleição no {{club}}: {{incumbent}} x {{opposition}} em {{date}}",
+      "incumbentWins": "{{winner}} é reeleito no {{club}}",
+      "oppositionWins": "Oposição vence: {{winner}} assume o {{club}}",
+      "directorSupports": "Diretor do {{club}} declara apoio a {{candidate}}",
+      "intake": "Nova geração chega à base do {{club}}: {{count}} jovens",
+      "showcase": "Base do {{club}} na Copinha: {{stage}}. Destaque para {{player}}",
+      "promoted": "{{player}} sobe da base para o profissional do {{club}}",
+      "youthWatched": "{{club}} observa {{player}}, joia da base",
+      "youthLost": "Perda na base: {{player}} sai de graça para o {{club}}",
+      "workStarted": "{{club}} começa obra: {{work}}",
+      "workDone": "{{club}} conclui obra: {{work}} chega ao nível {{level}}",
+      "expansionDone": "{{club}} entrega estádio ampliado: {{level}} lugares"
+    },
+    "posts": {
+      "match": {
+        "win": {
+          "1": "Que vitória! {{score}} e é isso que a gente quer",
+          "2": "Time jogou com raça hoje",
+          "3": "Três pontos importantes, vamos!"
+        },
+        "draw": {
+          "1": "Empate com gosto amargo",
+          "2": "Dava pra ganhar, faltou capricho",
+          "3": "Ponto fora é ponto, segue o jogo"
+        },
+        "loss": {
+          "1": "Vergonha. {{score}} não dá",
+          "2": "Diretoria precisa se mexer",
+          "3": "Assim não vai dar, cadê o reforço?"
+        }
+      },
+      "signing": {
+        "1": "Bem-vindo, {{player}}!",
+        "2": "{{player}} chegou, agora vai",
+        "3": "Gostei da contratação de {{player}}"
+      },
+      "hereWeGo": {
+        "1": "HERE WE GO! {{player}} é nosso!",
+        "2": "Que anúncio! Bem-vindo, {{player}}",
+        "3": "Já comprei a camisa do {{player}}"
+      },
+      "hereWeGoClub": "HERE WE GO! {{player}} é o novo reforço. Bem-vindo!",
+      "promoted": "Realizando um sonho: assinei meu primeiro contrato profissional com o {{club}}!",
+      "idolSold": {
+        "1": "Vender {{player}}? Inacreditável",
+        "2": "Não se vende ídolo. Fora, diretoria!",
+        "3": "{{player}} merecia ficar"
+      },
+      "leak": {
+        "1": "Será que {{player}} vem mesmo?",
+        "2": "Traz {{player}}, diretoria!",
+        "3": "Se for pra pagar caro, melhor nem vir"
+      },
+      "rumor": {
+        "1": "{{player}} aqui seria um sonho",
+        "2": "Mais um rumor que não vai dar em nada",
+        "3": "Quero ver {{player}} com a nossa camisa"
+      },
+      "wanted": {
+        "1": "{{player}} não sai!",
+        "2": "Se pagar bem, pode vender {{player}}",
+        "3": "Segura o {{player}}, diretoria"
+      },
+      "protest": {
+        "1": "Chega! Queremos respeito",
+        "2": "Diretoria fora!",
+        "3": "Domingo todo mundo no CT"
+      }
+    }
   }
 }

@@ -29,6 +29,16 @@ import type {
   IncomeKind,
   ExpenseKind,
   SponsorSlot,
+  ApprovalKind,
+  BoardGoalKind,
+  FacilityKind,
+  FanExpectationKind,
+  FanGroup,
+  Journalist,
+  NewsKind,
+  PresidentProfile,
+  SocialPost,
+  WorkKind,
 } from '../state/world';
 
 export type { Bid, DealKind, Terms, NegotiationOutcome, OfferStatus, ContractHorizon, ScoutGrade, WindowStatus, StaffArea };
@@ -94,6 +104,16 @@ export interface CommandMap {
   /** Pede 10% a mais: a marca topa ou desiste. */
   counterSponsor: { readonly offerId: string };
   rejectSponsor: { readonly offerId: string };
+  // Fase 6 · clube vivo
+  /** Começa uma obra (subir um nível ou ampliar o estádio); acima de um valor, o conselho decide. */
+  startWork: { readonly kind: WorkKind };
+  /** Assina o primeiro contrato profissional de um jovem da base. */
+  promoteYouth: { readonly youthId: string };
+  releaseYouth: { readonly youthId: string };
+  /** Apoio público numa eleição (nulo = neutro). Só uma vez por campanha. */
+  supportCandidate: { readonly candidateId: string | null };
+  /** "Here we go": anuncia nas redes uma contratação recente. */
+  announceSigning: { readonly playerId: string };
 }
 
 export type CommandType = keyof CommandMap;
@@ -156,7 +176,17 @@ export type EngineErrorCode =
   | 'unknownLoan'
   | 'notEnoughCash'
   | 'advanceUnavailable'
-  | 'transferBan';
+  | 'transferBan'
+  | 'boardRejected'
+  | 'maxWorks'
+  | 'workInProgress'
+  | 'maxLevel'
+  | 'unknownYouth'
+  | 'tooYoung'
+  | 'noCampaign'
+  | 'unknownCandidate'
+  | 'alreadyDecided'
+  | 'notAnnounceable';
 
 export interface EngineError {
   readonly code: EngineErrorCode;
@@ -196,7 +226,14 @@ export type DomainEvent =
   | { readonly type: 'directorFired'; readonly clubId: string }
   | { readonly type: 'sponsorSigned'; readonly slot: SponsorSlot }
   | { readonly type: 'sponsorCountered'; readonly offerId: string; readonly accepted: boolean }
-  | { readonly type: 'loanTaken'; readonly loanId: string };
+  | { readonly type: 'loanTaken'; readonly loanId: string }
+  | { readonly type: 'newsPublished'; readonly newsId: string }
+  | { readonly type: 'boardDecision'; readonly kind: ApprovalKind; readonly approved: boolean }
+  | { readonly type: 'workStarted'; readonly workId: string }
+  | { readonly type: 'workCompleted'; readonly workId: string }
+  | { readonly type: 'youthPromoted'; readonly playerId: string }
+  | { readonly type: 'electionHeld'; readonly incumbentWon: boolean }
+  | { readonly type: 'announced'; readonly playerId: string; readonly likes: number; readonly income: Cents };
 
 export type CommandResult =
   | { readonly ok: true; readonly events: readonly DomainEvent[] }
@@ -639,7 +676,7 @@ export interface CoachCard {
 export interface MeetingView {
   readonly id: string;
   readonly topic: MeetingTopic;
-  readonly speaker: 'coach' | 'president' | 'player' | 'agent';
+  readonly speaker: 'coach' | 'president' | 'player' | 'agent' | 'press';
   readonly speakerName: string | null;
   readonly playerName: string | null;
   readonly step: number;
@@ -844,6 +881,154 @@ export interface LoanQuote {
   readonly allowed: boolean;
 }
 
+// ------------------------------------------------------------ clube vivo
+
+export interface JournalistView extends Journalist {
+  readonly name: string;
+}
+
+export interface NewsItemView {
+  readonly id: string;
+  readonly date: GameDate;
+  readonly kind: NewsKind;
+  readonly key: string;
+  readonly params: MessageParams;
+  readonly journalist: JournalistView | null;
+  readonly playerId: string | null;
+}
+
+export type SocialPostView = SocialPost;
+
+export interface AnnounceableSigning {
+  readonly playerId: string;
+  readonly name: string;
+  readonly position: Position;
+  readonly stars: number;
+  readonly arrived: GameDate;
+}
+
+export interface NewsView {
+  readonly items: readonly NewsItemView[];
+  readonly feed: readonly SocialPostView[];
+  readonly publicRep: number;
+  readonly publicBand: 0 | 1 | 2 | 3 | 4;
+  readonly journalists: readonly JournalistView[];
+  readonly announceable: readonly AnnounceableSigning[];
+}
+
+export interface YouthRow {
+  readonly id: string;
+  readonly name: string;
+  readonly age: number;
+  readonly nationality: string;
+  readonly position: Position;
+  readonly stars: number;
+  readonly potentialStars: number;
+  readonly professionalism: number;
+  readonly intake: number;
+  readonly highlight: boolean;
+  readonly watchedBy: ClubRef | null;
+  readonly canPromote: boolean;
+}
+
+export interface AcademyView {
+  readonly youths: readonly YouthRow[];
+  readonly level: number;
+  readonly nextIntake: GameDate;
+  /** Copinha (só no Brasil): próxima data e último resultado. */
+  readonly showcase: { readonly date: GameDate | null; readonly last: { readonly season: number; readonly stage: number } | null };
+  readonly promoted: readonly { readonly playerId: string; readonly name: string; readonly date: GameDate; readonly apps: number }[];
+  readonly lost: readonly { readonly name: string; readonly club: ClubRef; readonly date: GameDate }[];
+  readonly squadSize: number;
+  readonly maxSquad: number;
+  readonly proAge: number;
+}
+
+export interface WorkView {
+  readonly id: string;
+  readonly kind: WorkKind;
+  readonly startedOn: GameDate;
+  readonly endsOn: GameDate;
+  readonly totalCost: Cents;
+  readonly monthlyCost: Cents;
+  readonly paidMonths: number;
+  readonly months: number;
+  readonly seats: number;
+  /** 0 a 1. */
+  readonly progress: number;
+}
+
+export interface WorkQuoteView {
+  readonly kind: WorkKind;
+  readonly toLevel: number;
+  readonly totalCost: Cents;
+  readonly months: number;
+  readonly seats: number;
+  readonly needsApproval: boolean;
+  /** Motivo de não poder começar agora (código de erro), ou nulo. */
+  readonly blocked: EngineErrorCode | null;
+}
+
+export interface FacilityRow {
+  readonly kind: FacilityKind;
+  readonly level: number;
+  /** Efeito em % sobre o normal (ex.: +15 = 15% mais evolução). */
+  readonly effectPct: number;
+  readonly work: WorkView | null;
+  readonly quote: WorkQuoteView | null;
+}
+
+export interface FacilitiesView {
+  readonly rows: readonly FacilityRow[];
+  readonly stadium: { readonly name: string; readonly capacity: number; readonly averageAttendance: number | null };
+  readonly expansion: { readonly work: WorkView | null; readonly quote: WorkQuoteView | null };
+  readonly works: readonly WorkView[];
+  readonly maxWorks: number;
+  readonly balance: Cents;
+}
+
+export interface BoardGoalView {
+  readonly kind: BoardGoalKind;
+  readonly target: number;
+  /** Andamento atual na mesma unidade do alvo. */
+  readonly progress: number;
+  readonly status: 'open' | 'met' | 'missed';
+  readonly subject: FacilityKind | null;
+}
+
+export interface CandidateView {
+  readonly id: string;
+  readonly name: string;
+  readonly profile: PresidentProfile;
+  readonly incumbent: boolean;
+}
+
+export interface BoardView {
+  readonly president: { readonly name: string; readonly profile: PresidentProfile; readonly since: GameDate };
+  readonly model: 'association' | 'saf';
+  readonly situationPct: number;
+  readonly autonomyCut: boolean;
+  readonly required: { readonly expectation: ExpectationKey; readonly position: number; readonly current: number | null } | null;
+  readonly desired: readonly BoardGoalView[];
+  readonly election: { readonly date: GameDate; readonly campaign: { readonly candidates: readonly CandidateView[]; readonly supported: string | null } | null } | null;
+  readonly approvals: readonly { readonly date: GameDate; readonly kind: ApprovalKind; readonly amount: Cents; readonly approved: boolean }[];
+  readonly thresholds: { readonly transfer: Cents; readonly work: Cents };
+}
+
+export interface FansView {
+  readonly groups: readonly { readonly group: FanGroup; readonly pct: number }[];
+  readonly mood: number;
+  readonly band: 0 | 1 | 2 | 3 | 4;
+  readonly expectations: readonly { readonly kind: FanExpectationKind; readonly status: 'open' | 'met' | 'broken'; readonly subject: string | null }[];
+  readonly rivals: readonly { readonly club: ClubRef; readonly last: FixtureView | null }[];
+  readonly members: number;
+  readonly fanBaseThousands: number;
+  readonly averageAttendance: number | null;
+  readonly capacity: number;
+  readonly lastProtest: GameDate | null;
+  readonly protestRisk: boolean;
+}
+
 export interface QueryMap {
   summary: { readonly params: object; readonly result: ShellSummary };
   clubOptions: { readonly params: object; readonly result: readonly ClubOption[] };
@@ -875,6 +1060,11 @@ export interface QueryMap {
   financeOverview: { readonly params: object; readonly result: FinanceOverview | null };
   sponsors: { readonly params: object; readonly result: SponsorsView | null };
   loanQuote: { readonly params: { readonly amount: Cents; readonly months: number }; readonly result: LoanQuote | null };
+  news: { readonly params: { readonly limit?: number }; readonly result: NewsView | null };
+  academy: { readonly params: object; readonly result: AcademyView | null };
+  facilities: { readonly params: object; readonly result: FacilitiesView | null };
+  board: { readonly params: object; readonly result: BoardView | null };
+  fans: { readonly params: object; readonly result: FansView | null };
 }
 
 export type QueryType = keyof QueryMap;

@@ -91,6 +91,10 @@ export interface FinanceHost {
   starsOf(p: Player): number;
   react(key: RelationKey, delta: number, reason: string, params?: MessageParams): void;
   post(from: MessageSender, key: string, params: MessageParams, opts?: { important?: boolean; link?: { kind: 'screen'; id: string } }): DomainEvent;
+  /** Conforto do estádio (Fase 6): multiplica a procura por ingressos. */
+  crowdFactor(clubId: string): number;
+  /** Conselho deliberativo (Fase 6): empréstimos precisam de aprovação. */
+  approve(kind: 'loan', amount: Cents, ref: string | null): boolean;
 }
 
 /**
@@ -503,14 +507,15 @@ export class FinanceService {
     if (!home || !away || !f) return undefined;
     const rules = this.rules(home);
     return {
-      demand: crowdDemand({
-        homeReputation: home.reputation,
-        awayReputation: away.reputation,
-        fanMood: this.fanMood(home.id),
-        form: this.host.form(home.id),
-        rivalry: home.rivals.includes(away.id),
-        priceFactor: priceFactor(f.prices.ticket, referenceTicket(rules, home.reputation), rules.ticket.elasticity),
-      }),
+      demand:
+        crowdDemand({
+          homeReputation: home.reputation,
+          awayReputation: away.reputation,
+          fanMood: this.fanMood(home.id),
+          form: this.host.form(home.id),
+          rivalry: home.rivals.includes(away.id),
+          priceFactor: priceFactor(f.prices.ticket, referenceTicket(rules, home.reputation), rules.ticket.elasticity),
+        }) * this.host.crowdFactor(home.id),
       ticketCents: f.prices.ticket,
     };
   }
@@ -718,6 +723,7 @@ export class FinanceService {
     if (!Number.isSafeInteger(amount) || amount < MIN_LOAN_CENTS) return fail('invalidAmount');
     const terms = this.loanTerms(clubId);
     if (amount > terms.maxAmount) return fail('loanRefused');
+    if (!this.host.approve('loan', amount, null)) return fail('boardRejected');
     const loan: Loan = {
       id: this.nextId('ln'),
       clubId,

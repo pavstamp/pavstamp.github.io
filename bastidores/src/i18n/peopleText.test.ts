@@ -55,6 +55,18 @@ describe('textos das pessoas', () => {
       needed.add(`meetings.${m.topic}.title`);
       if (m.outcome) needed.add(`meetings.outcome.${m.outcome}`);
     }
+    // Fase 6: notícias, redes, coletivas e metas.
+    for (const n of w.life.press.news) {
+      needed.add(`news.items.${n.key}`);
+      needed.add(`news.kinds.${n.kind}`);
+      paramKeys(n.params).forEach((k) => needed.add(k));
+    }
+    for (const s of w.life.press.feed) {
+      needed.add(`news.posts.${s.key}`);
+      paramKeys(s.params).forEach((k) => needed.add(k));
+    }
+    for (const g of w.life.politics?.goals ?? []) needed.add(`board.goalsLong.${g.kind}`);
+    expect(w.life.press.news.length).toBeGreaterThan(5);
     expect(w.people.messages.length).toBeGreaterThan(10);
     for (const key of needed) {
       expect(has(ptBR, key), `pt-BR: ${key}`).toBe(true);

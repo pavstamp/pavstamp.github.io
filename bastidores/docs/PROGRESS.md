@@ -11,8 +11,10 @@ decisões tomadas onde o GDD deixa margem e o que falta.
 | 1 | Mundo mínimo | **Concluída** |
 | 2 | Mercado | **Concluída** |
 | 3 | Técnico e pessoas | **Concluída** (primeira versão jogável) |
-| 4 | Finanças | Próxima |
-| 5–8 | — | Pendentes |
+| 4 | Finanças | **Concluída** |
+| 5 | Mundo real | **Concluída** (com elencos reais) |
+| 6 | Clube vivo | **Concluída** |
+| 7–8 | — | Pendentes |
 
 ## Fase 0 · Fundação
 
@@ -518,6 +520,76 @@ dados reais aos poucos"); entraram a pedido, logo depois da Fase 5.
 - Atualizar a coleta quando sair um export mais novo (basta rodar os dois
   scripts).
 
-## Próximo: Fase 6 · Clube vivo
+## Fase 6 · Clube vivo
 
-Política, imprensa, torcida, estrutura e base (GDD 12).
+Política, imprensa, torcida, estrutura e base (GDD 7). Save passa para a
+versão 7; saves da versão 6 migram sozinhos (o clube ganha estrutura, base
+vazia e imprensa; a diretoria e a torcida nascem na carreira aberta).
+
+### Feito
+
+- **Estrutura** (`engine/life/facilities.ts`): CT, departamento médico, CT da
+  base, análise e conforto do estádio, níveis 1 a 5, sorteados pela reputação
+  do clube. Cada nível mexe numa coisa só: evolução dos jogadores (0,7× a
+  1,3×), tempo de lesão (−12% a +12%), potencial das novas gerações (−14 a
+  +14), informação vendo jogos, procura por ingressos e atração de agentes.
+- **Obras**: custo cresce com o quadrado do nível e com a reputação do clube,
+  pago em parcelas mensais; no máximo 2 ao mesmo tempo. Ampliação do estádio
+  soma 10% dos lugares (mínimo 2.000) em 18 meses.
+- **Evolução semanal** (`engine/life/development.ts`): toda segunda, cada
+  jogador de cada clube pode ganhar ou perder um ponto de atributo, conforme
+  idade, potencial, estrutura e minutos jogados. Calibrado numa temporada com
+  o Arsenal: sub-19 ganha ~7 de habilidade por ano, 23 a 29 fica parado, a
+  partir dos 31 cai, e cai rápido depois dos 33.
+- **Base** (`engine/life/academy.ts`): 6 a 9 jovens por geração (15/jan no
+  Brasil, 1/jul na Europa), crescimento mensal, Copinha em janeiro para clubes
+  brasileiros (etapa alcançada pela força da base), olheiros europeus que
+  assediam e às vezes levam joias brasileiras, dispensa automática aos 20.
+  Promover cria contrato profissional de 3 anos; dispensar é imediato.
+- **Diretoria** (`engine/life/politics.ts`): presidente com perfil (vaidoso,
+  austero, ambicioso, populista), metas da temporada (obrigatória pela
+  expectativa, mais duas desejadas), situação × oposição no conselho, eleições
+  a cada 3 anos nos clubes associativos (campanha de 45 dias, o diretor pode
+  apoiar um candidato e é demitido se o rival vencer, com chance). Compras
+  acima de 40% do orçamento, obras acima de € 1 mi e todo empréstimo passam
+  pelo conselho; a decisão vale para a negociação inteira. Conselho insatisfeito
+  corta a autonomia (limites caem pela metade).
+- **Torcida**: cinco perfis (organizada, fiel, família, ocasional,
+  corporativa), três expectativas (vencer o rival, não vender o ídolo, ver um
+  jovem da base em campo) e protestos quando o humor cai abaixo de 25.
+- **Imprensa** (`engine/life/press.ts`): jornalistas com veículo, credibilidade
+  e tom; notícias de jogo, contratação, venda, boato (alguns falsos, marcados
+  "Não confirmado"), vazamento, crítica, protesto, política, base e obras; feed
+  de redes sociais com posts de torcedores, jornalistas, jogadores e do clube.
+  Vazamento de negociação encarece o jogador em 5%. Coletivas (contratação
+  grande, fim de janela, três derrotas seguidas) mexem na reputação pública,
+  pesada pela comunicação do diretor. Anunciar contratação até 21 dias depois
+  rende curtidas e um pouco de receita.
+- **Telas**: Notícias e redes, Base, Estrutura, Diretoria, Torcida; Mesa do
+  diretor ganha "Últimas notícias".
+- 22 testes novos em `engine/life/life.test.ts`; o teste de textos agora cobre
+  notícias, posts e metas.
+
+### Decisões
+
+1. **Oferta de compra da SAF** (GDD 7) ficou de fora: depende de virada de
+   temporada e de dono, que ainda não existem.
+2. **Clubes da IA não fazem obras**: a estrutura deles fica no nível sorteado.
+3. **Sem virada de temporada** ainda: metas e eleições correm por data, e as
+   metas são cobradas no fim do campeonato do clube.
+4. **Clubes satélite, empréstimo e venda de jovens da base** não entraram:
+   promova e use o mercado.
+5. **Veículos de imprensa** são fictícios, por país, em `engine/data/names.ts`.
+6. **Sem assessor de imprensa**: o atributo comunicação do diretor define o
+   risco de vazamento e o peso das coletivas.
+7. **Perfis da torcida** não mudam o público além do conforto do estádio;
+   servem à política e aos protestos.
+8. **Elenco cheio (30)** bloqueia promover jovens: o botão fica desligado.
+
+### Ainda não feito
+
+- Virada de temporada (acesso e rebaixamento, nova geração de metas e
+  orçamento).
+- Oferta de compra da SAF e mudança de dono.
+- Obras e evolução de base nos clubes da IA além da evolução semanal.
+- Divisão do pacote JavaScript (o principal tem ~1 MB).

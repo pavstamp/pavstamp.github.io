@@ -11,6 +11,7 @@ import { leagueMembers, loadGameData, type GameData } from './data';
 import { emptyMarket, initMarket } from './marketInit';
 import { initPeople } from './peopleInit';
 import { initFinance } from './financeInit';
+import { initLife } from './lifeInit';
 
 /** Início padrão para carreiras no Brasil (GDD 3.2): 2 de janeiro. */
 export const DEFAULT_START = { month: 1, day: 2 } as const;
@@ -220,6 +221,7 @@ export function createWorld({ seed, startYear, dataset = 'fictional', region = '
   initMarket(world);
   initPeople(world);
   initFinance(world, data);
+  initLife(world);
   return world;
 }
 

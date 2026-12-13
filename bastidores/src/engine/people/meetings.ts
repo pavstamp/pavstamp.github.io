@@ -14,15 +14,22 @@ export const MEETING_OPTIONS: Readonly<Record<MeetingTopic, readonly (readonly s
   playerMinutes: [['promise', 'allowLeave', 'coachDecision']],
   agentThreat: [['openRenewal', 'sellClient', 'notNow']],
   interview: INTERVIEW_STEPS,
+  // Coletivas (GDD 7.3): cada resposta mexe com torcida, técnico, elenco e imagem.
+  pressSigning: [['bigAmbition', 'teamEffort', 'defendFee', 'noComment']],
+  pressWindow: [['satisfied', 'moreToCome', 'blameMarket', 'noComment']],
+  pressCrisis: [['backCoach', 'demandMore', 'blameReferee', 'takeBlame']],
 };
 
-export const MEETING_SPEAKER: Readonly<Record<MeetingTopic, 'coach' | 'president' | 'player' | 'agent'>> = {
+export const MEETING_SPEAKER: Readonly<Record<MeetingTopic, 'coach' | 'president' | 'player' | 'agent' | 'press'>> = {
   coachCheckIn: 'coach',
   coachPressure: 'coach',
   presidentReview: 'president',
   playerMinutes: 'player',
   agentThreat: 'agent',
   interview: 'coach',
+  pressSigning: 'press',
+  pressWindow: 'press',
+  pressCrisis: 'press',
 };
 
 /** Ação que a escolha dispara fora da própria reunião. */
@@ -44,7 +51,7 @@ export interface Resolution {
 /** Qual atributo do diretor pesa em cada alvo. */
 function attributeFor(target: EffectTarget): DirectorAttribute {
   if (target === 'president' || target === 'board') return 'politics';
-  if (target === 'fans') return 'communication';
+  if (target === 'fans' || target === 'publicRep') return 'communication';
   if (target === 'agent') return 'network';
   return 'relationships';
 }
@@ -112,6 +119,40 @@ export function resolveOption(topic: MeetingTopic, option: string, ctx: MeetingC
       break;
     case 'agentThreat.notNow':
       raw.push(['agent', -6], ['morale', -5]);
+      break;
+    case 'pressSigning.bigAmbition':
+      raw.push(['fans', 4], ['publicRep', 2], ['coach', -1]);
+      break;
+    case 'pressSigning.teamEffort':
+      raw.push(['dressingRoom', 3], ['fans', 1]);
+      break;
+    case 'pressSigning.defendFee':
+      raw.push(['board', 3], ['fans', -1]);
+      break;
+    case 'pressSigning.noComment':
+    case 'pressWindow.noComment':
+      raw.push(['publicRep', -3]);
+      break;
+    case 'pressWindow.satisfied':
+      raw.push(['president', 2], ['fans', -1]);
+      break;
+    case 'pressWindow.moreToCome':
+      raw.push(['fans', 3], ['board', -2]);
+      break;
+    case 'pressWindow.blameMarket':
+      raw.push(['president', 1], ['publicRep', -2]);
+      break;
+    case 'pressCrisis.backCoach':
+      raw.push(['coach', 6], ['fans', -3]);
+      break;
+    case 'pressCrisis.demandMore':
+      raw.push(['dressingRoom', -3], ['coach', -3], ['fans', 2], ['president', 2]);
+      break;
+    case 'pressCrisis.blameReferee':
+      raw.push(['fans', 2], ['publicRep', -3]);
+      break;
+    case 'pressCrisis.takeBlame':
+      raw.push(['publicRep', 3], ['fans', 1], ['president', -2]);
       break;
     default:
       break;
